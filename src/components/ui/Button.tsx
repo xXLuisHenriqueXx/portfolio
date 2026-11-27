@@ -8,12 +8,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary hover:bg-primary/90",
-        outline: "bg-background hover:bg-primary border-border",
-        secondary:
-          "bg-secondary hover:bg-secondary/90 text-secondary-foreground",
+        outline: "bg-card hover:bg-primary border-border",
         ghost: "hover:bg-primary/10 hover:text-primary",
         link: "text-primary underline-offset-4 hover:underline",
-        gradient: "bg-linear-to-r from-primary to-secondary text-[#e1dcef]",
       },
       size: {
         default: "gap-2 h-12 px-4",

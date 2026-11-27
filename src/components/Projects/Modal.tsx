@@ -10,6 +10,7 @@ import ScaleIn from "@src/components/ui/animations/ScaleIn";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
 import useDismiss from "@src/hooks/useDismiss";
+import { Card } from "../ui/Card";
 
 interface Props {
   open: boolean;
@@ -53,23 +54,26 @@ const Modal = ({ open, onClose, data }: Props) => {
             </div>
 
             <div className="flex flex-col items-center gap-y-1">
-              <h2 id="project-modal-title" className="text-xl font-extrabold text-center">
+              <h2
+                id="project-modal-title"
+                className="text-xl font-extrabold text-center"
+              >
                 {data.title}
               </h2>
-              <div className="w-1/4 h-1 bg-linear-to-r from-primary to-secondary rounded-full" />
+              <div className="w-1/4 h-1 bg-primary rounded-full" />
             </div>
 
             <ul className="flex flex-row flex-wrap justify-center gap-1">
               {data.technologies.map((technology, index) => (
                 <li key={index}>
-                  <SpotlightCard className="flex flex-row items-center gap-x-2 p-2 rounded-xl">
+                  <Card className="flex flex-row items-center gap-x-2 p-2 border border-border rounded-xl">
                     <technology.icon
                       className="size-4 text-primary"
                       variant="mono"
                       aria-hidden
                     />
                     <p className="text-xs font-medium"># {technology.name}</p>
-                  </SpotlightCard>
+                  </Card>
                 </li>
               ))}
             </ul>

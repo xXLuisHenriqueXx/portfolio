@@ -84,7 +84,9 @@ const FormEmail = () => {
           </Field>
 
           <Field data-invalid={!!errors.message}>
-            <FieldLabel htmlFor="message">{t("contact.form.message")}</FieldLabel>
+            <FieldLabel htmlFor="message">
+              {t("contact.form.message")}
+            </FieldLabel>
             <TextArea
               id="message"
               placeholder={t("contact.form.placeholderMessage")}
@@ -101,12 +103,7 @@ const FormEmail = () => {
             </p>
           )}
 
-          <Button
-            className="w-full"
-            variant="gradient"
-            type="submit"
-            disabled={loading}
-          >
+          <Button className="w-full" type="submit" disabled={loading}>
             {loading ? t("contact.form.opening") : t("contact.form.send")}
           </Button>
         </FieldGroup>

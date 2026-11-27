@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { SaveOff } from "lucide-react";
 
 import { Button } from "@src/components/ui/Button";
-import SpotlightCard from "@src/components/ui/SpotlightCard";
+import { Card } from "@src/components/ui/Card";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
 
@@ -23,13 +23,13 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
         setSelectedProject(data);
       }}
     >
-      <SpotlightCard className="relative w-full rounded-4xl hover:scale-99 cursor-pointer">
+      <Card className="relative w-full rounded-4xl hover:scale-99 cursor-pointer">
         <data.tag />
 
         <div className="relative h-72 rounded-3xl overflow-hidden">
-          <div className="absolute inset-0 bg-linear-to-b from-background/50 to-secondary/75 rounded-3xl"></div>
+          <div className="absolute inset-0 bg-primary/50 rounded-3xl z-9"></div>
 
-          <div className="absolute inset-0 flex flex-row items-center justify-center gap-x-2">
+          <div className="absolute inset-0 flex flex-row items-center justify-center gap-x-2 z-10">
             {data.technologies.map((technology, index) => (
               <technology.icon
                 key={index}
@@ -42,7 +42,7 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
 
           {data.image ? (
             <img
-              className="absolute inset-0 w-full h-full object-cover -z-1"
+              className="absolute inset-0 w-full h-full object-cover"
               src={data.image}
               alt={`${t("projects-a11y.imageAlt")} ${data.title}`}
               loading="lazy"
@@ -51,7 +51,7 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
               height={288}
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center w-full h-full bg-primary -z-1 opacity-50">
+            <div className="absolute inset-0 flex items-center justify-center w-full h-full bg-primary opacity-50">
               <SaveOff className="size-32" aria-hidden />
             </div>
           )}
@@ -65,7 +65,7 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
 
           <Button className="w-full">{t("projects.details")}</Button>
         </div>
-      </SpotlightCard>
+      </Card>
     </li>
   );
 };

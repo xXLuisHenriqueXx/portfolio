@@ -20,7 +20,7 @@ const Filter = ({ filter, setFilter, items }: Props) => {
         <Button
           key={label}
           className="px-8"
-          variant={filter === value ? "gradient" : "outline"}
+          variant={filter === value ? "default" : "outline"}
           onClick={() => setFilter(value)}
           aria-label={`${t("projects-a11y.filterBy")} ${label}`}
         >

@@ -14,7 +14,7 @@ const BaseTag = ({ type, label, icon: Icon }: BaseTagProps) => {
   return (
     <div
       className={cn(
-        "absolute top-4 left-4 flex flex-row items-center gap-x-2 px-4 py-2 rounded-xl z-10",
+        "absolute top-4 left-4 flex flex-row items-center gap-x-2 px-4 py-2 rounded-xl z-10 text-white",
         {
           "bg-primary/70": type === "in-progress",
           "bg-projects/70": type === "completed",

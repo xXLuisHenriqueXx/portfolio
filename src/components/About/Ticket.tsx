@@ -10,7 +10,7 @@ const Ticket = ({ items }: Props) => {
   const { t } = useTranslation();
 
   return (
-    <div className="relative flex flex-row items-center justify-center gap-x-12 w-full h-32 bg-linear-to-r from-primary to-secondary rounded-3xl">
+    <div className="relative flex flex-row items-center justify-center gap-x-12 w-full h-32 bg-primary rounded-3xl">
       <span
         className="absolute -top-6 size-12 bg-background rounded-full"
         aria-hidden

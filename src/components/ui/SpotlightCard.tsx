@@ -50,7 +50,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
     <div
       ref={divRef}
       className={cn(
-        "relative bg-primary/5 border border-border hover:scale-101 rounded-3xl transition-all duration-300 overflow-hidden",
+        "relative bg-card border border-border hover:scale-101 rounded-3xl transition-all duration-300 overflow-hidden",
         className,
       )}
       onMouseMove={handleMouseMove}

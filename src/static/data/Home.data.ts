@@ -1,6 +1,6 @@
 export interface HomeButton {
   label: string;
-  variant: "outline" | "gradient";
+  variant: "outline" | "default";
   action: () => void;
 }
 
@@ -28,16 +28,11 @@ export const HOME_DATA: HomeData = {
     },
     {
       label: "home.buttons.contact",
-      variant: "outline",
+      variant: "default",
       action: () =>
         document
           .getElementById("contact")
           ?.scrollIntoView({ behavior: "smooth" }),
-    },
-    {
-      label: "home.buttons.resume",
-      variant: "gradient",
-      action: () => {},
     },
   ],
 };
