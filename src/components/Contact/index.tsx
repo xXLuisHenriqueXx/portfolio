@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Copy, Mail } from "lucide-react";
+import { Copy, Mail } from "lucide-react";
 import {
   Fastify,
   Nestjs,
@@ -17,6 +17,7 @@ import Header from "@src/components/ui/Header";
 import { Button } from "@src/components/ui/Button";
 import { Separator } from "@src/components/ui/Separator";
 import { OrbitingCircles } from "@src/components/ui/OrbitingCircles";
+import LottieCheck from "@src/components/ui/LottieCheck";
 import { useScrollReveal } from "@src/hooks/useScrollReveal";
 import { MOTION_STAGGER } from "@src/constants/motion";
 import FormEmail from "./FormEmail";
@@ -79,7 +80,7 @@ const Contact = () => {
             >
               {copied ? (
                 <>
-                  <Check className="size-4 text-primary" aria-hidden />
+                  <LottieCheck size={16} className="text-primary" />
                   {t("contact.email.copied")}
                 </>
               ) : (
