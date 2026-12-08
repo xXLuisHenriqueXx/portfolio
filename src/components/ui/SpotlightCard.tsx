@@ -1,69 +1,65 @@
+import React, { useRef } from "react";
 import { cn } from "@src/lib/utils";
-import React, { useRef, useState } from "react";
-
-interface Position {
-  x: number;
-  y: number;
-}
+import { MEDIA_QUERIES } from "@src/constants/motion";
 
 interface SpotlightCardProps extends React.PropsWithChildren {
   className?: string;
-  spotlightColor?: `rgba(${number}, ${number}, ${number}, ${number})`;
+  spotlightColor?: string;
 }
 
 const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = "",
-  spotlightColor = "rgba(123, 83, 238, 0.5)",
+  spotlightColor = "color-mix(in srgb, var(--primary) 16%, transparent)",
 }) => {
-  const divRef = useRef<HTMLDivElement>(null);
-  const [isFocused, setIsFocused] = useState<boolean>(false);
-  const [position, setPosition] = useState<Position>({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState<number>(0);
+  const divRef = useRef<HTMLDivElement | null>(null);
 
-  const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = (e) => {
-    if (!divRef.current || isFocused) return;
+  const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
+    const el = divRef.current;
+    if (!el || e.pointerType !== "mouse") return;
+    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
 
-    const rect = divRef.current.getBoundingClientRect();
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
   };
 
-  const handleFocus = () => {
-    setIsFocused(true);
-    setOpacity(0.6);
+  const handlePointerEnter: React.PointerEventHandler<HTMLDivElement> = (e) => {
+    const el = divRef.current;
+    if (!el || e.pointerType !== "mouse") return;
+    el.style.setProperty("--spot-opacity", "1");
   };
 
-  const handleBlur = () => {
-    setIsFocused(false);
-    setOpacity(0);
-  };
-
-  const handleMouseEnter = () => {
-    setOpacity(0.6);
-  };
-
-  const handleMouseLeave = () => {
-    setOpacity(0);
+  const handlePointerLeave = () => {
+    const el = divRef.current;
+    if (!el) return;
+    el.style.setProperty("--spot-opacity", "0");
   };
 
   return (
     <div
       ref={divRef}
       className={cn(
-        "relative bg-card border border-border hover:scale-101 rounded-3xl transition-all duration-300 overflow-hidden",
+        "relative bg-card border border-border rounded-3xl overflow-hidden transition-[transform,border-color] duration-200 ease-out hover:border-primary/40 motion-reduce:transition-none",
         className,
       )}
-      onMouseMove={handleMouseMove}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      style={
+        {
+          "--spot-x": "50%",
+          "--spot-y": "50%",
+          "--spot-opacity": "0",
+        } as React.CSSProperties
+      }
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:hidden"
         style={{
-          opacity,
-          background: `radial-gradient(circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`,
+          opacity: "var(--spot-opacity)",
+          background: `radial-gradient(220px circle at var(--spot-x) var(--spot-y), ${spotlightColor}, transparent 75%)`,
         }}
       />
       {children}

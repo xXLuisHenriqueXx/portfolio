@@ -12,6 +12,7 @@ const About = lazy(() => import("./components/About"));
 const Skills = lazy(() => import("./components/Skills"));
 const Projects = lazy(() => import("./components/Projects"));
 const Contact = lazy(() => import("./components/Contact"));
+const CustomCursor = lazy(() => import("./components/ui/CustomCursor"));
 
 function App() {
   const activeScreen = useActiveSection(SECTION_IDS);
@@ -39,6 +40,7 @@ function App() {
         <Skills />
         <Projects />
         <Contact />
+        <CustomCursor />
       </Suspense>
 
       <GradualBlur target="page" position="bottom" height="4rem" />

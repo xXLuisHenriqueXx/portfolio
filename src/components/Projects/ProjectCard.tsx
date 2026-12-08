@@ -15,9 +15,12 @@ interface Props {
   setSelectedProject: (project: ProjectItem) => void;
 }
 
+const MAX_TILT_DEG = 3.5;
+
 const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
   const { t } = useTranslation();
   const cardRef = useRef<HTMLLIElement | null>(null);
+  const tiltRef = useRef<HTMLDivElement | null>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
   useGSAP(
@@ -61,6 +64,26 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
     { scope: cardRef },
   );
 
+  const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
+    const el = tiltRef.current;
+    if (!el || e.pointerType !== "mouse") return;
+    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotateY = px * MAX_TILT_DEG * 2;
+    const rotateX = -py * MAX_TILT_DEG * 2;
+
+    el.style.transform = `perspective(900px) translateY(-4px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+  };
+
+  const handlePointerLeave = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    el.style.transform = "";
+  };
+
   const openDetails = () => {
     setSelectedProject(data);
     setShowModal(true);
@@ -74,8 +97,11 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
       className="flex w-full"
     >
       <Card
+        ref={tiltRef}
         onClick={openDetails}
-        className="relative flex flex-col justify-between w-full p-4 md:p-5 rounded-3xl border border-border cursor-pointer transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 motion-reduce:transition-none"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="relative flex flex-col justify-between w-full p-4 md:p-5 rounded-3xl border border-border cursor-pointer transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 motion-reduce:transition-none"
       >
         <div>
           <data.tag />
@@ -127,6 +153,7 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
 
           <Button
             className="w-full"
+            magnetic
             onClick={(event) => {
               event.stopPropagation();
               openDetails();
