@@ -22,9 +22,9 @@ const Tools = ({ items }: Props) => {
 
   return (
     <div ref={containerRef} className="flex flex-1 flex-col gap-y-3">
-      <h3 className="text-sm font-semibold text-foreground/85">
+      <h2 className="text-sm font-semibold text-foreground/85">
         {t("about.toolsTitle")}
-      </h3>
+      </h2>
 
       <ul className="flex flex-row flex-wrap gap-2">
         {items.map(({ name, icon: Icon }) => (
