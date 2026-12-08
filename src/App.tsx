@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 
 import { SECTION_IDS, useActiveSection } from "./hooks/useActiveSection";
+import { useLenisScroll } from "./hooks/useLenisScroll";
 import { LOOP_LOGOS } from "./static/data/LogoLoop.data";
 
 const About = lazy(() => import("./components/About"));
@@ -14,9 +15,10 @@ const Contact = lazy(() => import("./components/Contact"));
 
 function App() {
   const activeScreen = useActiveSection(SECTION_IDS);
+  useLenisScroll();
 
   return (
-    <main className="relative flex flex-col min-w-full min-h-screen overflow-hidden">
+    <main className="relative flex flex-col min-w-full min-h-screen overflow-x-clip">
       <Navbar activeScreen={activeScreen} />
 
       <Home />

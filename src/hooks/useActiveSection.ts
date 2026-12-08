@@ -15,10 +15,7 @@ export const useActiveSection = <T extends string>(
   const [activeSection, setActiveSection] = useState<T>(sectionIds[0]);
 
   useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-    if (!sections.length) return;
+    const observed = new Set<HTMLElement>();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -30,21 +27,52 @@ export const useActiveSection = <T extends string>(
               Math.abs(b.boundingClientRect.top),
           );
 
-        const activeSection = visibleSections[0];
-
-        if (activeSection) {
-          setActiveSection(activeSection.target.id as T);
+        const active = visibleSections[0];
+        if (active) {
+          setActiveSection(active.target.id as T);
         }
       },
       {
-        rootMargin: "-45% 0px -45% 0px",
+        rootMargin: "-42% 0px -42% 0px",
         threshold: 0,
       },
     );
 
-    sections.forEach((section) => observer.observe(section));
+    const syncSections = () => {
+      let foundCount = 0;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          foundCount++;
+          if (!observed.has(el)) {
+            observed.add(el);
+            observer.observe(el);
+          }
+        }
+      }
+      return foundCount === sectionIds.length;
+    };
 
-    return () => observer.disconnect();
+    const allFound = syncSections();
+    let mutationObserver: MutationObserver | null = null;
+
+    if (!allFound) {
+      mutationObserver = new MutationObserver(() => {
+        if (syncSections()) {
+          mutationObserver?.disconnect();
+          mutationObserver = null;
+        }
+      });
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+    }
+
+    return () => {
+      observer.disconnect();
+      mutationObserver?.disconnect();
+    };
   }, [sectionIds]);
 
   return activeSection;
