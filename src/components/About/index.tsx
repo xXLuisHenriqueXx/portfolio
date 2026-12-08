@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 
 import { Separator } from "@src/components/ui/Separator";
-import FadeIn from "@src/components/ui/animations/FadeIn";
 import Text from "./Text";
 import Ticket from "./Ticket";
 import Tools from "./Tools";
@@ -15,21 +14,21 @@ const About = () => {
 
   return (
     <section
-      id={"about"}
-      className="relative grid grid-cols-1 lg:grid-cols-2 place-items-center self-center gap-8 w-full max-w-7xl py-20 px-6"
+      id="about"
+      className="relative grid grid-cols-1 lg:grid-cols-2 place-items-center self-center gap-10 w-full max-w-7xl py-20 px-6"
       aria-label={t("about-a11y.section")}
     >
-      <FadeIn className="flex flex-1 flex-col gap-y-8">
+      <div className="flex flex-1 flex-col gap-y-8 w-full">
         <Text items={paragraphs} />
-      </FadeIn>
+      </div>
 
       <Separator className="lg:hidden" aria-hidden />
 
-      <FadeIn className="flex flex-1 flex-col gap-y-8">
+      <div className="flex flex-1 flex-col gap-y-8 w-full">
         <Ticket items={ticket} />
         <Tools items={tools} />
         <Certificates items={certificates} />
-      </FadeIn>
+      </div>
     </section>
   );
 };

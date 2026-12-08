@@ -154,7 +154,8 @@
     },
     "buttons": {
       "code": "Source code",
-      "demo": "Open demo"
+      "demo": "Open demo",
+      "close": "Close project"
     }
   },
 
@@ -183,7 +184,16 @@
     },
     "email": {
       "copy": "Copy email",
-      "copied": "Copied!"
+      "copied": "Copied"
+    },
+    "socialDivider": "Or find me on",
+    "validation": {
+      "titleRequired": "Title is required",
+      "titleMax": "Title must be at most 50 characters",
+      "nameRequired": "Name is required",
+      "nameMax": "Name must be at most 50 characters",
+      "messageRequired": "Message is required",
+      "messageMax": "Message must be at most 1000 characters"
     },
     "alert": {
       "success": "Opening your email app..."

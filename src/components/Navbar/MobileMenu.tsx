@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { AnimatePresence } from "motion/react";
 
 import { Card } from "@src/components/ui/Card";
 import { Button } from "@src/components/ui/Button";
@@ -8,7 +9,6 @@ import SlideIn from "@src/components/ui/animations/SlideIn";
 import { cn } from "@src/lib/utils";
 import useDismiss from "@src/hooks/useDismiss";
 import type { NavbarLink } from "@src/static/data/Navbar.data";
-import { AnimatePresence } from "motion/react";
 
 interface Props {
   open: boolean;
@@ -17,7 +17,7 @@ interface Props {
   items: NavbarLink[];
 }
 
-const Modal = ({ open, onClose, active, items }: Props) => {
+const MobileMenu = ({ open, onClose, active, items }: Props) => {
   const { t } = useTranslation();
 
   const ref = useRef<HTMLDivElement | null>(null);
@@ -27,23 +27,33 @@ const Modal = ({ open, onClose, active, items }: Props) => {
     <AnimatePresence mode="wait">
       {open && (
         <SlideIn
-          className="absolute top-20 right-6"
+          id="mobile-menu"
+          className="absolute top-20 right-6 z-50"
           direction="right"
           aria-label={t("navbar-a11y.mobileNavigation")}
         >
-          <Card ref={ref} className="min-w-56">
-            <nav className="flex flex-col gap-y-2">
+          <Card
+            ref={ref}
+            className="min-w-56 p-4 border border-border shadow-lg"
+          >
+            <nav
+              className="flex flex-col gap-y-1.5"
+              aria-label={t("navbar-a11y.mobileNavigation")}
+            >
               {items.map(({ id, text, icon: Icon, action }) => {
                 const isActive = active === id;
                 return (
                   <Button
                     key={id}
-                    className={cn("relative w-full px-8", {
-                      "bg-primary/10 text-primary": isActive,
+                    className={cn("relative w-full justify-start px-5", {
+                      "bg-primary/15 text-primary font-semibold": isActive,
                     })}
                     variant="ghost"
-                    onClick={action}
-                    role="menuitem"
+                    onClick={() => {
+                      action();
+                      onClose();
+                    }}
+                    aria-current={isActive ? "page" : undefined}
                   >
                     <Icon size={16} aria-hidden />
                     {t(text)}
@@ -62,4 +72,4 @@ const Modal = ({ open, onClose, active, items }: Props) => {
   );
 };
 
-export default Modal;
+export default MobileMenu;

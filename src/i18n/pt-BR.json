@@ -160,7 +160,8 @@
     },
     "buttons": {
       "code": "Código-fonte",
-      "demo": "Abrir demonstração"
+      "demo": "Abrir demonstração",
+      "close": "Fechar projeto"
     }
   },
 
@@ -189,7 +190,16 @@
     },
     "email": {
       "copy": "Copiar e-mail",
-      "copied": "Copiado!"
+      "copied": "Copiado"
+    },
+    "socialDivider": "Ou acesse minhas redes",
+    "validation": {
+      "titleRequired": "O título é obrigatório",
+      "titleMax": "O título deve ter no máximo 50 caracteres",
+      "nameRequired": "O nome é obrigatório",
+      "nameMax": "O nome deve ter no máximo 50 caracteres",
+      "messageRequired": "A mensagem é obrigatória",
+      "messageMax": "A mensagem deve ter no máximo 1000 caracteres"
     },
     "alert": {
       "success": "Abrindo seu aplicativo de e-mail..."

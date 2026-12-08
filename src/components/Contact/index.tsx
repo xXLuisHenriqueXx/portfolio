@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Copy, Mail } from "lucide-react";
 import {
@@ -17,7 +17,8 @@ import Header from "@src/components/ui/Header";
 import { Button } from "@src/components/ui/Button";
 import { Separator } from "@src/components/ui/Separator";
 import { OrbitingCircles } from "@src/components/ui/OrbitingCircles";
-import FadeIn from "@src/components/ui/animations/FadeIn";
+import { useScrollReveal } from "@src/hooks/useScrollReveal";
+import { MOTION_STAGGER } from "@src/constants/motion";
 import FormEmail from "./FormEmail";
 import QuickAccessButtons from "./QuickAccessButtons";
 
@@ -27,6 +28,12 @@ const Contact = () => {
   const { t } = useTranslation();
   const { email, buttons } = CONTACT_DATA;
   const [copied, setCopied] = useState(false);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+
+  useScrollReveal(contentRef, {
+    selector: "[data-contact-reveal]",
+    stagger: MOTION_STAGGER.list,
+  });
 
   const handleCopyEmail = async () => {
     await navigator.clipboard.writeText(email);
@@ -37,7 +44,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="flex flex-col gap-y-8 items-center w-full py-20 px-6"
+      className="flex flex-col gap-y-10 items-center w-full py-24 px-6"
       aria-label={t("contact-a11y.section")}
     >
       <Header
@@ -45,11 +52,19 @@ const Contact = () => {
         description={t("contact.header.description")}
       />
 
-      <FadeIn className="relative flex flex-row items-center justify-center gap-x-4 w-full max-w-5xl">
-        <div className="relative flex flex-col items-center gap-y-4 w-full">
-          <FormEmail />
+      <div
+        ref={contentRef}
+        className="relative flex flex-row items-center justify-center gap-x-8 w-full max-w-5xl"
+      >
+        <div className="relative flex flex-col items-center gap-y-5 w-full">
+          <div data-contact-reveal className="w-full">
+            <FormEmail />
+          </div>
 
-          <div className="flex flex-row items-center justify-between gap-x-2 w-full px-4 py-2 border border-border rounded-full bg-background/50">
+          <div
+            data-contact-reveal
+            className="flex flex-row items-center justify-between gap-x-2 w-full px-4 py-2 border border-border rounded-full bg-card/60"
+          >
             <div className="flex items-center gap-x-2 min-w-0">
               <Mail className="size-4 shrink-0 text-foreground/70" aria-hidden />
               <span className="text-sm truncate select-all">{email}</span>
@@ -64,7 +79,7 @@ const Contact = () => {
             >
               {copied ? (
                 <>
-                  <Check className="size-4" aria-hidden />
+                  <Check className="size-4 text-primary" aria-hidden />
                   {t("contact.email.copied")}
                 </>
               ) : (
@@ -76,19 +91,30 @@ const Contact = () => {
             </Button>
           </div>
 
-          <div className="flex flex-row items-center justify-center gap-x-2 w-1/4">
-            <Separator />
-            <p className="shrink-0 text-sm text-foreground/50">
-              Ou acesse minhas redes
+          <div
+            data-contact-reveal
+            className="flex flex-row items-center justify-center gap-x-3 w-full max-w-xs"
+          >
+            <Separator className="flex-1" />
+            <p className="shrink-0 text-xs text-foreground/60">
+              {t("contact.socialDivider")}
             </p>
-            <Separator />
+            <Separator className="flex-1" />
           </div>
 
-          <QuickAccessButtons items={buttons} />
+          <div data-contact-reveal className="w-full">
+            <QuickAccessButtons items={buttons} />
+          </div>
         </div>
 
-        <div className="relative hidden lg:flex flex-col items-center justify-center w-full h-125 overfl-yow-hidden">
-          <div className="absolute size-64 bg-primary/25 rounded-full animate-pulse blur-2xl"></div>
+        <div
+          data-contact-reveal
+          className="relative hidden lg:flex flex-col items-center justify-center w-full h-125 overflow-hidden"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute size-56 bg-primary/10 rounded-full blur-2xl"
+          />
 
           <OrbitingCircles iconSize={44} radius={200}>
             <React aria-hidden />
@@ -98,13 +124,13 @@ const Contact = () => {
             <Nodedotjs aria-hidden />
           </OrbitingCircles>
           <OrbitingCircles iconSize={36} radius={120} reverse speed={2}>
-            <Fastify />
-            <Nestjs />
-            <Postgresql />
-            <Prisma />
+            <Fastify aria-hidden />
+            <Nestjs aria-hidden />
+            <Postgresql aria-hidden />
+            <Prisma aria-hidden />
           </OrbitingCircles>
         </div>
-      </FadeIn>
+      </div>
     </section>
   );
 };

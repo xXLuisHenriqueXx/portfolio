@@ -1,7 +1,10 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { AboutCertificate } from "@src/static/data/About.data";
 import { Card } from "../ui/Card";
+import { useScrollReveal } from "@src/hooks/useScrollReveal";
+import { MOTION_STAGGER } from "@src/constants/motion";
 
 interface Props {
   items: AboutCertificate[];
@@ -9,30 +12,46 @@ interface Props {
 
 const Certificates = ({ items }: Props) => {
   const { t } = useTranslation();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useScrollReveal(containerRef, {
+    selector: "[data-reveal-cert]",
+    stagger: MOTION_STAGGER.list,
+  });
 
   return (
-    <div className="flex flex-col gap-y-2">
-      <h2 className="text-sm font-semibold">{t("about.certificates.title")}</h2>
+    <div ref={containerRef} className="flex flex-col gap-y-3">
+      <h3 className="text-sm font-semibold text-foreground/85">
+        {t("about.certificates.title")}
+      </h3>
 
-      <div className="flex flex-col gap-y-2">
+      <div className="flex flex-col gap-y-3">
         {items.map(({ image, name, duration, description }) => (
-          <Card key={name} className="flex flex-row items-center">
+          <Card
+            key={name}
+            data-reveal-cert
+            className="flex flex-col sm:flex-row items-center gap-4 p-4 md:p-5 rounded-3xl border border-border transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 motion-reduce:transition-none"
+          >
             <img
-              className="size-32 object-cover"
+              className="size-24 shrink-0 object-contain transition-transform duration-300 ease-out group-hover/card:scale-105 motion-reduce:transition-none"
               src={image}
               alt={t(name)}
               loading="lazy"
               decoding="async"
-              width={200}
-              height={200}
+              width={96}
+              height={96}
             />
 
-            <div className="flex flex-col items-center justify-center gap-y-2 bg-background/90 backdrop-blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center">
-              <h3 className="text-xs md:text-sm font-bold text-primary">
+            <div className="flex flex-col items-center sm:items-start gap-y-1 text-center sm:text-left">
+              <h4 className="text-sm md:text-base font-semibold text-foreground">
                 {t(name)}
-              </h3>
-              <p className="text-[10px] md:text-xs text-nowrap">{duration}</p>
-              <p className="text-[10px] md:text-xs">{t(description)}</p>
+              </h4>
+              <p className="text-xs font-medium text-primary tabular-nums">
+                {duration}
+              </p>
+              <p className="text-xs md:text-sm text-foreground/75 leading-relaxed">
+                {t(description)}
+              </p>
             </div>
           </Card>
         ))}
