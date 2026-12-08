@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-import SpotlightCard from "@src/components/ui/SpotlightCard";
-
 import type { AboutCertificate } from "@src/static/data/About.data";
 import { Card } from "../ui/Card";
 

@@ -41,6 +41,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-projects: var(--projects);
   --color-graduation: var(--graduation);
   --color-study: var(--study);
@@ -69,6 +70,7 @@
   --background: rgba(244, 242, 234, 1);
   --foreground: rgba(11, 11, 11, 1);
   --primary: rgba(86, 211, 100, 1);
+  --primary-foreground: rgba(11, 11, 11, 1);
 
   --graduation: rgb(193, 140, 78);
   --projects: rgb(71, 172, 122);
@@ -84,6 +86,7 @@
   --background: rgba(11, 11, 11, 1);
   --foreground: rgba(248, 248, 248, 1);
   --primary: rgba(86, 211, 100, 1);
+  --primary-foreground: rgba(11, 11, 11, 1);
 
   --graduation: rgba(238, 202, 83, 1);
   --projects: rgba(83, 238, 158, 1);

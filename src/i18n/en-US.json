@@ -28,26 +28,48 @@
   },
 
   "home": {
-    "hello": "Hello, my name is",
-    "andIAm": "and I'm a ",
-    "roles": {
-      "frontend": "Frontend Developer",
-      "mobile": "Mobile Developer",
-      "backend": "Backend Developer",
-      "fullstack": "Fullstack Developer",
-      "freelancer": "Freelancer Developer"
-    },
-    "introduction": "I'm a Fullstack Web and Mobile Developer, dedicated to creating elegant and efficient solutions that improve the lives of people.",
+    "phrases": [
+      {
+        "pergunta": "Need a new website?",
+        "resposta": "Call Luis."
+      },
+      {
+        "pergunta": "Is your site slow?",
+        "resposta": "I fix it."
+      },
+      {
+        "pergunta": "Got an idea, no code?",
+        "resposta": "I've got it."
+      },
+      {
+        "pergunta": "Product still just a draft?",
+        "resposta": "Let's ship it."
+      },
+      {
+        "pergunta": "Tired of sites nobody visits?",
+        "resposta": "I make it convert."
+      },
+      {
+        "pergunta": "Need a dev who delivers?",
+        "resposta": "Hi, I'm Luis."
+      },
+      {
+        "pergunta": "App breaking on mobile?",
+        "resposta": "Consider it fixed."
+      },
+      {
+        "pergunta": "Missing someone on your team?",
+        "resposta": "Reach out."
+      }
+    ],
     "buttons": {
       "projects": "My projects",
-      "contact": "Contact me",
-      "resume": "Download Curriculum"
+      "contact": "Contact me"
     }
   },
 
   "home-a11y": {
-    "section": "Home section",
-    "goTo": "Go to"
+    "section": "Hero introduction"
   },
 
   "about": {

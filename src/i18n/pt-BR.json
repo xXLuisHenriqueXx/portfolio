@@ -28,26 +28,48 @@
   },
 
   "home": {
-    "hello": "Olá, me chamo",
-    "andIAm": "e sou ",
-    "roles": {
-      "frontend": "Desenvolvedor Front-end",
-      "mobile": "Desenvolvedor Mobile",
-      "backend": "Desenvolvedor Back-end",
-      "fullstack": "Desenvolvedor Full-stack",
-      "freelancer": "Desenvolvedor Freelancer"
-    },
-    "introduction": "Desenvolvedor FullSatck Web e Mobile, dedicado a criar soluções elegantes e eficientes que melhoram a vida das pessoas.",
+    "phrases": [
+      {
+        "pergunta": "Precisa de um site novo?",
+        "resposta": "Chama o Luis."
+      },
+      {
+        "pergunta": "Seu site está lento?",
+        "resposta": "Eu resolvo."
+      },
+      {
+        "pergunta": "Tem a ideia, mas não tem o código?",
+        "resposta": "Eu tenho."
+      },
+      {
+        "pergunta": "Seu produto ainda é só um rascunho?",
+        "resposta": "Vamos colocar no ar."
+      },
+      {
+        "pergunta": "Cansou de site que ninguém acessa?",
+        "resposta": "Eu faço um que converte."
+      },
+      {
+        "pergunta": "Precisa de um dev que entregue?",
+        "resposta": "Prazer, Luis."
+      },
+      {
+        "pergunta": "Seu app quebra no celular?",
+        "resposta": "Eu conserto."
+      },
+      {
+        "pergunta": "Falta alguém no time?",
+        "resposta": "Me chama."
+      }
+    ],
     "buttons": {
       "projects": "Meus projetos",
-      "contact": "Contato",
-      "resume": "Baixar meu Currículo"
+      "contact": "Contato"
     }
   },
 
   "home-a11y": {
-    "section": "Seção de ínicio",
-    "goTo": "Ir para"
+    "section": "Apresentação principal"
   },
 
   "about": {

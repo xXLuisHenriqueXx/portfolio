@@ -21,8 +21,9 @@ function App() {
 
       <Home />
 
-      <div className="relative h-40 text-primary [&_svg]:size-12 overflow-hidden">
+      <div className="relative text-primary [&_svg]:size-12 overflow-hidden">
         <LogoLoop
+          className="py-16"
           logos={LOOP_LOGOS}
           direction="left"
           gap={64}

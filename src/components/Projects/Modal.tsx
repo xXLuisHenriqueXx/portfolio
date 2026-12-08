@@ -5,7 +5,6 @@ import { Globe, ImageOff } from "lucide-react";
 import { Github } from "@thesvg/react";
 
 import { Button } from "@src/components/ui/Button";
-import SpotlightCard from "@src/components/ui/SpotlightCard";
 import ScaleIn from "@src/components/ui/animations/ScaleIn";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
