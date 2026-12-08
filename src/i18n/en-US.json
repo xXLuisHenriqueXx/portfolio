@@ -100,7 +100,7 @@
 
   "skills": {
     "header": {
-      "title": "MY SKILLS",
+      "title": "My skills",
       "description": "Below you can see with greater detail the technologies and tools that I have knowledge of."
     },
     "skillsTitles": ["Languages", "Frontend", "Backend", "Database", "Others"],
@@ -113,7 +113,7 @@
 
   "projects": {
     "header": {
-      "title": "MY PROJECTS",
+      "title": "My projects",
       "description": "Below you can see proof of the skills described above, through projects I have worked on."
     },
     "filter": {
@@ -169,8 +169,8 @@
 
   "contact": {
     "header": {
-      "title": "MY CONTACTS",
-      "description": "Below you can contact me, I'm always open to proposals. Call me so we can discuss our next project!"
+      "title": "My contacts",
+      "description": "Below you can contact me, I'm always open to proposals. Reach out so we can discuss our next project."
     },
     "form": {
       "title": "Title",

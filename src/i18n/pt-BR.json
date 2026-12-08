@@ -100,7 +100,7 @@
 
   "skills": {
     "header": {
-      "title": "MINHAS HABILIDADES",
+      "title": "Minhas habilidades",
       "description": "Abaixo você pode visualizar com maior nível de detalhe as tecnologias e ferramentas que possuo conhecimento."
     },
     "skillsTitles": [
@@ -119,7 +119,7 @@
 
   "projects": {
     "header": {
-      "title": "MEUS PROJETOS",
+      "title": "Meus projetos",
       "description": "Abaixo você pode visualizar a comprovação das minhas habilidades descritas acima, por meio de projetos em que trabalhei."
     },
     "filter": {
@@ -175,8 +175,8 @@
 
   "contact": {
     "header": {
-      "title": "MEUS CONTATOS",
-      "description": "Abaixo você pode entrar em contato comigo, estou sempre aberto a propostas. Me chame para combinarmos nosso próximo projeto!"
+      "title": "Meus contatos",
+      "description": "Abaixo você pode entrar em contato comigo, estou sempre aberto a propostas. Me chame para combinarmos nosso próximo projeto."
     },
     "form": {
       "title": "Título",

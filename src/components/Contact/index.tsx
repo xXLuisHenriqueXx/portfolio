@@ -114,8 +114,10 @@ const Contact = () => {
         >
           <div
             aria-hidden="true"
-            className="absolute size-56 bg-primary/10 rounded-full blur-2xl"
-          />
+            className="absolute size-24 rounded-full border border-border bg-card/60 flex items-center justify-center"
+          >
+            <span className="size-2.5 rounded-full bg-primary" />
+          </div>
 
           <OrbitingCircles iconSize={44} radius={200}>
             <React aria-hidden />

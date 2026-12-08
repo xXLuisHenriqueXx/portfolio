@@ -106,20 +106,7 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
         <div>
           <data.tag />
 
-          <div className="relative h-60 rounded-2xl overflow-hidden bg-background/40">
-            <div className="absolute inset-0 bg-primary/45 transition-opacity duration-300 ease-out group-hover/card:opacity-30 z-9 motion-reduce:transition-none" />
-
-            <div className="absolute inset-0 flex flex-row items-center justify-center gap-x-2.5 z-10 transition-transform duration-300 ease-out group-hover/card:scale-105 motion-reduce:transition-none">
-              {data.technologies.map((technology, index) => (
-                <technology.icon
-                  key={index}
-                  className="size-7 text-foreground drop-shadow-xs"
-                  variant="mono"
-                  aria-hidden
-                />
-              ))}
-            </div>
-
+          <div className="relative h-60 rounded-2xl overflow-hidden bg-background/50 border border-border/60">
             {data.image ? (
               <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover/card:scale-105 motion-reduce:transition-none">
                 <img
@@ -134,10 +121,28 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
                 />
               </div>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center w-full h-full bg-primary/35">
-                <SaveOff className="size-24 text-foreground/70" aria-hidden />
+              <div className="absolute inset-0 flex items-center justify-center w-full h-full bg-card">
+                <SaveOff className="size-16 text-foreground/25" aria-hidden />
               </div>
             )}
+
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-background/85 via-background/40 to-transparent pointer-events-none z-10" />
+
+            <div className="absolute bottom-3 left-3 right-3 flex flex-row flex-wrap items-center gap-1.5 z-20">
+              {data.technologies.map((technology, index) => (
+                <span
+                  key={index}
+                  className="inline-flex items-center justify-center size-7 rounded-lg bg-background/85 backdrop-blur-xs border border-border/80 transition-transform duration-200 ease-out group-hover/card:-translate-y-0.5 motion-reduce:transition-none"
+                  title={technology.name}
+                >
+                  <technology.icon
+                    className="size-4 text-foreground"
+                    variant="mono"
+                    aria-hidden
+                  />
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 

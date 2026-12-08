@@ -87,7 +87,7 @@ const Header = ({ title, description }: Props) => {
           tag="h2"
           text={title}
           splitType="words"
-          className="text-3xl md:text-4xl font-bold tracking-tight"
+          className="text-3xl md:text-4xl font-semibold tracking-tight"
         />
         <div
           data-header-line

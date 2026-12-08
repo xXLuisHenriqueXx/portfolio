@@ -58,12 +58,11 @@ const Filter = ({ filter, setFilter, items }: Props) => {
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full bg-primary transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none",
+            "pointer-events-none absolute top-1.5 bottom-1.5 left-0 w-25 origin-left rounded-full bg-primary transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
             pill.ready ? "opacity-100" : "opacity-0",
           )}
           style={{
-            transform: `translate3d(${pill.left}px, 0, 0)`,
-            width: `${pill.width}px`,
+            transform: `translate3d(${pill.left}px, 0, 0) scaleX(${(pill.width / 100).toFixed(4)})`,
           }}
         />
 

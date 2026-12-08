@@ -57,12 +57,11 @@ const DesktopLinks = ({ items, active }: Props) => {
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full bg-primary/15 transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none",
+          "pointer-events-none absolute top-1.5 bottom-1.5 left-0 w-25 origin-left rounded-full bg-primary/15 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
           indicator.ready ? "opacity-100" : "opacity-0",
         )}
         style={{
-          transform: `translate3d(${indicator.left}px, 0, 0)`,
-          width: `${indicator.width}px`,
+          transform: `translate3d(${indicator.left}px, 0, 0) scaleX(${(indicator.width / 100).toFixed(4)})`,
         }}
       />
 
