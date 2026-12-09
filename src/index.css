@@ -156,6 +156,13 @@
   }
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-custom-cursor="active"],
+  html[data-custom-cursor="active"] *:not(#home):not(#home *):not(input):not(textarea) {
+    cursor: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-orbit {
     animation: none !important;
