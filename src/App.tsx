@@ -59,7 +59,7 @@ function App() {
             cleanup();
           }
         },
-        { rootMargin: "200px 0px" },
+        { threshold: 0.15 },
       );
       observer.observe(sentinelRef.current);
     }
