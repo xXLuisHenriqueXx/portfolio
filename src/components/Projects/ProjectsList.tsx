@@ -228,7 +228,7 @@ const ProjectsList = ({
           </span>
 
           <div
-            className="flex flex-row items-center gap-2"
+            className="flex flex-row items-center gap-0.5"
             role="tablist"
             aria-label={t("projects.story.goToProject")}
           >
@@ -242,13 +242,18 @@ const ProjectsList = ({
                   aria-selected={active}
                   aria-label={`${t("projects.story.goToProject")}: ${project.title}`}
                   onClick={() => jumpToChapter(idx)}
-                  className={cn(
-                    "size-2.5 rounded-full transition-[transform,background-color,opacity] duration-200 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                    active
-                      ? "scale-125 bg-primary opacity-100"
-                      : "scale-100 bg-foreground/25 hover:bg-foreground/50",
-                  )}
-                />
+                  className="inline-flex items-center justify-center size-7 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "size-2.5 rounded-full transition-[transform,background-color,opacity] duration-200 ease-out",
+                      active
+                        ? "scale-125 bg-primary opacity-100"
+                        : "scale-100 bg-foreground/30 hover:bg-foreground/60",
+                    )}
+                  />
+                </button>
               );
             })}
           </div>

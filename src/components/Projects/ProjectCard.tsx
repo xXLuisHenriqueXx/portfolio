@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Globe, SaveOff } from "lucide-react";
 import { Github } from "@thesvg/react";
 
-import { Button } from "@src/components/ui/Button";
+import { Button, buttonVariants } from "@src/components/ui/Button";
 import { Card } from "@src/components/ui/Card";
 import { MEDIA_QUERIES } from "@src/constants/motion";
 import { cn } from "@src/lib/utils";
@@ -96,7 +96,7 @@ const ProjectCard = ({
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 w-full h-full bg-background/70">
             <SaveOff className="size-14 text-foreground/25" aria-hidden />
-            <span className="text-xs font-medium text-foreground/45 tabular-nums">
+            <span className="text-xs font-medium text-foreground/65 tabular-nums">
               {chapterNumber} / {totalLabel}
             </span>
           </div>
@@ -158,10 +158,9 @@ const ProjectCard = ({
               rel="noopener noreferrer"
               tabIndex={isInteractive ? 0 : -1}
               aria-label={`${t("projects-a11y.goToSourceCode")} - ${data.title}`}
+              className={buttonVariants({ variant: "outline", size: "icon" })}
             >
-              <Button variant="outline" size="icon" tabIndex={-1}>
-                <Github variant="mono" aria-hidden />
-              </Button>
+              <Github variant="mono" aria-hidden />
             </a>
           )}
 
@@ -172,10 +171,9 @@ const ProjectCard = ({
               rel="noopener noreferrer"
               tabIndex={isInteractive ? 0 : -1}
               aria-label={`${t("projects-a11y.goToDemo")} - ${data.title}`}
+              className={buttonVariants({ variant: "outline", size: "icon" })}
             >
-              <Button variant="outline" size="icon" tabIndex={-1}>
-                <Globe aria-hidden />
-              </Button>
+              <Globe aria-hidden />
             </a>
           )}
         </div>
