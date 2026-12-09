@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 
-export function refreshScrollTrigger(delay = 80) {
+export function refreshScrollTrigger(delay = 180) {
   if (typeof window === "undefined") return;
   if (refreshTimer) clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => {

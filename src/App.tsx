@@ -54,11 +54,21 @@ function App() {
 
       <Suspense fallback={null}>
         <About />
-        <Skills />
-        <Projects />
-        <Contact />
-        {enableCursor && <CustomCursor />}
       </Suspense>
+      <Suspense fallback={null}>
+        <Skills />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Projects />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Contact />
+      </Suspense>
+      {enableCursor && (
+        <Suspense fallback={null}>
+          <CustomCursor />
+        </Suspense>
+      )}
 
       <GradualBlur target="page" position="bottom" height="4rem" />
     </main>
