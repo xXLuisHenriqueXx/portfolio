@@ -31,6 +31,7 @@ const ProjectsList = ({
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isNearViewport, setIsNearViewport] = useState(false);
 
   const shouldPin = !prefersReducedMotion && data.length > 1;
 
@@ -38,10 +39,32 @@ const ProjectsList = ({
     setActiveIndex(0);
   }, [filterKey]);
 
+  useEffect(() => {
+    if (!shouldPin || isNearViewport) return;
+    const el = stageWrapperRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px 900px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldPin, isNearViewport]);
+
   useGSAP(
     () => {
       const stage = stageWrapperRef.current;
-      if (!stage || !shouldPin) {
+      if (!stage || !shouldPin || !isNearViewport) {
         triggerRef.current = null;
         return;
       }
@@ -181,7 +204,7 @@ const ProjectsList = ({
     },
     {
       scope: stageWrapperRef,
-      dependencies: [filterKey, shouldPin, data.length],
+      dependencies: [filterKey, shouldPin, isNearViewport, data.length],
       revertOnUpdate: true,
     },
   );
@@ -282,7 +305,7 @@ const ProjectsList = ({
                 aria-hidden={!isActive}
                 inert={!isActive}
                 className={cn(
-                  "absolute inset-0 w-full h-full will-change-transform",
+                  "absolute inset-0 w-full h-full",
                   isActive ? "z-20" : "z-10",
                 )}
               >
