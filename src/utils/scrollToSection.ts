@@ -15,6 +15,22 @@ export function registerLenisInstance(instance: LenisLike | null) {
   activeLenisInstance = instance;
 }
 
+export function scrollToPosition(top: number) {
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia(MEDIA_QUERIES.reducedMotion).matches;
+
+  if (activeLenisInstance && !prefersReduced) {
+    activeLenisInstance.scrollTo(top, { immediate: false });
+    return;
+  }
+
+  window.scrollTo({
+    top,
+    behavior: prefersReduced ? "auto" : "smooth",
+  });
+}
+
 export function scrollToSection(id: string) {
   const target = document.getElementById(id);
   if (!target) return;

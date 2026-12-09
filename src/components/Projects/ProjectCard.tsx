@@ -1,72 +1,42 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { SaveOff } from "lucide-react";
+import { ArrowUpRight, Globe, SaveOff } from "lucide-react";
+import { Github } from "@thesvg/react";
 
 import { Button } from "@src/components/ui/Button";
 import { Card } from "@src/components/ui/Card";
-import { gsap, useGSAP } from "@src/lib/gsap";
-import { MEDIA_QUERIES, MOTION_DISTANCE } from "@src/constants/motion";
+import { MEDIA_QUERIES } from "@src/constants/motion";
+import { cn } from "@src/lib/utils";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
 
 interface Props {
   data: ProjectItem;
+  index: number;
+  total: number;
+  isActive: boolean;
+  isInteractive: boolean;
   setShowModal: (showModal: boolean) => void;
   setSelectedProject: (project: ProjectItem) => void;
 }
 
-const MAX_TILT_DEG = 3.5;
+const MAX_TILT_DEG = 2.5;
 
-const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
+const ProjectCard = ({
+  data,
+  index,
+  total,
+  isActive,
+  isInteractive,
+  setShowModal,
+  setSelectedProject,
+}: Props) => {
   const { t } = useTranslation();
-  const cardRef = useRef<HTMLLIElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
-  const imageRef = useRef<HTMLImageElement | null>(null);
-
-  useGSAP(
-    () => {
-      const card = cardRef.current;
-      const img = imageRef.current;
-      if (!card || !img) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          isDesktop: MEDIA_QUERIES.desktop,
-          reducedMotion: MEDIA_QUERIES.reducedMotion,
-        },
-        (context) => {
-          const { isDesktop, reducedMotion } = context.conditions ?? {};
-          if (!isDesktop || reducedMotion) return;
-
-          const shift = MOTION_DISTANCE.parallaxPercent;
-          gsap.fromTo(
-            img,
-            { yPercent: -shift, scale: 1.14 },
-            {
-              yPercent: shift,
-              scale: 1.14,
-              ease: "none",
-              scrollTrigger: {
-                trigger: card,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
-        },
-      );
-
-      return () => mm.revert();
-    },
-    { scope: cardRef },
-  );
 
   const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
     const el = tiltRef.current;
-    if (!el || e.pointerType !== "mouse") return;
+    if (!el || !isInteractive || e.pointerType !== "mouse") return;
     if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
 
     const rect = el.getBoundingClientRect();
@@ -75,7 +45,7 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
     const rotateY = px * MAX_TILT_DEG * 2;
     const rotateX = -py * MAX_TILT_DEG * 2;
 
-    el.style.transform = `perspective(900px) translateY(-4px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
   };
 
   const handlePointerLeave = () => {
@@ -89,86 +59,128 @@ const ProjectCard = ({ data, setShowModal, setSelectedProject }: Props) => {
     setShowModal(true);
   };
 
+  const chapterNumber = String(index + 1).padStart(2, "0");
+  const totalLabel = String(total).padStart(2, "0");
+
   return (
-    <li
-      ref={cardRef}
-      data-project-card
+    <Card
+      ref={tiltRef}
       data-cursor="project"
-      className="flex w-full"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={cn(
+        "relative grid grid-cols-1 lg:grid-cols-12 items-stretch gap-5 lg:gap-7 w-full h-full p-4 sm:p-5 lg:p-6 rounded-3xl border border-border bg-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 motion-reduce:transition-none",
+        !isInteractive && "pointer-events-none",
+      )}
     >
-      <Card
-        ref={tiltRef}
-        onClick={openDetails}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        className="relative flex flex-col justify-between w-full p-4 md:p-5 rounded-3xl border border-border cursor-pointer transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 motion-reduce:transition-none"
+      {/* Visual preview column */}
+      <div
+        onClick={isInteractive ? openDetails : undefined}
+        className="relative lg:col-span-7 h-48 sm:h-60 lg:h-full min-h-48 lg:min-h-85 rounded-2xl overflow-hidden bg-background/50 border border-border/60 cursor-pointer"
       >
-        <div>
-          <data.tag />
+        <data.tag />
 
-          <div className="relative h-60 rounded-2xl overflow-hidden bg-background/50 border border-border/60">
-            {data.image ? (
-              <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover/card:scale-105 motion-reduce:transition-none">
-                <img
-                  ref={imageRef}
-                  className="w-full h-full object-cover"
-                  src={data.image}
-                  alt={`${t("projects-a11y.imageAlt")} ${data.title}`}
-                  loading="lazy"
-                  decoding="async"
-                  width={448}
-                  height={288}
-                />
-              </div>
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center w-full h-full bg-card">
-                <SaveOff className="size-16 text-foreground/25" aria-hidden />
-              </div>
-            )}
-
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-background/85 via-background/40 to-transparent pointer-events-none z-10" />
-
-            <div className="absolute bottom-3 left-3 right-3 flex flex-row flex-wrap items-center gap-1.5 z-20">
-              {data.technologies.map((technology, index) => (
-                <span
-                  key={index}
-                  className="inline-flex items-center justify-center size-7 rounded-lg bg-background/85 backdrop-blur-xs border border-border/80 transition-transform duration-200 ease-out group-hover/card:-translate-y-0.5 motion-reduce:transition-none"
-                  title={technology.name}
-                >
-                  <technology.icon
-                    className="size-4 text-foreground"
-                    variant="mono"
-                    aria-hidden
-                  />
-                </span>
-              ))}
-            </div>
+        {data.image ? (
+          <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover/card:scale-104 motion-reduce:transition-none">
+            <img
+              data-story-img
+              className="w-full h-full object-cover"
+              src={data.image}
+              alt={`${t("projects-a11y.imageAlt")} ${data.title}`}
+              loading="lazy"
+              decoding="async"
+              width={640}
+              height={400}
+            />
           </div>
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 w-full h-full bg-background/70">
+            <SaveOff className="size-14 text-foreground/25" aria-hidden />
+            <span className="text-xs font-medium text-foreground/45 tabular-nums">
+              {chapterNumber} / {totalLabel}
+            </span>
+          </div>
+        )}
+
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-background/75 via-background/25 to-transparent pointer-events-none z-10" />
+      </div>
+
+      {/* Narrative / storytelling column */}
+      <div className="lg:col-span-5 flex flex-col justify-between gap-y-4 lg:py-2">
+        <div className="flex flex-col gap-y-3">
+          <div className="flex items-center justify-between gap-2 text-xs text-foreground/65 tabular-nums">
+            <span className="font-semibold text-primary">
+              {chapterNumber} / {totalLabel}
+            </span>
+            <span>{data.createDate}</span>
+          </div>
+
+          <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
+            {data.title}
+          </h3>
+
+          <p className="text-xs sm:text-sm leading-relaxed text-foreground/75 line-clamp-3 lg:line-clamp-5">
+            {t(data.description[0])}
+          </p>
+
+          <ul className="flex flex-row flex-wrap gap-1.5 pt-1">
+            {data.technologies.map((technology, techIndex) => (
+              <li
+                key={techIndex}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-background/70 border border-border/80 text-xs text-foreground/85"
+              >
+                <technology.icon
+                  className="size-3.5 text-primary"
+                  variant="mono"
+                  aria-hidden
+                />
+                <span>{technology.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="flex flex-col items-center gap-y-4 w-full pt-4 px-1 text-center">
-          <div>
-            <h3 className="text-base font-semibold text-foreground">
-              {data.title}
-            </h3>
-            <p className="text-xs text-foreground/70 tabular-nums mt-0.5">
-              {data.createDate}
-            </p>
-          </div>
-
+        <div className="flex flex-row items-center gap-2 pt-1">
           <Button
-            className="w-full"
-            magnetic
-            onClick={(event) => {
-              event.stopPropagation();
-              openDetails();
-            }}
+            className="flex-1"
+            magnetic={isActive}
+            tabIndex={isInteractive ? 0 : -1}
+            onClick={openDetails}
           >
             {t("projects.details")}
+            <ArrowUpRight className="size-4" aria-hidden />
           </Button>
+
+          {data.code && (
+            <a
+              href={data.code}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isInteractive ? 0 : -1}
+              aria-label={`${t("projects-a11y.goToSourceCode")} - ${data.title}`}
+            >
+              <Button variant="outline" size="icon" tabIndex={-1}>
+                <Github variant="mono" aria-hidden />
+              </Button>
+            </a>
+          )}
+
+          {data.demo && (
+            <a
+              href={data.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isInteractive ? 0 : -1}
+              aria-label={`${t("projects-a11y.goToDemo")} - ${data.title}`}
+            >
+              <Button variant="outline" size="icon" tabIndex={-1}>
+                <Globe aria-hidden />
+              </Button>
+            </a>
+          )}
         </div>
-      </Card>
-    </li>
+      </div>
+    </Card>
   );
 };
 

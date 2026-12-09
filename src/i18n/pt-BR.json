@@ -129,6 +129,10 @@
     },
     "tags": ["Em andamento", "Concluído", "Novo"],
     "details": "Detalhes",
+    "story": {
+      "scrollHint": "Role para explorar os projetos",
+      "goToProject": "Ir para o projeto"
+    },
     "expense-assistant": {
       "description": [
         "Aplicativo mobile desenvolvido para auxiliar no controle financeiro pessoal, permitindo registrar, editar, excluir e acompanhar despesas mensais, além de gerenciar contas bancárias de forma prática.",

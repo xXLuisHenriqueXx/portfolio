@@ -123,6 +123,10 @@
     },
     "tags": ["In Progress", "Completed", "New"],
     "details": "Details",
+    "story": {
+      "scrollHint": "Scroll to explore projects",
+      "goToProject": "Jump to project"
+    },
     "expense-assistant": {
       "description": [
         "Mobile application developed to assist with personal financial control, allowing users to register, edit, delete, and track monthly expenses, as well as manage bank accounts in a practical way.",
