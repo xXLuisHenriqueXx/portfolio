@@ -1,7 +1,7 @@
 import { useRef, type Ref } from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@src/lib/utils";
 import { useMagnetic } from "@src/hooks/useMagnetic";
 
 const buttonVariants = cva(

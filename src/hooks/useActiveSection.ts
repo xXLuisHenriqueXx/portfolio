@@ -15,7 +15,7 @@ export const useActiveSection = <T extends string>(
   const [activeSection, setActiveSection] = useState<T>(sectionIds[0]);
 
   useEffect(() => {
-    const observed = new Set<HTMLElement>();
+    const observedById = new Map<T, HTMLElement>();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -39,24 +39,30 @@ export const useActiveSection = <T extends string>(
     );
 
     const syncSections = () => {
-      let foundCount = 0;
+      let realSectionCount = 0;
+
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el) {
-          foundCount++;
-          if (!observed.has(el)) {
-            observed.add(el);
-            observer.observe(el);
-          }
+        const prev = observedById.get(id);
+
+        if (el && el !== prev) {
+          if (prev) observer.unobserve(prev);
+          observedById.set(id, el);
+          observer.observe(el);
+        }
+
+        if (el && el.tagName === "SECTION") {
+          realSectionCount++;
         }
       }
-      return foundCount === sectionIds.length;
+
+      return realSectionCount === sectionIds.length;
     };
 
-    const allFound = syncSections();
+    const allRealSectionsMounted = syncSections();
     let mutationObserver: MutationObserver | null = null;
 
-    if (!allFound) {
+    if (!allRealSectionsMounted) {
       mutationObserver = new MutationObserver(() => {
         if (syncSections()) {
           mutationObserver?.disconnect();

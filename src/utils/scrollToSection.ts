@@ -10,9 +10,14 @@ interface LenisLike {
 }
 
 let activeLenisInstance: LenisLike | null = null;
+let mountBelowFoldCallback: (() => void) | null = null;
 
 export function registerLenisInstance(instance: LenisLike | null) {
   activeLenisInstance = instance;
+}
+
+export function registerBelowFoldMount(callback: (() => void) | null) {
+  mountBelowFoldCallback = callback;
 }
 
 export function scrollToPosition(top: number) {
@@ -32,6 +37,10 @@ export function scrollToPosition(top: number) {
 }
 
 export function scrollToSection(id: string) {
+  if (id !== "home") {
+    mountBelowFoldCallback?.();
+  }
+
   const target = document.getElementById(id);
   if (!target) return;
 

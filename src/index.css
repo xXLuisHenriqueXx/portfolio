@@ -28,10 +28,21 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+  size-adjust: 107.4%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-inter: "Inter Variable", sans-serif;
+  --font-inter: "Inter Variable", "Inter Fallback", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

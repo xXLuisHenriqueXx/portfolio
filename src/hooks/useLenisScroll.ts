@@ -6,6 +6,9 @@ import { registerLenisInstance } from "@src/utils/scrollToSection";
  * Enables Lenis smooth momentum scrolling across the ENTIRE site on desktop
  * fine-pointer devices (disabled when prefers-reduced-motion: reduce).
  *
+ * Defers loading until first user interaction (wheel, pointermove, keydown, scroll)
+ * so initial paint / FCP / TBT remain unaffected, then stays active site-wide.
+ *
  * Hero pendulum protection:
  * - `syncTouch: false` keeps native touch scrolling and pendant touch-action untouched.
  * - `prevent` excludes `#home svg` (the draggable pendulum pendant) and open `[role="dialog"]`
@@ -22,6 +25,7 @@ export function useLenisScroll() {
     if (reducedMq.matches || !finePointerMq.matches) return;
 
     let cancelled = false;
+    let initialized = false;
     let rafId: number | null = null;
     let lenisInstance: import("lenis").default | null = null;
     let scrollTriggerUpdate: (() => void) | null = null;
@@ -49,7 +53,9 @@ export function useLenisScroll() {
     };
 
     const init = async () => {
-      if (cancelled) return;
+      if (cancelled || initialized) return;
+      initialized = true;
+      removeTriggerListeners();
 
       const { default: Lenis } = await import("lenis");
       if (cancelled) return;
@@ -71,7 +77,6 @@ export function useLenisScroll() {
         scrollTriggerUpdate?.();
       });
 
-      // Lazily attach ScrollTrigger.update once GSAP chunk loads
       void import("@src/lib/gsap")
         .then(({ notifyScrollTriggerUpdate }) => {
           if (!cancelled) {
@@ -85,6 +90,34 @@ export function useLenisScroll() {
       startRaf();
     };
 
+    const triggerEvents: Array<keyof WindowEventMap> = [
+      "wheel",
+      "pointermove",
+      "keydown",
+      "scroll",
+    ];
+
+    const onFirstInteraction = () => {
+      void init();
+    };
+
+    const removeTriggerListeners = () => {
+      triggerEvents.forEach((evt) =>
+        window.removeEventListener(evt, onFirstInteraction),
+      );
+    };
+
+    if (window.scrollY > 0) {
+      void init();
+    } else {
+      triggerEvents.forEach((evt) =>
+        window.addEventListener(evt, onFirstInteraction, {
+          passive: true,
+          once: true,
+        }),
+      );
+    }
+
     const handlePreferenceChange = () => {
       if (reducedMq.matches || !finePointerMq.matches) {
         stopRaf();
@@ -97,12 +130,9 @@ export function useLenisScroll() {
     reducedMq.addEventListener("change", handlePreferenceChange);
     finePointerMq.addEventListener("change", handlePreferenceChange);
 
-    // Defer briefly so first paint is never blocked, then activate smoothly across the whole page
-    const timeoutHandle = setTimeout(() => void init(), 120);
-
     return () => {
       cancelled = true;
-      clearTimeout(timeoutHandle);
+      removeTriggerListeners();
       stopRaf();
       lenisInstance?.destroy();
       lenisInstance = null;
