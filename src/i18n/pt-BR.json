@@ -28,35 +28,59 @@
   },
 
   "home": {
-    "hello": "Olá, me chamo",
-    "andIAm": "e sou ",
-    "roles": {
-      "frontend": "Desenvolvedor Front-end",
-      "mobile": "Desenvolvedor Mobile",
-      "backend": "Desenvolvedor Back-end",
-      "fullstack": "Desenvolvedor Full-stack",
-      "freelancer": "Desenvolvedor Freelancer"
-    },
-    "introduction": "Desenvolvedor FullSatck Web e Mobile, dedicado a criar soluções elegantes e eficientes que melhoram a vida das pessoas.",
+    "seoTitle": "Luis Henrique Cardoso — Desenvolvedor Full Stack e Mobile",
+    "phrases": [
+      {
+        "pergunta": "Precisa de um site novo?",
+        "resposta": "Chama o Luis."
+      },
+      {
+        "pergunta": "Seu site está lento?",
+        "resposta": "Eu resolvo."
+      },
+      {
+        "pergunta": "Tem a ideia, mas não tem o código?",
+        "resposta": "Eu tenho."
+      },
+      {
+        "pergunta": "Seu produto ainda é só um rascunho?",
+        "resposta": "Vamos colocar no ar."
+      },
+      {
+        "pergunta": "Cansou de site que ninguém acessa?",
+        "resposta": "Eu faço um que converte."
+      },
+      {
+        "pergunta": "Precisa de um dev que entregue?",
+        "resposta": "Prazer, Luis."
+      },
+      {
+        "pergunta": "Seu app quebra no celular?",
+        "resposta": "Eu conserto."
+      },
+      {
+        "pergunta": "Falta alguém no time?",
+        "resposta": "Me chama."
+      }
+    ],
     "buttons": {
       "projects": "Meus projetos",
-      "contact": "Contato",
-      "resume": "Baixar meu Currículo"
+      "contact": "Contato"
     }
   },
 
   "home-a11y": {
-    "section": "Seção de ínicio",
-    "goTo": "Ir para"
+    "section": "Apresentação principal"
   },
 
   "about": {
+    "heading": "Sobre Luis Henrique Cardoso — Desenvolvedor Full Stack e Mobile",
     "paragraphs": [
-      "Olá! Eu sou Luis Henrique Cardoso, Desenvolvedor Full Stack e Mobile, apaixonado por criar soluções web e mobile robustas, escaláveis e centradas na melhor experiência do usuário. Meu trabalho abrange todo o ciclo de desenvolvimento, desde a concepção visual até a implementação de interfaces modernas, responsivas e bem estruturadas.",
-      "No frontend, atuo com React, React Native, Next.js e TypeScript, utilizando TailwindCSS, Tailwind Variants e Styled-Components para garantir consistência visual e interfaces elegantes. Para gerenciamento de estado e performance, emprego Zustand, criando aplicações interativas e eficientes.",
-      "No backend, desenvolvo com Node.js, Express, Fastify, NestJS e Ruby on Rails, aplicando Prisma ORM para um mapeamento seguro e eficiente do banco de dados. Todos os projetos são containerizados com Docker, garantindo portabilidade e ambientes bem configurados. Para testes, utilizo Jest, garantindo qualidade e confiabilidade no código.",
-      "Trabalho com bancos de dados PostgreSQL e MongoDB, aplicando melhores práticas de modelagem e performance. O versionamento de código é feito com Git, enquanto o design de interfaces é planejado no Figma. Toda a infraestrutura em nuvem é gerenciada com AWS, permitindo escalabilidade e otimização de custos.",
-      "Com esse conjunto de tecnologias, consigo entregar aplicações performáticas, escaláveis e de alta qualidade, sempre priorizando a experiência do usuário, boas práticas de desenvolvimento e soluções inovadoras."
+      "Olá! Eu sou Luis Henrique Cardoso, Desenvolvedor Full Stack e Mobile, focado na criação de sites institucionais, landing pages de alta conversão, sistemas web sob medida e aplicativos mobile robustos, escaláveis e centrados na melhor experiência do usuário.",
+      "No frontend, atuo com React, React Native, Next.js e TypeScript, utilizando TailwindCSS, Tailwind Variants e Styled-Components para entregar interfaces modernas, responsivas e otimizadas para performance e SEO técnico. Para gerenciamento de estado e performance, emprego Zustand, criando aplicações interativas e eficientes.",
+      "No backend, desenvolvo APIs e serviços com Node.js, Express, Fastify, NestJS e Ruby on Rails, aplicando Prisma ORM para um mapeamento seguro e eficiente do banco de dados. Os projetos são containerizados com Docker, garantindo portabilidade e ambientes bem configurados, com testes automatizados em Jest.",
+      "Trabalho com bancos de dados PostgreSQL e MongoDB, aplicando melhores práticas de modelagem e performance. O versionamento é feito com Git, o design de interfaces é planejado no Figma e a infraestrutura em nuvem é gerenciada com AWS.",
+      "Ofereço atendimento remoto para todo o Brasil e projetos internacionais, acompanhando desde o planejamento técnico até a publicação em produção. Entre em contato para conversar sobre seu projeto ou solicitar um orçamento."
     ],
     "ticket": {
       "experience": "anos de experiência",
@@ -78,7 +102,7 @@
 
   "skills": {
     "header": {
-      "title": "MINHAS HABILIDADES",
+      "title": "Minhas habilidades",
       "description": "Abaixo você pode visualizar com maior nível de detalhe as tecnologias e ferramentas que possuo conhecimento."
     },
     "skillsTitles": [
@@ -97,7 +121,7 @@
 
   "projects": {
     "header": {
-      "title": "MEUS PROJETOS",
+      "title": "Meus projetos",
       "description": "Abaixo você pode visualizar a comprovação das minhas habilidades descritas acima, por meio de projetos em que trabalhei."
     },
     "filter": {
@@ -107,6 +131,10 @@
     },
     "tags": ["Em andamento", "Concluído", "Novo"],
     "details": "Detalhes",
+    "story": {
+      "scrollHint": "Role para explorar os projetos",
+      "goToProject": "Ir para o projeto"
+    },
     "expense-assistant": {
       "description": [
         "Aplicativo mobile desenvolvido para auxiliar no controle financeiro pessoal, permitindo registrar, editar, excluir e acompanhar despesas mensais, além de gerenciar contas bancárias de forma prática.",
@@ -138,7 +166,8 @@
     },
     "buttons": {
       "code": "Código-fonte",
-      "demo": "Abrir demonstração"
+      "demo": "Abrir demonstração",
+      "close": "Fechar projeto"
     }
   },
 
@@ -152,8 +181,8 @@
 
   "contact": {
     "header": {
-      "title": "MEUS CONTATOS",
-      "description": "Abaixo você pode entrar em contato comigo, estou sempre aberto a propostas. Me chame para combinarmos nosso próximo projeto!"
+      "title": "Meus contatos",
+      "description": "Precisa de um site, sistema web ou aplicativo mobile? Atendo de forma remota para todo o Brasil e projetos internacionais — envie sua mensagem ou solicite um orçamento pelo formulário, e-mail ou WhatsApp."
     },
     "form": {
       "title": "Título",
@@ -167,7 +196,16 @@
     },
     "email": {
       "copy": "Copiar e-mail",
-      "copied": "Copiado!"
+      "copied": "Copiado"
+    },
+    "socialDivider": "Ou acesse minhas redes",
+    "validation": {
+      "titleRequired": "O título é obrigatório",
+      "titleMax": "O título deve ter no máximo 50 caracteres",
+      "nameRequired": "O nome é obrigatório",
+      "nameMax": "O nome deve ter no máximo 50 caracteres",
+      "messageRequired": "A mensagem é obrigatória",
+      "messageMax": "A mensagem deve ter no máximo 1000 caracteres"
     },
     "alert": {
       "success": "Abrindo seu aplicativo de e-mail..."
@@ -176,6 +214,13 @@
 
   "contact-a11y": {
     "section": "Seção de contato",
-    "goTo": "Ir para"
+    "goTo": "Ir para",
+    "socialLinks": "Redes sociais e contato direto"
+  },
+
+  "footer": {
+    "role": "Desenvolvedor Full Stack e Mobile",
+    "availability": "Atendimento remoto para todo o Brasil e projetos internacionais",
+    "navigation": "Navegação do rodapé"
   }
 }

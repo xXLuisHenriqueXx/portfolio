@@ -1,8 +1,11 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import SpotlightCard from "@src/components/ui/SpotlightCard";
-
 import type { AboutCertificate } from "@src/static/data/About.data";
+import { Card } from "../ui/Card";
+import { gsap, useGSAP } from "@src/lib/gsap";
+import { useScrollReveal } from "@src/hooks/useScrollReveal";
+import { MEDIA_QUERIES, MOTION_STAGGER } from "@src/constants/motion";
 
 interface Props {
   items: AboutCertificate[];
@@ -10,35 +13,91 @@ interface Props {
 
 const Certificates = ({ items }: Props) => {
   const { t } = useTranslation();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useScrollReveal(containerRef, {
+    selector: "[data-reveal-cert]",
+    stagger: MOTION_STAGGER.list,
+  });
+
+  useGSAP(
+    () => {
+      const container = containerRef.current;
+      if (!container) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          isDesktop: MEDIA_QUERIES.desktop,
+          isMobile: MEDIA_QUERIES.mobile,
+          reducedMotion: MEDIA_QUERIES.reducedMotion,
+        },
+        (context) => {
+          const { isDesktop, reducedMotion } = context.conditions ?? {};
+          if (reducedMotion) return;
+
+          const shift = isDesktop ? 8 : 5;
+          gsap.fromTo(
+            "[data-cert-badge]",
+            { y: shift },
+            {
+              y: -shift,
+              ease: "none",
+              scrollTrigger: {
+                trigger: container,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.5,
+              },
+            },
+          );
+        },
+      );
+
+      return () => mm.revert();
+    },
+    { scope: containerRef },
+  );
 
   return (
-    <div className="flex flex-col gap-y-2">
-      <h2 className="text-sm font-semibold">{t("about.certificates.title")}</h2>
+    <div ref={containerRef} className="flex flex-col gap-y-3">
+      <h3 className="text-sm font-semibold text-foreground/85">
+        {t("about.certificates.title")}
+      </h3>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="flex flex-col gap-y-3">
         {items.map(({ image, name, duration, description }) => (
-          <SpotlightCard
+          <Card
             key={name}
-            className="group relative flex flex-1 flex-col items-center justify-center aspect-square"
+            data-reveal-cert
+            className="flex flex-col sm:flex-row items-center gap-4 p-4 md:p-5 rounded-3xl border border-border transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 motion-reduce:transition-none"
           >
-            <img
-              className="absolute inset-0 w-[90%] h-[90%] m-auto object-cover -z-1"
-              src={image}
-              alt={t(name)}
-              loading="lazy"
-              decoding="async"
-              width={200}
-              height={200}
-            />
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-y-2 bg-background/90 backdrop-blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center">
-              <h3 className="text-xs md:text-sm font-bold text-secondary">
-                {t(name)}
-              </h3>
-              <p className="text-[10px] md:text-xs text-nowrap">{duration}</p>
-              <p className="text-[10px] md:text-xs">{t(description)}</p>
+            <div className="size-24 shrink-0 overflow-hidden flex items-center justify-center">
+              <img
+                data-cert-badge
+                className="size-24 object-contain transition-transform duration-300 ease-out group-hover/card:scale-105 motion-reduce:transition-none"
+                src={image}
+                alt={t(name)}
+                loading="lazy"
+                decoding="async"
+                width={96}
+                height={96}
+              />
             </div>
-          </SpotlightCard>
+
+            <div className="flex flex-col items-center sm:items-start gap-y-1 text-center sm:text-left">
+              <h4 className="text-sm md:text-base font-semibold text-foreground">
+                {t(name)}
+              </h4>
+              <p className="text-xs font-medium text-primary tabular-nums">
+                {duration}
+              </p>
+              <p className="text-xs md:text-sm text-foreground/75 leading-relaxed">
+                {t(description)}
+              </p>
+            </div>
+          </Card>
         ))}
       </div>
     </div>

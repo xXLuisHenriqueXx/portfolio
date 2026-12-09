@@ -20,23 +20,34 @@ export const BaseTag = ({ type, label, icon: Icon }: BaseTagProps) => {
 
   return (
     <div
-      className={cn("flex flex-row items-center gap-x-1", {
-        "text-primary": type === "diary",
-        "text-projects": type === "projects",
-        "text-graduation": type === "graduation",
-        "text-study": type === "study",
-      })}
+      className={cn(
+        "flex flex-row items-center gap-x-1.5 transition-transform duration-200 ease-out group-hover/skill:translate-y-0.5 motion-reduce:transition-none",
+        {
+          "text-primary": type === "diary",
+          "text-projects": type === "projects",
+          "text-graduation": type === "graduation",
+          "text-study": type === "study",
+        },
+      )}
     >
-      <Icon className="size-4" aria-hidden />
+      <Icon
+        className="size-3.5 transition-transform duration-200 ease-out group-hover/skill:scale-110 motion-reduce:transition-none"
+        aria-hidden
+      />
       <p
-        className={cn("p-2 rounded-lg text-[10px] font-semibold", {
-          "bg-primary/25": type === "diary",
-          "bg-projects/25": type === "projects",
-          "bg-graduation/25": type === "graduation",
-          "bg-study/25": type === "study",
-        })}
+        className={cn(
+          "px-2 py-1 rounded-lg text-[10px] font-semibold transition-colors duration-200",
+          {
+            "bg-primary/20 group-hover/skill:bg-primary/30": type === "diary",
+            "bg-projects/20 group-hover/skill:bg-projects/30":
+              type === "projects",
+            "bg-graduation/20 group-hover/skill:bg-graduation/30":
+              type === "graduation",
+            "bg-study/20 group-hover/skill:bg-study/30": type === "study",
+          },
+        )}
       >
-        # {t(label)}
+        {t(label)}
       </p>
     </div>
   );

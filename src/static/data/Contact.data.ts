@@ -1,7 +1,10 @@
 import type { ComponentType } from "react";
 import { Github, Linkedin, Whatsapp, type SvgIconProps } from "@thesvg/react";
 
+export type ContactButtonChannel = "github" | "linkedin" | "whatsapp";
+
 export interface ContactButton {
+  id: ContactButtonChannel;
   name: string;
   icon: ComponentType<SvgIconProps>;
   href: string;
@@ -12,26 +15,48 @@ interface ContactData {
   buttons: ContactButton[];
 }
 
-const phoneNumber = import.meta.env.VITE_PHONE_NUMBER;
-const message = `Olá, gostaria de entrar em contato para contratar seus serviços de desenvolvimento.`;
+function normalizeWhatsAppNumber(raw?: string): string | null {
+  if (!raw) return null;
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  // Brazilian local numbers (DDD + 8 or 9 digits) require country code 55 on wa.me
+  if (digits.length === 10 || digits.length === 11) {
+    return `55${digits}`;
+  }
+  return digits;
+}
+
+const normalizedPhone = normalizeWhatsAppNumber(
+  import.meta.env.VITE_PHONE_NUMBER,
+);
+const message =
+  "Olá! Vim pelo seu portfólio e gostaria de conversar sobre um projeto ou orçamento de desenvolvimento.";
+
+const socialButtons: ContactButton[] = [
+  {
+    id: "github",
+    name: "GitHub",
+    icon: Github,
+    href: "https://github.com/xXLuisHenriqueXx",
+  },
+  {
+    id: "linkedin",
+    name: "LinkedIn",
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/luis-henrique-cardoso-a2b833269/",
+  },
+];
+
+if (normalizedPhone) {
+  socialButtons.push({
+    id: "whatsapp",
+    name: "WhatsApp",
+    icon: Whatsapp,
+    href: `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`,
+  });
+}
 
 export const CONTACT_DATA: ContactData = {
   email: "luishenri567@gmail.com",
-  buttons: [
-    {
-      name: "GitHub",
-      icon: Github,
-      href: "https://github.com/xXLuisHenriqueXx",
-    },
-    {
-      name: "LinkedIn",
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/luis-henrique-cardoso-a2b833269/",
-    },
-    {
-      name: "Whatsapp",
-      icon: Whatsapp,
-      href: `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
-    },
-  ],
+  buttons: socialButtons,
 };

@@ -28,10 +28,21 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+  size-adjust: 107.4%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-inter: "Inter Variable", sans-serif;
+  --font-inter: "Inter Variable", "Inter Fallback", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -41,8 +52,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary-foreground: var(--primary-foreground);
   --color-projects: var(--projects);
   --color-graduation: var(--graduation);
   --color-study: var(--study);
@@ -68,36 +78,34 @@
 :root {
   --radius: 0.625rem;
 
-  --background: rgba(224, 217, 245, 1);
-  --foreground: rgba(39, 36, 53, 1);
-  --primary: rgba(137, 104, 234, 1);
-  --secondary: rgba(227, 140, 140, 1);
-  --secondary-foreground: rgba(39, 36, 53, 1);
+  --background: rgba(244, 242, 234, 1);
+  --foreground: rgba(11, 11, 11, 1);
+  --primary: rgba(86, 211, 100, 1);
+  --primary-foreground: rgba(11, 11, 11, 1);
 
   --graduation: rgb(193, 140, 78);
   --projects: rgb(71, 172, 122);
   --study: rgb(76, 122, 175);
 
-  --card: rgb(203, 195, 228);
-  --border: rgba(123, 83, 238, 0.1);
-  --ring: rgba(123, 83, 238, 0.1);
+  --card: rgb(252, 251, 248);
+  --border: rgba(11, 11, 11, 0.1);
+  --ring: rgba(86, 211, 100, 0.35);
   --destructive: rgba(176, 0, 32, 1);
 }
 
 .dark {
-  --background: rgba(20, 18, 28, 1);
-  --foreground: rgba(224, 217, 245, 1);
-  --primary: rgba(123, 83, 238, 1);
-  --secondary: rgba(250, 114, 104, 1);
-  --secondary-foreground: rgba(224, 217, 245, 1);
+  --background: rgba(11, 11, 11, 1);
+  --foreground: rgba(248, 248, 248, 1);
+  --primary: rgba(86, 211, 100, 1);
+  --primary-foreground: rgba(11, 11, 11, 1);
 
   --graduation: rgba(238, 202, 83, 1);
   --projects: rgba(83, 238, 158, 1);
   --study: rgba(83, 155, 238, 1);
 
-  --card: rgb(29, 26, 40);
-  --border: rgba(123, 83, 238, 0.25);
-  --ring: rgba(123, 83, 238, 0.25);
+  --card: rgb(20, 20, 20);
+  --border: rgba(248, 248, 248, 0.1);
+  --ring: rgba(86, 211, 100, 0.35);
   --destructive: rgba(207, 102, 121, 1);
 }
 
@@ -110,5 +118,105 @@
   }
   body {
     @apply bg-background text-foreground font-inter;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@keyframes field-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20%,
+  60% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  40%,
+  80% {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+.animate-field-shake {
+  animation: field-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes check-ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-mark-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-ring {
+  animation: check-ring-draw 370ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-check-mark {
+  animation: check-mark-draw 330ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+}
+
+/* View Transitions API circular reveal for theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-circle-reveal 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-custom-cursor="active"],
+  html[data-custom-cursor="active"] *:not(#home):not(#home *):not(input):not(textarea) {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit {
+    animation: none !important;
+  }
+  .animate-field-shake {
+    animation: none !important;
+  }
+  .animate-check-ring,
+  .animate-check-mark {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

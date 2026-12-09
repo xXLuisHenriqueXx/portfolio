@@ -1,4 +1,7 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useScrollReveal } from "@src/hooks/useScrollReveal";
+import { MOTION_STAGGER } from "@src/constants/motion";
 
 interface Props {
   items: string[];
@@ -6,11 +9,27 @@ interface Props {
 
 const Text = ({ items }: Props) => {
   const { t } = useTranslation();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useScrollReveal(containerRef, {
+    selector: "[data-reveal-paragraph]",
+    stagger: MOTION_STAGGER.list,
+  });
 
   return (
-    <div className="flex flex-1 flex-col gap-y-2">
+    <div ref={containerRef} className="flex flex-1 flex-col gap-y-3">
+      <h2
+        data-reveal-paragraph
+        className="text-sm font-semibold text-foreground/85"
+      >
+        {t("about.heading")}
+      </h2>
       {items.map((item, index) => (
-        <p key={index} className="text-sm md:text-base indent-8">
+        <p
+          key={index}
+          data-reveal-paragraph
+          className="text-sm md:text-base leading-relaxed indent-8 text-foreground/90"
+        >
           {t(item)}
         </p>
       ))}

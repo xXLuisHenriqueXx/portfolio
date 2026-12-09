@@ -28,35 +28,59 @@
   },
 
   "home": {
-    "hello": "Hello, my name is",
-    "andIAm": "and I'm a ",
-    "roles": {
-      "frontend": "Frontend Developer",
-      "mobile": "Mobile Developer",
-      "backend": "Backend Developer",
-      "fullstack": "Fullstack Developer",
-      "freelancer": "Freelancer Developer"
-    },
-    "introduction": "I'm a Fullstack Web and Mobile Developer, dedicated to creating elegant and efficient solutions that improve the lives of people.",
+    "seoTitle": "Luis Henrique Cardoso — Full Stack & Mobile Developer",
+    "phrases": [
+      {
+        "pergunta": "Need a new website?",
+        "resposta": "Call Luis."
+      },
+      {
+        "pergunta": "Is your site slow?",
+        "resposta": "I fix it."
+      },
+      {
+        "pergunta": "Got an idea, no code?",
+        "resposta": "I've got it."
+      },
+      {
+        "pergunta": "Product still just a draft?",
+        "resposta": "Let's ship it."
+      },
+      {
+        "pergunta": "Tired of sites nobody visits?",
+        "resposta": "I make it convert."
+      },
+      {
+        "pergunta": "Need a dev who delivers?",
+        "resposta": "Hi, I'm Luis."
+      },
+      {
+        "pergunta": "App breaking on mobile?",
+        "resposta": "Consider it fixed."
+      },
+      {
+        "pergunta": "Missing someone on your team?",
+        "resposta": "Reach out."
+      }
+    ],
     "buttons": {
       "projects": "My projects",
-      "contact": "Contact me",
-      "resume": "Download Curriculum"
+      "contact": "Contact me"
     }
   },
 
   "home-a11y": {
-    "section": "Home section",
-    "goTo": "Go to"
+    "section": "Hero introduction"
   },
 
   "about": {
+    "heading": "About Luis Henrique Cardoso — Full Stack & Mobile Developer",
     "paragraphs": [
-      "Hello! I am Luis Henrique Cardoso, Full Stack and Mobile Developer, passionate about creating robust, scalable web and mobile solutions centered on the best user experience. My work covers the entire development cycle, from visual conception to the implementation of modern, responsive, and well-structured interfaces.",
-      "On the frontend, I work with React, React Native, Next.js and TypeScript, using TailwindCSS, Tailwind Variants and Styled-Components to ensure visual consistency and elegant interfaces. For state management and performance, I use Zustand, creating interactive and efficient applications.",
-      "On the backend, I develop with Node.js, Express, Fastify, NestJS and Ruby on Rails, applying Prisma ORM for safe and efficient database mapping. All projects are containerized with Docker, ensuring portability and well-configured environments. For testing, I use Jest, ensuring quality and reliability in the code.",
-      "I work with PostgreSQL and MongoDB databases, applying best practices for modeling and performance. Code versioning is done with Git, while interface design is planned in Figma. All cloud infrastructure is managed with AWS, enabling scalability and cost optimization.",
-      "With this set of technologies, I am able to deliver high-performance, scalable and high-quality applications, always prioritizing user experience, good development practices and innovative solutions."
+      "Hello! I am Luis Henrique Cardoso, a Full Stack and Mobile Developer focused on building high-converting websites, custom web applications, and scalable mobile apps centered on user experience.",
+      "On the frontend, I work with React, React Native, Next.js, and TypeScript, using TailwindCSS, Tailwind Variants, and Styled-Components to deliver modern, responsive interfaces optimized for performance and technical SEO. For state management, I use Zustand to build fast, interactive applications.",
+      "On the backend, I develop APIs and services with Node.js, Express, Fastify, NestJS, and Ruby on Rails, applying Prisma ORM for safe and efficient database access. Projects are containerized with Docker for portability and tested with Jest for reliability.",
+      "I work with PostgreSQL and MongoDB databases applying best practices for modeling and performance. Version control is handled with Git, interface design is planned in Figma, and cloud infrastructure is managed on AWS.",
+      "I work remotely with clients across Brazil and internationally, covering every stage from architecture to production launch. Reach out to discuss your project or request a quote."
     ],
     "ticket": {
       "experience": "years of experience",
@@ -78,7 +102,7 @@
 
   "skills": {
     "header": {
-      "title": "MY SKILLS",
+      "title": "My skills",
       "description": "Below you can see with greater detail the technologies and tools that I have knowledge of."
     },
     "skillsTitles": ["Languages", "Frontend", "Backend", "Database", "Others"],
@@ -91,7 +115,7 @@
 
   "projects": {
     "header": {
-      "title": "MY PROJECTS",
+      "title": "My projects",
       "description": "Below you can see proof of the skills described above, through projects I have worked on."
     },
     "filter": {
@@ -101,6 +125,10 @@
     },
     "tags": ["In Progress", "Completed", "New"],
     "details": "Details",
+    "story": {
+      "scrollHint": "Scroll to explore projects",
+      "goToProject": "Jump to project"
+    },
     "expense-assistant": {
       "description": [
         "Mobile application developed to assist with personal financial control, allowing users to register, edit, delete, and track monthly expenses, as well as manage bank accounts in a practical way.",
@@ -132,7 +160,8 @@
     },
     "buttons": {
       "code": "Source code",
-      "demo": "Open demo"
+      "demo": "Open demo",
+      "close": "Close project"
     }
   },
 
@@ -146,8 +175,8 @@
 
   "contact": {
     "header": {
-      "title": "MY CONTACTS",
-      "description": "Below you can contact me, I'm always open to proposals. Call me so we can discuss our next project!"
+      "title": "My contacts",
+      "description": "Need a website, custom web system, or mobile app? Available remotely for Brazil and international projects — send a message or request a quote via the form, email, or WhatsApp."
     },
     "form": {
       "title": "Title",
@@ -161,7 +190,16 @@
     },
     "email": {
       "copy": "Copy email",
-      "copied": "Copied!"
+      "copied": "Copied"
+    },
+    "socialDivider": "Or find me on",
+    "validation": {
+      "titleRequired": "Title is required",
+      "titleMax": "Title must be at most 50 characters",
+      "nameRequired": "Name is required",
+      "nameMax": "Name must be at most 50 characters",
+      "messageRequired": "Message is required",
+      "messageMax": "Message must be at most 1000 characters"
     },
     "alert": {
       "success": "Opening your email app..."
@@ -170,6 +208,13 @@
 
   "contact-a11y": {
     "section": "Contact section",
-    "goTo": "Go to"
+    "goTo": "Go to",
+    "socialLinks": "Social profiles and direct contact"
+  },
+
+  "footer": {
+    "role": "Full Stack & Mobile Developer",
+    "availability": "Remote availability across Brazil and international projects",
+    "navigation": "Footer navigation"
   }
 }

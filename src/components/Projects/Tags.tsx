@@ -12,17 +12,15 @@ const BaseTag = ({ type, label, icon: Icon }: BaseTagProps) => {
   const { t } = useTranslation();
 
   return (
-    <div
-      className={cn(
-        "absolute top-4 left-4 flex flex-row items-center gap-x-2 px-4 py-2 rounded-xl z-10",
-        {
-          "bg-primary/70": type === "in-progress",
-          "bg-projects/70": type === "completed",
-          "bg-graduation/70": type === "new",
-        },
-      )}
-    >
-      <Icon className="size-4" aria-hidden />
+    <div className="absolute top-3 left-3 z-20 flex flex-row items-center gap-x-1.5 px-3 py-1.5 rounded-full bg-background/85 backdrop-blur-xs border border-border text-foreground">
+      <Icon
+        className={cn("size-3.5", {
+          "text-primary": type === "in-progress",
+          "text-projects": type === "completed",
+          "text-graduation": type === "new",
+        })}
+        aria-hidden
+      />
       <p className="text-xs font-medium">{t(label)}</p>
     </div>
   );

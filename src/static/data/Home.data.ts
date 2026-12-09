@@ -1,6 +1,10 @@
+import { scrollToSection } from "@src/utils/scrollToSection";
+
 export interface HomeButton {
+  id: string;
+  href: string;
   label: string;
-  variant: "outline" | "gradient";
+  variant: "outline" | "default";
   action: () => void;
 }
 
@@ -19,25 +23,18 @@ export const HOME_DATA: HomeData = {
   ],
   buttons: [
     {
+      id: "projects",
+      href: "#projects",
       label: "home.buttons.projects",
       variant: "outline",
-      action: () =>
-        document
-          .getElementById("projects")
-          ?.scrollIntoView({ behavior: "smooth" }),
+      action: () => scrollToSection("projects"),
     },
     {
+      id: "contact",
+      href: "#contact",
       label: "home.buttons.contact",
-      variant: "outline",
-      action: () =>
-        document
-          .getElementById("contact")
-          ?.scrollIntoView({ behavior: "smooth" }),
-    },
-    {
-      label: "home.buttons.resume",
-      variant: "gradient",
-      action: () => {},
+      variant: "default",
+      action: () => scrollToSection("contact"),
     },
   ],
 };
