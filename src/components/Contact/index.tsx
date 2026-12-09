@@ -18,8 +18,9 @@ import { Button } from "@src/components/ui/Button";
 import { Separator } from "@src/components/ui/Separator";
 import { OrbitingCircles } from "@src/components/ui/OrbitingCircles";
 import LottieCheck from "@src/components/ui/LottieCheck";
+import { gsap, useGSAP } from "@src/lib/gsap";
 import { useScrollReveal } from "@src/hooks/useScrollReveal";
-import { MOTION_STAGGER } from "@src/constants/motion";
+import { MEDIA_QUERIES, MOTION_STAGGER } from "@src/constants/motion";
 import FormEmail from "./FormEmail";
 import QuickAccessButtons from "./QuickAccessButtons";
 
@@ -35,6 +36,52 @@ const Contact = () => {
     selector: "[data-contact-reveal]",
     stagger: MOTION_STAGGER.list,
   });
+
+  useGSAP(
+    () => {
+      const container = contentRef.current;
+      if (!container) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          isDesktop: MEDIA_QUERIES.desktop,
+          reducedMotion: MEDIA_QUERIES.reducedMotion,
+        },
+        (context) => {
+          const { isDesktop, reducedMotion } = context.conditions ?? {};
+          if (!isDesktop || reducedMotion) return;
+
+          const layers: Array<{ selector: string; offset: number }> = [
+            { selector: "[data-contact-orbit='outer']", offset: 34 },
+            { selector: "[data-contact-orbit='inner']", offset: 18 },
+            { selector: "[data-contact-orbit='core']", offset: 8 },
+          ];
+
+          layers.forEach(({ selector, offset }) => {
+            gsap.fromTo(
+              selector,
+              { y: offset },
+              {
+                y: -offset,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: container,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.7,
+                },
+              },
+            );
+          });
+        },
+      );
+
+      return () => mm.revert();
+    },
+    { scope: contentRef },
+  );
 
   const handleCopyEmail = async () => {
     await navigator.clipboard.writeText(email);
@@ -113,25 +160,37 @@ const Contact = () => {
           className="relative hidden lg:flex flex-col items-center justify-center w-full h-125 overflow-hidden"
         >
           <div
+            data-contact-orbit="core"
             aria-hidden="true"
             className="absolute size-24 rounded-full border border-border bg-card/60 flex items-center justify-center"
           >
             <span className="size-2.5 rounded-full bg-primary" />
           </div>
 
-          <OrbitingCircles iconSize={44} radius={200}>
-            <React aria-hidden />
-            <Typescript aria-hidden />
-            <TailwindCss aria-hidden />
-            <Nextdotjs aria-hidden />
-            <Nodedotjs aria-hidden />
-          </OrbitingCircles>
-          <OrbitingCircles iconSize={36} radius={120} reverse speed={2}>
-            <Fastify aria-hidden />
-            <Nestjs aria-hidden />
-            <Postgresql aria-hidden />
-            <Prisma aria-hidden />
-          </OrbitingCircles>
+          <div
+            data-contact-orbit="outer"
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <OrbitingCircles iconSize={44} radius={200}>
+              <React aria-hidden />
+              <Typescript aria-hidden />
+              <TailwindCss aria-hidden />
+              <Nextdotjs aria-hidden />
+              <Nodedotjs aria-hidden />
+            </OrbitingCircles>
+          </div>
+
+          <div
+            data-contact-orbit="inner"
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <OrbitingCircles iconSize={36} radius={120} reverse speed={2}>
+              <Fastify aria-hidden />
+              <Nestjs aria-hidden />
+              <Postgresql aria-hidden />
+              <Prisma aria-hidden />
+            </OrbitingCircles>
+          </div>
         </div>
       </div>
     </section>
