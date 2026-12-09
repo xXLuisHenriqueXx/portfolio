@@ -39,7 +39,7 @@ export function scrollToSection(id: string) {
     typeof window !== "undefined" &&
     window.matchMedia(MEDIA_QUERIES.reducedMotion).matches;
 
-  if (activeLenisInstance && !prefersReduced && id !== "home") {
+  if (activeLenisInstance && !prefersReduced) {
     activeLenisInstance.scrollTo(target, { immediate: false });
     return;
   }

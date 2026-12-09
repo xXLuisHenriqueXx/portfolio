@@ -3,15 +3,14 @@ import { MEDIA_QUERIES } from "@src/constants/motion";
 import { registerLenisInstance } from "@src/utils/scrollToSection";
 
 /**
- * Lazily enables Lenis smooth scrolling ONLY outside the #home hero section,
- * on fine-pointer desktop devices, and when prefers-reduced-motion is not set.
+ * Enables Lenis smooth momentum scrolling across the ENTIRE site on desktop
+ * fine-pointer devices (disabled when prefers-reduced-motion: reduce).
  *
- * Hero isolation guarantees:
- * - `prevent` returns true for any node inside `#home`, so Lenis never intercepts
- *   wheel or pointer events while interacting with the pendulum.
- * - `syncTouch: false` preserves native touch behavior.
- * - The Lenis rAF loop automatically stops while `#home` dominates the viewport,
- *   leaving 100% of frame budget to the hero pendulum physics.
+ * Hero pendulum protection:
+ * - `syncTouch: false` keeps native touch scrolling and pendant touch-action untouched.
+ * - `prevent` excludes `#home svg` (the draggable pendulum pendant) and open `[role="dialog"]`
+ *   modals so pointer/wheel interactions there remain 100% native.
+ * - Syncs directly with GSAP `ScrollTrigger.update()` on every Lenis scroll frame.
  */
 export function useLenisScroll() {
   useEffect(() => {
@@ -25,8 +24,7 @@ export function useLenisScroll() {
     let cancelled = false;
     let rafId: number | null = null;
     let lenisInstance: import("lenis").default | null = null;
-    let heroObserver: IntersectionObserver | null = null;
-    let isHeroDominant = true;
+    let scrollTriggerUpdate: (() => void) | null = null;
 
     const stopRaf = () => {
       if (rafId !== null) {
@@ -36,12 +34,10 @@ export function useLenisScroll() {
     };
 
     const startRaf = () => {
-      if (rafId !== null || !lenisInstance || isHeroDominant || cancelled) {
-        return;
-      }
+      if (rafId !== null || !lenisInstance || cancelled) return;
 
       const tick = (time: number) => {
-        if (!lenisInstance || isHeroDominant || cancelled) {
+        if (!lenisInstance || cancelled) {
           stopRaf();
           return;
         }
@@ -55,56 +51,38 @@ export function useLenisScroll() {
     const init = async () => {
       if (cancelled) return;
 
-      const [{ default: Lenis }] = await Promise.all([import("lenis")]);
+      const { default: Lenis } = await import("lenis");
       if (cancelled) return;
 
       const lenis = new Lenis({
-        duration: 1.05,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.08,
+        wheelMultiplier: 1.15,
         smoothWheel: true,
         syncTouch: false,
-        prevent: (node) => Boolean(node.closest("#home")),
+        prevent: (node) =>
+          Boolean(node.closest("#home svg")) ||
+          Boolean(node.closest('[role="dialog"]')),
       });
 
       lenisInstance = lenis;
       registerLenisInstance(lenis);
 
-      const syncScrollTrigger = async () => {
-        try {
-          const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-          lenis.on("scroll", () => {
-            ScrollTrigger.update();
-          });
-        } catch {
-          // ScrollTrigger not loaded yet; safe to ignore
-        }
-      };
-      void syncScrollTrigger();
+      lenis.on("scroll", () => {
+        scrollTriggerUpdate?.();
+      });
 
-      const heroEl = document.getElementById("home");
-      if (heroEl) {
-        heroObserver = new IntersectionObserver(
-          (entries) => {
-            const entry = entries[0];
-            if (!entry) return;
-            // Pause Lenis while more than 35% of #home is visible
-            const heroVisible = entry.intersectionRatio > 0.35;
-            isHeroDominant = heroVisible;
-            if (heroVisible) {
-              lenis.stop();
-              stopRaf();
-            } else {
-              lenis.start();
-              startRaf();
-            }
-          },
-          { threshold: [0, 0.35, 0.6] },
-        );
-        heroObserver.observe(heroEl);
-      } else {
-        isHeroDominant = false;
-        startRaf();
-      }
+      // Lazily attach ScrollTrigger.update once GSAP chunk loads
+      void import("@src/lib/gsap")
+        .then(({ notifyScrollTriggerUpdate }) => {
+          if (!cancelled) {
+            scrollTriggerUpdate = notifyScrollTriggerUpdate;
+          }
+        })
+        .catch(() => {
+          // Ignore if GSAP chunk is unavailable
+        });
+
+      startRaf();
     };
 
     const handlePreferenceChange = () => {
@@ -119,25 +97,13 @@ export function useLenisScroll() {
     reducedMq.addEventListener("change", handlePreferenceChange);
     finePointerMq.addEventListener("change", handlePreferenceChange);
 
-    let idleHandle: number | null = null;
-    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
-
-    if ("requestIdleCallback" in window) {
-      idleHandle = window.requestIdleCallback(() => void init(), {
-        timeout: 1200,
-      });
-    } else {
-      timeoutHandle = setTimeout(() => void init(), 400);
-    }
+    // Defer briefly so first paint is never blocked, then activate smoothly across the whole page
+    const timeoutHandle = setTimeout(() => void init(), 120);
 
     return () => {
       cancelled = true;
-      if (idleHandle !== null && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleHandle);
-      }
-      if (timeoutHandle !== null) clearTimeout(timeoutHandle);
+      clearTimeout(timeoutHandle);
       stopRaf();
-      heroObserver?.disconnect();
       lenisInstance?.destroy();
       lenisInstance = null;
       registerLenisInstance(null);
