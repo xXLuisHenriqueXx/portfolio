@@ -69,14 +69,14 @@ const ProjectCard = ({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={cn(
-        "relative grid grid-cols-1 lg:grid-cols-12 items-stretch gap-5 lg:gap-7 w-full h-full p-4 sm:p-5 lg:p-6 rounded-3xl border border-border bg-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 motion-reduce:transition-none",
+        "relative grid grid-cols-1 lg:grid-cols-12 items-stretch gap-3.5 sm:gap-5 lg:gap-7 w-full h-full p-3.5 sm:p-5 lg:p-6 rounded-3xl border border-border bg-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-primary/40 hover:shadow-xl hover:shadow-black/10 motion-reduce:transition-none",
         !isInteractive && "pointer-events-none",
       )}
     >
       {/* Visual preview column */}
       <div
         onClick={isInteractive ? openDetails : undefined}
-        className="relative lg:col-span-7 h-48 sm:h-60 lg:h-full min-h-48 lg:min-h-85 rounded-2xl overflow-hidden bg-background/50 border border-border/60 cursor-pointer"
+        className="relative lg:col-span-7 h-36 sm:h-48 lg:h-full min-h-36 lg:min-h-80 rounded-2xl overflow-hidden bg-background/50 border border-border/60 cursor-pointer"
       >
         <data.tag />
 
@@ -106,8 +106,8 @@ const ProjectCard = ({
       </div>
 
       {/* Narrative / storytelling column */}
-      <div className="lg:col-span-5 flex flex-col justify-between gap-y-4 lg:py-2">
-        <div className="flex flex-col gap-y-3">
+      <div className="lg:col-span-5 flex flex-col justify-between gap-y-3 lg:py-1 min-h-0">
+        <div className="flex flex-col gap-y-2 sm:gap-y-2.5 min-h-0">
           <div className="flex items-center justify-between gap-2 text-xs text-foreground/65 tabular-nums">
             <span className="font-semibold text-primary">
               {chapterNumber} / {totalLabel}
@@ -115,19 +115,19 @@ const ProjectCard = ({
             <span>{data.createDate}</span>
           </div>
 
-          <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
+          <h3 className="text-lg sm:text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
             {data.title}
           </h3>
 
-          <p className="text-xs sm:text-sm leading-relaxed text-foreground/75 line-clamp-3 lg:line-clamp-5">
+          <p className="text-xs sm:text-sm leading-relaxed text-foreground/75 line-clamp-2 sm:line-clamp-3 lg:line-clamp-5">
             {t(data.description[0])}
           </p>
 
-          <ul className="flex flex-row flex-wrap gap-1.5 pt-1">
+          <ul className="flex flex-row flex-wrap gap-1.5 pt-0.5">
             {data.technologies.map((technology, techIndex) => (
               <li
                 key={techIndex}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-background/70 border border-border/80 text-xs text-foreground/85"
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-background/70 border border-border/80 text-[11px] sm:text-xs text-foreground/85"
               >
                 <technology.icon
                   className="size-3.5 text-primary"

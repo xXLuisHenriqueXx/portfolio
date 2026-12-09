@@ -30,6 +30,7 @@ const Certificates = ({ items }: Props) => {
       mm.add(
         {
           isDesktop: MEDIA_QUERIES.desktop,
+          isMobile: MEDIA_QUERIES.mobile,
           reducedMotion: MEDIA_QUERIES.reducedMotion,
         },
         (context) => {

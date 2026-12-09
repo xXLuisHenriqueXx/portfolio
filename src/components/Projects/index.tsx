@@ -33,17 +33,19 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative flex flex-col justify-center self-center gap-y-10 w-full max-w-6xl py-24 px-6"
+      className="relative w-full"
       aria-label={t("projects-a11y.section")}
     >
-      <Header
-        title={t("projects.header.title")}
-        description={t("projects.header.description")}
-      />
-
-      <Filter filter={filter} setFilter={setFilter} items={buttons} />
-
       <ProjectsList
+        header={
+          <Header
+            title={t("projects.header.title")}
+            description={t("projects.header.description")}
+          />
+        }
+        filterBar={
+          <Filter filter={filter} setFilter={setFilter} items={buttons} />
+        }
         data={filteredProjects}
         filterKey={filter}
         setShowModal={handleSetShowModal}
