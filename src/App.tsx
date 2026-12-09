@@ -12,6 +12,7 @@ const About = lazy(() => import("./components/About"));
 const Skills = lazy(() => import("./components/Skills"));
 const Projects = lazy(() => import("./components/Projects"));
 const Contact = lazy(() => import("./components/Contact"));
+const Footer = lazy(() => import("./components/Footer"));
 const GradualBlur = lazy(() => import("./components/ui/GradualBlur"));
 const CustomCursor = lazy(() => import("./components/ui/CustomCursor"));
 
@@ -64,11 +65,46 @@ function App() {
       observer.observe(sentinelRef.current);
     }
 
+    // Idle fallback guarantees headless crawlers mount below-fold sections
+    // without blocking initial paint or TBT.
+    let idleId: number | null = null;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    const winWithIdle = window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        options?: { timeout?: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof winWithIdle.requestIdleCallback === "function") {
+      idleId = winWithIdle.requestIdleCallback(
+        () => {
+          activate();
+          cleanup();
+        },
+        { timeout: 2200 },
+      );
+    } else {
+      fallbackTimer = setTimeout(() => {
+        activate();
+        cleanup();
+      }, 1800);
+    }
+
     const cleanup = () => {
       interactionEvents.forEach((evt) =>
         window.removeEventListener(evt, onInteract),
       );
       observer?.disconnect();
+      if (idleId !== null && typeof winWithIdle.cancelIdleCallback === "function") {
+        winWithIdle.cancelIdleCallback(idleId);
+        idleId = null;
+      }
+      if (fallbackTimer !== null) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
     };
 
     interactionEvents.forEach((evt) =>
@@ -96,51 +132,59 @@ function App() {
   }, [belowFoldReady]);
 
   return (
-    <main className="relative flex flex-col min-w-full min-h-screen overflow-x-clip">
+    <div className="relative flex flex-col min-w-full min-h-screen overflow-x-clip">
       <Navbar activeScreen={activeScreen} />
 
-      <Home />
+      <main className="relative flex flex-col min-w-full flex-1">
+        <Home />
 
-      <div ref={sentinelRef} className="w-full min-h-44">
-        {belowFoldReady && (
-          <Suspense fallback={null}>
-            <TechMarquee />
-          </Suspense>
-        )}
-      </div>
-
-      {belowFoldReady ? (
-        <>
-          <Suspense fallback={<div id="about" className="min-h-svh" />}>
-            <About />
-          </Suspense>
-          <Suspense fallback={<div id="skills" className="min-h-svh" />}>
-            <Skills />
-          </Suspense>
-          <Suspense fallback={<div id="projects" className="min-h-svh" />}>
-            <Projects />
-          </Suspense>
-          <Suspense fallback={<div id="contact" className="min-h-svh" />}>
-            <Contact />
-          </Suspense>
-          <Suspense fallback={null}>
-            <GradualBlur target="page" position="bottom" height="4rem" />
-          </Suspense>
-          {enableCursor && (
+        <div ref={sentinelRef} className="w-full min-h-44">
+          {belowFoldReady && (
             <Suspense fallback={null}>
-              <CustomCursor />
+              <TechMarquee />
             </Suspense>
           )}
-        </>
-      ) : (
-        <>
-          <div id="about" className="min-h-svh" />
-          <div id="skills" className="min-h-svh" />
-          <div id="projects" className="min-h-svh" />
-          <div id="contact" className="min-h-svh" />
-        </>
+        </div>
+
+        {belowFoldReady ? (
+          <>
+            <Suspense fallback={<div id="about" className="min-h-svh" />}>
+              <About />
+            </Suspense>
+            <Suspense fallback={<div id="skills" className="min-h-svh" />}>
+              <Skills />
+            </Suspense>
+            <Suspense fallback={<div id="projects" className="min-h-svh" />}>
+              <Projects />
+            </Suspense>
+            <Suspense fallback={<div id="contact" className="min-h-svh" />}>
+              <Contact />
+            </Suspense>
+            <Suspense fallback={null}>
+              <GradualBlur target="page" position="bottom" height="4rem" />
+            </Suspense>
+            {enableCursor && (
+              <Suspense fallback={null}>
+                <CustomCursor />
+              </Suspense>
+            )}
+          </>
+        ) : (
+          <>
+            <div id="about" className="min-h-svh" />
+            <div id="skills" className="min-h-svh" />
+            <div id="projects" className="min-h-svh" />
+            <div id="contact" className="min-h-svh" />
+          </>
+        )}
+      </main>
+
+      {belowFoldReady && (
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       )}
-    </main>
+    </div>
   );
 }
 

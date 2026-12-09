@@ -15,12 +15,13 @@ import {
   type ContactFormValues,
 } from "@src/schemas/ContactSchema";
 import { CONTACT_DATA } from "@src/static/data/Contact.data";
+import { trackEvent } from "@src/utils/analytics";
 
 const FLOATING_LABEL_CLASS =
   "pointer-events-none absolute left-4 top-3.5 origin-left px-1 text-sm text-foreground/60 transition-[transform,color,background-color] duration-200 ease-out motion-reduce:transition-none peer-focus:-translate-y-6 peer-focus:scale-85 peer-focus:bg-background peer-focus:text-primary peer-[:not(:placeholder-shown)]:-translate-y-6 peer-[:not(:placeholder-shown)]:scale-85 peer-[:not(:placeholder-shown)]:bg-background peer-[:not(:placeholder-shown)]:text-foreground/80 peer-aria-invalid:text-destructive";
 
 const FormEmail = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -52,7 +53,8 @@ const FormEmail = () => {
     );
 
     const mailtoUrl = `mailto:${CONTACT_DATA.email}?subject=${subject}&body=${body}`;
-    window.open(mailtoUrl, "_blank", "noopener,noreferrer");
+    trackEvent("contact_form_submit", { language: i18n.language });
+    window.location.href = mailtoUrl;
 
     reset();
     setTimeout(() => {

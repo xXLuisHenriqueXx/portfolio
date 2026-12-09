@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Globe, ImageOff, X } from "lucide-react";
 import { Github } from "@thesvg/react";
 
-import { Button } from "@src/components/ui/Button";
+import { Button, buttonVariants } from "@src/components/ui/Button";
 import ScaleIn from "@src/components/ui/animations/ScaleIn";
 import { Card } from "@src/components/ui/Card";
 import { MOTION_DURATION, MOTION_EASE } from "@src/constants/motion";
+import { cn } from "@src/lib/utils";
+import { trackEvent } from "@src/utils/analytics";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
 import useDismiss from "@src/hooks/useDismiss";
@@ -138,12 +140,17 @@ const Modal = ({ open, onClose, data }: Props) => {
                   href={data.code}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={t("projects-a11y.goToSourceCode")}
+                  onClick={() =>
+                    trackEvent("project_code_click", {
+                      project: data.title,
+                      location: "modal",
+                    })
+                  }
+                  aria-label={`${t("projects-a11y.goToSourceCode")} - ${data.title}`}
+                  className={cn(buttonVariants({ variant: "default" }), "w-full")}
                 >
-                  <Button className="w-full" tabIndex={-1} magnetic>
-                    <Github variant="mono" aria-hidden />
-                    {t("projects.buttons.code")}
-                  </Button>
+                  <Github variant="mono" aria-hidden />
+                  {t("projects.buttons.code")}
                 </a>
               ) : (
                 <Button className="w-full" disabled>
@@ -157,12 +164,17 @@ const Modal = ({ open, onClose, data }: Props) => {
                   href={data.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={t("projects-a11y.goToDemo")}
+                  onClick={() =>
+                    trackEvent("project_demo_click", {
+                      project: data.title,
+                      location: "modal",
+                    })
+                  }
+                  aria-label={`${t("projects-a11y.goToDemo")} - ${data.title}`}
+                  className={cn(buttonVariants({ variant: "default" }), "w-full")}
                 >
-                  <Button className="w-full" tabIndex={-1} magnetic>
-                    <Globe aria-hidden />
-                    {t("projects.buttons.demo")}
-                  </Button>
+                  <Globe aria-hidden />
+                  {t("projects.buttons.demo")}
                 </a>
               ) : (
                 <Button className="w-full" disabled>

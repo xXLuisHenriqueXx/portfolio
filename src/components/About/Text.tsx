@@ -18,6 +18,12 @@ const Text = ({ items }: Props) => {
 
   return (
     <div ref={containerRef} className="flex flex-1 flex-col gap-y-3">
+      <h2
+        data-reveal-paragraph
+        className="text-sm font-semibold text-foreground/85"
+      >
+        {t("about.heading")}
+      </h2>
       {items.map((item, index) => (
         <p
           key={index}

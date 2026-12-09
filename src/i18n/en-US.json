@@ -28,6 +28,7 @@
   },
 
   "home": {
+    "seoTitle": "Luis Henrique Cardoso — Full Stack & Mobile Developer",
     "phrases": [
       {
         "pergunta": "Need a new website?",
@@ -73,12 +74,13 @@
   },
 
   "about": {
+    "heading": "About Luis Henrique Cardoso — Full Stack & Mobile Developer",
     "paragraphs": [
-      "Hello! I am Luis Henrique Cardoso, Full Stack and Mobile Developer, passionate about creating robust, scalable web and mobile solutions centered on the best user experience. My work covers the entire development cycle, from visual conception to the implementation of modern, responsive, and well-structured interfaces.",
-      "On the frontend, I work with React, React Native, Next.js and TypeScript, using TailwindCSS, Tailwind Variants and Styled-Components to ensure visual consistency and elegant interfaces. For state management and performance, I use Zustand, creating interactive and efficient applications.",
-      "On the backend, I develop with Node.js, Express, Fastify, NestJS and Ruby on Rails, applying Prisma ORM for safe and efficient database mapping. All projects are containerized with Docker, ensuring portability and well-configured environments. For testing, I use Jest, ensuring quality and reliability in the code.",
-      "I work with PostgreSQL and MongoDB databases, applying best practices for modeling and performance. Code versioning is done with Git, while interface design is planned in Figma. All cloud infrastructure is managed with AWS, enabling scalability and cost optimization.",
-      "With this set of technologies, I am able to deliver high-performance, scalable and high-quality applications, always prioritizing user experience, good development practices and innovative solutions."
+      "Hello! I am Luis Henrique Cardoso, a Full Stack and Mobile Developer focused on building high-converting websites, custom web applications, and scalable mobile apps centered on user experience.",
+      "On the frontend, I work with React, React Native, Next.js, and TypeScript, using TailwindCSS, Tailwind Variants, and Styled-Components to deliver modern, responsive interfaces optimized for performance and technical SEO. For state management, I use Zustand to build fast, interactive applications.",
+      "On the backend, I develop APIs and services with Node.js, Express, Fastify, NestJS, and Ruby on Rails, applying Prisma ORM for safe and efficient database access. Projects are containerized with Docker for portability and tested with Jest for reliability.",
+      "I work with PostgreSQL and MongoDB databases applying best practices for modeling and performance. Version control is handled with Git, interface design is planned in Figma, and cloud infrastructure is managed on AWS.",
+      "I work remotely with clients across Brazil and internationally, covering every stage from architecture to production launch. Reach out to discuss your project or request a quote."
     ],
     "ticket": {
       "experience": "years of experience",
@@ -174,7 +176,7 @@
   "contact": {
     "header": {
       "title": "My contacts",
-      "description": "Below you can contact me, I'm always open to proposals. Reach out so we can discuss our next project."
+      "description": "Need a website, custom web system, or mobile app? Available remotely for Brazil and international projects — send a message or request a quote via the form, email, or WhatsApp."
     },
     "form": {
       "title": "Title",
@@ -206,6 +208,13 @@
 
   "contact-a11y": {
     "section": "Contact section",
-    "goTo": "Go to"
+    "goTo": "Go to",
+    "socialLinks": "Social profiles and direct contact"
+  },
+
+  "footer": {
+    "role": "Full Stack & Mobile Developer",
+    "availability": "Remote availability across Brazil and international projects",
+    "navigation": "Footer navigation"
   }
 }

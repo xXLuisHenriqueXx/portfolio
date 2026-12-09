@@ -1,12 +1,13 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Globe, SaveOff } from "lucide-react";
 import { Github } from "@thesvg/react";
 
 import { Button, buttonVariants } from "@src/components/ui/Button";
 import { Card } from "@src/components/ui/Card";
-import { MEDIA_QUERIES } from "@src/constants/motion";
+import { usePrefersReducedMotion } from "@src/hooks/usePrefersReducedMotion";
 import { cn } from "@src/lib/utils";
+import { trackEvent } from "@src/utils/analytics";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
 
@@ -32,23 +33,48 @@ const ProjectCard = ({
   setSelectedProject,
 }: Props) => {
   const { t } = useTranslation();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const tiltRef = useRef<HTMLDivElement | null>(null);
+  const tiltRafRef = useRef<number | null>(null);
+  const pendingPointerRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (tiltRafRef.current !== null) {
+        cancelAnimationFrame(tiltRafRef.current);
+      }
+    };
+  }, []);
 
   const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
-    const el = tiltRef.current;
-    if (!el || !isInteractive || e.pointerType !== "mouse") return;
-    if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) return;
+    if (!tiltRef.current || !isInteractive || e.pointerType !== "mouse") return;
+    if (prefersReducedMotion) return;
 
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotateY = px * MAX_TILT_DEG * 2;
-    const rotateX = -py * MAX_TILT_DEG * 2;
+    pendingPointerRef.current = { x: e.clientX, y: e.clientY };
+    if (tiltRafRef.current !== null) return;
 
-    el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    tiltRafRef.current = requestAnimationFrame(() => {
+      tiltRafRef.current = null;
+      const el = tiltRef.current;
+      const point = pendingPointerRef.current;
+      if (!el || !point) return;
+
+      const rect = el.getBoundingClientRect();
+      const px = (point.x - rect.left) / rect.width - 0.5;
+      const py = (point.y - rect.top) / rect.height - 0.5;
+      const rotateY = px * MAX_TILT_DEG * 2;
+      const rotateX = -py * MAX_TILT_DEG * 2;
+
+      el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
   };
 
   const handlePointerLeave = () => {
+    if (tiltRafRef.current !== null) {
+      cancelAnimationFrame(tiltRafRef.current);
+      tiltRafRef.current = null;
+    }
+    pendingPointerRef.current = null;
     const el = tiltRef.current;
     if (!el) return;
     el.style.transform = "";
@@ -157,6 +183,12 @@ const ProjectCard = ({
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={isInteractive ? 0 : -1}
+              onClick={() =>
+                trackEvent("project_code_click", {
+                  project: data.title,
+                  location: "card",
+                })
+              }
               aria-label={`${t("projects-a11y.goToSourceCode")} - ${data.title}`}
               className={buttonVariants({ variant: "outline", size: "icon" })}
             >
@@ -170,6 +202,12 @@ const ProjectCard = ({
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={isInteractive ? 0 : -1}
+              onClick={() =>
+                trackEvent("project_demo_click", {
+                  project: data.title,
+                  location: "card",
+                })
+              }
               aria-label={`${t("projects-a11y.goToDemo")} - ${data.title}`}
               className={buttonVariants({ variant: "outline", size: "icon" })}
             >

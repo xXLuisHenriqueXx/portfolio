@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Check } from "lucide-react";
 import { usePrefersReducedMotion } from "@src/hooks/usePrefersReducedMotion";
 
@@ -7,42 +6,13 @@ interface LottieCheckProps {
   className?: string;
 }
 
+/**
+ * Lightweight SVG replacement for the previous lottie-web check animation.
+ * Preserves the exact 64x64 ring + checkmark geometry and timing without
+ * loading the ~169 KB lottie_light runtime.
+ */
 const LottieCheck = ({ size = 20, className }: LottieCheckProps) => {
-  const containerRef = useRef<HTMLSpanElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const container = containerRef.current;
-    if (!container) return;
-
-    let cancelled = false;
-    let animation: { destroy: () => void } | null = null;
-
-    const load = async () => {
-      const [{ default: lottie }, { CHECK_SUCCESS_LOTTIE }] = await Promise.all([
-        import("lottie-web/build/player/lottie_light"),
-        import("@src/assets/lottie/checkSuccess"),
-      ]);
-
-      if (cancelled || !containerRef.current) return;
-
-      animation = lottie.loadAnimation({
-        container: containerRef.current,
-        renderer: "svg",
-        loop: false,
-        autoplay: true,
-        animationData: CHECK_SUCCESS_LOTTIE,
-      });
-    };
-
-    void load();
-
-    return () => {
-      cancelled = true;
-      animation?.destroy();
-    };
-  }, [prefersReducedMotion]);
 
   if (prefersReducedMotion) {
     return (
@@ -55,8 +25,11 @@ const LottieCheck = ({ size = 20, className }: LottieCheckProps) => {
   }
 
   return (
-    <span
-      ref={containerRef}
+    <svg
+      viewBox="0 0 64 64"
+      width={size}
+      height={size}
+      fill="none"
       aria-hidden="true"
       className={className}
       style={{
@@ -65,7 +38,30 @@ const LottieCheck = ({ size = 20, className }: LottieCheckProps) => {
         height: size,
         flexShrink: 0,
       }}
-    />
+    >
+      <circle
+        cx="32"
+        cy="32"
+        r="26"
+        stroke="currentColor"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        strokeDasharray="164"
+        strokeDashoffset="164"
+        transform="rotate(-90 32 32)"
+        className="animate-check-ring"
+      />
+      <path
+        d="M20 33L28.5 41.5L44.5 24.5"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray="40"
+        strokeDashoffset="40"
+        className="animate-check-mark"
+      />
+    </svg>
   );
 };
 

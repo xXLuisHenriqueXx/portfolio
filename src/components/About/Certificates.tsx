@@ -62,9 +62,9 @@ const Certificates = ({ items }: Props) => {
 
   return (
     <div ref={containerRef} className="flex flex-col gap-y-3">
-      <h2 className="text-sm font-semibold text-foreground/85">
+      <h3 className="text-sm font-semibold text-foreground/85">
         {t("about.certificates.title")}
-      </h2>
+      </h3>
 
       <div className="flex flex-col gap-y-3">
         {items.map(({ image, name, duration, description }) => (
@@ -87,9 +87,9 @@ const Certificates = ({ items }: Props) => {
             </div>
 
             <div className="flex flex-col items-center sm:items-start gap-y-1 text-center sm:text-left">
-              <h3 className="text-sm md:text-base font-semibold text-foreground">
+              <h4 className="text-sm md:text-base font-semibold text-foreground">
                 {t(name)}
-              </h3>
+              </h4>
               <p className="text-xs font-medium text-primary tabular-nums">
                 {duration}
               </p>

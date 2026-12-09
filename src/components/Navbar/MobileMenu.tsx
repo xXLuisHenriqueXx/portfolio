@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AnimatePresence } from "motion/react";
 
 import { Card } from "@src/components/ui/Card";
-import { Button } from "@src/components/ui/Button";
+import { buttonVariants } from "@src/components/ui/Button";
 import SlideIn from "@src/components/ui/animations/SlideIn";
 
 import { cn } from "@src/lib/utils";
@@ -43,13 +43,18 @@ const MobileMenu = ({ open, onClose, active, items }: Props) => {
               {items.map(({ id, text, icon: Icon, action }) => {
                 const isActive = active === id;
                 return (
-                  <Button
+                  <a
                     key={id}
-                    className={cn("relative w-full justify-start px-5", {
-                      "bg-primary/15 text-primary font-semibold": isActive,
-                    })}
-                    variant="ghost"
-                    onClick={() => {
+                    href={`#${id}`}
+                    className={cn(
+                      buttonVariants({ variant: "ghost" }),
+                      "relative w-full justify-start px-5",
+                      {
+                        "bg-primary/15 text-primary font-semibold": isActive,
+                      },
+                    )}
+                    onClick={(event) => {
+                      event.preventDefault();
                       action();
                       onClose();
                     }}
@@ -61,7 +66,7 @@ const MobileMenu = ({ open, onClose, active, items }: Props) => {
                     {isActive && (
                       <span className="absolute top-1/2 right-4 -translate-y-1/2 size-2 bg-primary rounded-full" />
                     )}
-                  </Button>
+                  </a>
                 );
               })}
             </nav>

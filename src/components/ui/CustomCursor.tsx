@@ -159,12 +159,16 @@ const CustomCursor = () => {
       }
     };
 
+    let scrollRafId: number | null = null;
     const onScroll = () => {
-      if (lastClientY < 0) return;
-      const elAtPoint = document.elementFromPoint(lastClientX, lastClientY);
-      if (isInsideHero(elAtPoint, lastClientY) || isTextInput(elAtPoint)) {
-        setVisibility(false);
-      }
+      if (lastClientY < 0 || scrollRafId !== null) return;
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = null;
+        const elAtPoint = document.elementFromPoint(lastClientX, lastClientY);
+        if (isInsideHero(elAtPoint, lastClientY) || isTextInput(elAtPoint)) {
+          setVisibility(false);
+        }
+      });
     };
 
     const onPointerDown = () => {
@@ -193,6 +197,7 @@ const CustomCursor = () => {
     window.addEventListener("blur", onLeaveWindow);
 
     return () => {
+      if (scrollRafId !== null) cancelAnimationFrame(scrollRafId);
       root.removeAttribute(CURSOR_ATTR);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);

@@ -25,6 +25,7 @@ import FormEmail from "./FormEmail";
 import QuickAccessButtons from "./QuickAccessButtons";
 
 import { CONTACT_DATA } from "@src/static/data/Contact.data";
+import { trackEvent } from "@src/utils/analytics";
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -84,7 +85,20 @@ const Contact = () => {
   );
 
   const handleCopyEmail = async () => {
-    await navigator.clipboard.writeText(email);
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = email;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+    trackEvent("email_copy", { location: "contact" });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -115,7 +129,13 @@ const Contact = () => {
           >
             <div className="flex items-center gap-x-2 min-w-0">
               <Mail className="size-4 shrink-0 text-foreground/70" aria-hidden />
-              <span className="text-sm truncate select-all">{email}</span>
+              <a
+                href={`mailto:${email}`}
+                onClick={() => trackEvent("email_click", { location: "contact" })}
+                className="text-sm truncate select-all hover:text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm"
+              >
+                {email}
+              </a>
             </div>
 
             <Button

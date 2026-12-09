@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@src/components/ui/Button";
+import { buttonVariants } from "@src/components/ui/Button";
 import { cn } from "@src/lib/utils";
 import type { HomeButton } from "@src/static/data/Home.data";
 
@@ -29,7 +29,7 @@ const UserActions = ({
 
   return (
     <div className="flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-lg sm:flex-row">
-      {items.map(({ label, variant, action }) => {
+      {items.map(({ href, label, variant, action }) => {
         const isHovered = hoveredKey === label;
         const isFocused = focusedKey === label;
         const isPrimaryButton = variant === "default";
@@ -66,24 +66,37 @@ const UserActions = ({
               isFocused && "outline-2! outline-offset-4! outline-foreground!",
             );
 
+        const sharedClassName = cn(
+          buttonVariants({ variant }),
+          "flex-1 cursor-pointer px-6 min-h-12",
+          colorClasses,
+          focusClasses,
+        );
+
+        if (!interactive) {
+          return (
+            <span key={label} aria-hidden="true" className={sharedClassName}>
+              {t(label)}
+            </span>
+          );
+        }
+
         return (
-          <Button
+          <a
             key={label}
-            variant={variant}
-            tabIndex={interactive ? undefined : -1}
-            onClick={interactive ? action : undefined}
-            onMouseEnter={interactive ? () => onHoverKey?.(label) : undefined}
-            onMouseLeave={interactive ? () => onHoverKey?.(null) : undefined}
-            onFocus={interactive ? () => onFocusKey?.(label) : undefined}
-            onBlur={interactive ? () => onFocusKey?.(null) : undefined}
-            className={cn(
-              "flex-1 cursor-pointer px-6 min-h-12",
-              colorClasses,
-              focusClasses,
-            )}
+            href={href}
+            onClick={(event) => {
+              event.preventDefault();
+              action();
+            }}
+            onMouseEnter={() => onHoverKey?.(label)}
+            onMouseLeave={() => onHoverKey?.(null)}
+            onFocus={() => onFocusKey?.(label)}
+            onBlur={() => onFocusKey?.(null)}
+            className={sharedClassName}
           >
             {t(label)}
-          </Button>
+          </a>
         );
       })}
     </div>

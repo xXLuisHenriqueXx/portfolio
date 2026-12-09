@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@src/components/ui/Button";
+import { buttonVariants } from "@src/components/ui/Button";
 
 import type { NavbarLink } from "@src/static/data/Navbar.data";
 import { cn } from "@src/lib/utils";
@@ -21,7 +21,7 @@ interface IndicatorState {
 const DesktopLinks = ({ items, active }: Props) => {
   const { t, i18n } = useTranslation();
   const navRef = useRef<HTMLElement | null>(null);
-  const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState<IndicatorState>({
     left: 0,
     width: 0,
@@ -29,12 +29,12 @@ const DesktopLinks = ({ items, active }: Props) => {
   });
 
   const measureActive = useCallback(() => {
-    const activeBtn = buttonRefs.current[active];
-    if (!activeBtn) return;
+    const activeLink = linkRefs.current[active];
+    if (!activeLink) return;
 
     setIndicator({
-      left: activeBtn.offsetLeft,
-      width: activeBtn.offsetWidth,
+      left: activeLink.offsetLeft,
+      width: activeLink.offsetWidth,
       ready: true,
     });
   }, [active]);
@@ -69,23 +69,27 @@ const DesktopLinks = ({ items, active }: Props) => {
         const isActive = active === id;
 
         return (
-          <Button
+          <a
             key={id}
-            ref={(el: HTMLButtonElement | null) => {
-              buttonRefs.current[id] = el;
+            href={`#${id}`}
+            ref={(el: HTMLAnchorElement | null) => {
+              linkRefs.current[id] = el;
             }}
             className={cn(
+              buttonVariants({ variant: "ghost" }),
               "relative z-10 h-10 px-5 transition-colors duration-200 hover:bg-transparent",
               isActive
                 ? "text-primary font-semibold"
                 : "text-foreground/80 hover:text-foreground",
             )}
-            variant="ghost"
-            onClick={action}
+            onClick={(event) => {
+              event.preventDefault();
+              action();
+            }}
             aria-current={isActive ? "page" : undefined}
           >
             {t(text)}
-          </Button>
+          </a>
         );
       })}
     </nav>

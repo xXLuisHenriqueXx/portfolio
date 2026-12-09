@@ -1,6 +1,8 @@
 import type { MouseEvent, RefObject } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@src/lib/utils";
 import { HOME_DATA } from "@src/static/data/Home.data";
+import { scrollToSection } from "@src/utils/scrollToSection";
 import UserActions from "./UserActions";
 
 export type HeroPhraseVariant = "question" | "answer";
@@ -28,7 +30,6 @@ const HeroPhrase = ({
   text,
   srContext,
   interactive,
-  reducedMotion,
   textRef,
   isCtaFocused = false,
   onCtaFocusChange,
@@ -37,16 +38,13 @@ const HeroPhrase = ({
   onHoverAction,
   onFocusAction,
 }: HeroPhraseProps) => {
+  const { t } = useTranslation();
   const isAnswer = variant === "answer";
 
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!interactive) return;
-    const contactSection = document.getElementById("contact");
-    if (!contactSection) return;
     event.preventDefault();
-    contactSection.scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
+    scrollToSection("contact");
   };
 
   return (
@@ -60,6 +58,7 @@ const HeroPhrase = ({
     >
       {interactive && isAnswer ? (
         <h1 className="m-0">
+          <span className="sr-only">{t("home.seoTitle")} — </span>
           <a
             ref={textRef as RefObject<HTMLAnchorElement | null>}
             href="#contact"
