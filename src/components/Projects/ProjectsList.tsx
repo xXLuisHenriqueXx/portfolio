@@ -26,24 +26,68 @@ interface Props {
   setSelectedProject: (project: ProjectItem) => void;
 }
 
-const ProjectsList = ({
+interface StageProps {
+  header: ReactNode;
+  filterBar: ReactNode;
+  data: ProjectItem[];
+  setShowModal: (showModal: boolean) => void;
+  setSelectedProject: (project: ProjectItem) => void;
+}
+
+interface PinnedStageProps extends StageProps {
+  filterKey: string;
+}
+
+const StaticProjectsStage = ({
+  header,
+  filterBar,
+  data,
+  setShowModal,
+  setSelectedProject,
+}: StageProps) => {
+  useEffect(() => {
+    refreshScrollTrigger(60);
+  }, [data.length]);
+
+  return (
+    <div className="relative flex flex-col justify-center gap-y-6 w-full max-w-6xl mx-auto py-24 px-4 sm:px-6">
+      {header}
+      {filterBar}
+      <ul className="flex flex-col gap-6 w-full">
+        {data.map((item, index) => (
+          <li key={item.id} className="w-full">
+            <ProjectCard
+              data={item}
+              index={index}
+              total={data.length}
+              isActive
+              isInteractive
+              setShowModal={setShowModal}
+              setSelectedProject={setSelectedProject}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+const PinnedProjectsStage = ({
   header,
   filterBar,
   data,
   filterKey,
   setShowModal,
   setSelectedProject,
-}: Props) => {
+}: PinnedStageProps) => {
   const { t } = useTranslation();
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   const pinContainerRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const shouldPin = !prefersReducedMotion && data.length > 1;
+  const safeActiveIndex = Math.min(activeIndex, Math.max(0, data.length - 1));
 
   useEffect(() => {
     setActiveIndex(0);
@@ -51,7 +95,7 @@ const ProjectsList = ({
 
   useLayoutEffect(() => {
     const pinContainer = pinContainerRef.current;
-    if (!pinContainer || !shouldPin) {
+    if (!pinContainer) {
       triggerRef.current = null;
       return;
     }
@@ -187,7 +231,7 @@ const ProjectsList = ({
       mm.revert();
       triggerRef.current = null;
     };
-  }, [filterKey, shouldPin, data.length]);
+  }, [filterKey, data.length]);
 
   const jumpToChapter = useCallback(
     (index: number) => {
@@ -199,30 +243,6 @@ const ProjectsList = ({
     },
     [data.length],
   );
-
-  if (!shouldPin) {
-    return (
-      <div className="relative flex flex-col justify-center gap-y-6 w-full max-w-6xl mx-auto py-24 px-4 sm:px-6">
-        {header}
-        {filterBar}
-        <ul className="flex flex-col gap-6 w-full">
-          {data.map((item, index) => (
-            <li key={item.id} className="w-full">
-              <ProjectCard
-                data={item}
-                index={index}
-                total={data.length}
-                isActive
-                isInteractive
-                setShowModal={setShowModal}
-                setSelectedProject={setSelectedProject}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
 
   return (
     /* Outer React-owned div isolates GSAP pin-spacer DOM mutations cleanly */
@@ -248,7 +268,7 @@ const ProjectsList = ({
                 aria-label={t("projects.story.goToProject")}
               >
                 {data.map((project, idx) => {
-                  const active = idx === activeIndex;
+                  const active = idx === safeActiveIndex;
                   return (
                     <button
                       key={project.id}
@@ -289,7 +309,7 @@ const ProjectsList = ({
           <div className="relative w-full h-[clamp(370px,54svh,470px)]">
             <ul className="relative w-full h-full">
               {data.map((item, index) => {
-                const isActive = index === activeIndex;
+                const isActive = index === safeActiveIndex;
                 return (
                   <li
                     key={item.id}
@@ -318,6 +338,43 @@ const ProjectsList = ({
         </div>
       </div>
     </div>
+  );
+};
+
+const ProjectsList = ({
+  header,
+  filterBar,
+  data,
+  filterKey,
+  setShowModal,
+  setSelectedProject,
+}: Props) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const shouldPin = !prefersReducedMotion && data.length > 1;
+
+  if (!shouldPin) {
+    return (
+      <StaticProjectsStage
+        key="static"
+        header={header}
+        filterBar={filterBar}
+        data={data}
+        setShowModal={setShowModal}
+        setSelectedProject={setSelectedProject}
+      />
+    );
+  }
+
+  return (
+    <PinnedProjectsStage
+      key="pinned"
+      header={header}
+      filterBar={filterBar}
+      data={data}
+      filterKey={filterKey}
+      setShowModal={setShowModal}
+      setSelectedProject={setSelectedProject}
+    />
   );
 };
 

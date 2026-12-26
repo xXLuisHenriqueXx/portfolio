@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { useRef, useState, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 
 import Header from "@src/components/ui/Header";
@@ -11,11 +11,13 @@ import {
   PROJECTS_DATA,
   type ProjectItem,
 } from "@src/static/data/Projects.data";
+import { scrollToSection } from "@src/utils/scrollToSection";
 
 const Projects = () => {
   const { t } = useTranslation();
   const { projects, buttons } = PROJECTS_DATA;
 
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [filter, setFilter] = useState<string>("");
   const [showModal, setShowModal] = useState<boolean>(false);
   const [hasOpenedModal, setHasOpenedModal] = useState<boolean>(false);
@@ -25,6 +27,18 @@ const Projects = () => {
     return project.type.toLowerCase().includes(filter.toLowerCase());
   });
 
+  const handleSetFilter = (nextFilter: string) => {
+    if (nextFilter === filter) return;
+    setFilter(nextFilter);
+
+    requestAnimationFrame(() => {
+      const rect = sectionRef.current?.getBoundingClientRect();
+      if (rect && (rect.top < -20 || rect.top > window.innerHeight * 0.5)) {
+        scrollToSection("projects");
+      }
+    });
+  };
+
   const handleSetShowModal = (next: boolean) => {
     if (next) setHasOpenedModal(true);
     setShowModal(next);
@@ -32,6 +46,7 @@ const Projects = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="relative w-full"
       aria-label={t("projects-a11y.section")}
@@ -44,7 +59,7 @@ const Projects = () => {
           />
         }
         filterBar={
-          <Filter filter={filter} setFilter={setFilter} items={buttons} />
+          <Filter filter={filter} setFilter={handleSetFilter} items={buttons} />
         }
         data={filteredProjects}
         filterKey={filter}
