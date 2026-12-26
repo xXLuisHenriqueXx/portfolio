@@ -28,7 +28,7 @@
   },
 
   "home": {
-    "seoTitle": "Luis Henrique Cardoso — Desenvolvedor Full Stack e Mobile",
+    "seoTitle": "Luis Henrique Cardoso — Desenvolvedor Web e Full Stack em Santa Maria, RS",
     "phrases": [
       {
         "pergunta": "Precisa de um site novo?",
@@ -65,7 +65,7 @@
     ],
     "buttons": {
       "projects": "Meus projetos",
-      "contact": "Contato"
+      "contact": "Solicitar orçamento"
     }
   },
 
@@ -74,13 +74,13 @@
   },
 
   "about": {
-    "heading": "Sobre Luis Henrique Cardoso — Desenvolvedor Full Stack e Mobile",
+    "heading": "Sobre Luis Henrique Cardoso — Desenvolvedor Web e Full Stack em Santa Maria, RS",
     "paragraphs": [
-      "Olá! Eu sou Luis Henrique Cardoso, Desenvolvedor Full Stack e Mobile, focado na criação de sites institucionais, landing pages de alta conversão, sistemas web sob medida e aplicativos mobile robustos, escaláveis e centrados na melhor experiência do usuário.",
+      "Olá! Eu sou Luis Henrique Cardoso, Desenvolvedor Web e Full Stack em Santa Maria - RS, focado na criação de sites institucionais, landing pages de alta conversão, modernização de sites e sistemas web sob medida, além de aplicativos mobile escaláveis e centrados na melhor experiência do usuário.",
       "No frontend, atuo com React, React Native, Next.js e TypeScript, utilizando TailwindCSS, Tailwind Variants e Styled-Components para entregar interfaces modernas, responsivas e otimizadas para performance e SEO técnico. Para gerenciamento de estado e performance, emprego Zustand, criando aplicações interativas e eficientes.",
       "No backend, desenvolvo APIs e serviços com Node.js, Express, Fastify, NestJS e Ruby on Rails, aplicando Prisma ORM para um mapeamento seguro e eficiente do banco de dados. Os projetos são containerizados com Docker, garantindo portabilidade e ambientes bem configurados, com testes automatizados em Jest.",
       "Trabalho com bancos de dados PostgreSQL e MongoDB, aplicando melhores práticas de modelagem e performance. O versionamento é feito com Git, o design de interfaces é planejado no Figma e a infraestrutura em nuvem é gerenciada com AWS.",
-      "Ofereço atendimento remoto para todo o Brasil e projetos internacionais, acompanhando desde o planejamento técnico até a publicação em produção. Entre em contato para conversar sobre seu projeto ou solicitar um orçamento."
+      "Ofereço atendimento local em Santa Maria - RS e remoto para todo o Brasil e exterior, acompanhando desde o planejamento técnico até a publicação em produção. Entre em contato para conversar sobre seu projeto ou solicitar um orçamento."
     ],
     "ticket": {
       "experience": "anos de experiência",
@@ -90,7 +90,7 @@
     "certificates": {
       "title": "Certificados",
       "aws": {
-        "name": "AWS Certified Cloud Practitioner - CFL-02",
+        "name": "AWS Certified Cloud Practitioner - CLF-C02",
         "description": "Certificação que adquiri durante meu estágio na Compass UOL."
       }
     }
@@ -103,7 +103,7 @@
   "skills": {
     "header": {
       "title": "Minhas habilidades",
-      "description": "Abaixo você pode visualizar com maior nível de detalhe as tecnologias e ferramentas que possuo conhecimento."
+      "description": "Tecnologias e ferramentas que utilizo na criação de sites institucionais, landing pages de alta conversão, modernização de sites e sistemas web sob medida."
     },
     "skillsTitles": [
       "Linguagens",
@@ -122,7 +122,7 @@
   "projects": {
     "header": {
       "title": "Meus projetos",
-      "description": "Abaixo você pode visualizar a comprovação das minhas habilidades descritas acima, por meio de projetos em que trabalhei."
+      "description": "Projetos reais desenvolvidos com foco em performance, usabilidade e resultado — incluindo iniciativas na UFSM em Santa Maria - RS e aplicações web sob medida."
     },
     "filter": {
       "all": "Todos",
@@ -136,29 +136,34 @@
       "goToProject": "Ir para o projeto"
     },
     "expense-assistant": {
+      "imageAlt": "Prévia do aplicativo Expense Assistant para controle financeiro pessoal em React Native",
       "description": [
         "Aplicativo mobile desenvolvido para auxiliar no controle financeiro pessoal, permitindo registrar, editar, excluir e acompanhar despesas mensais, além de gerenciar contas bancárias de forma prática.",
         "A ferramenta oferece uma visão organizada dos gastos, facilitando o planejamento e a tomada de decisões financeiras no dia a dia."
       ]
     },
     "descubra-ct": {
+      "imageAlt": "Interface do site Descubra o CT desenvolvido para o Centro de Tecnologia da UFSM em Santa Maria - RS",
       "description": [
-        "Site desenvolvido para apresentar disciplinas e cursos de uma instituição de ensino superior, oferecendo uma plataforma intuitiva para auxiliar potenciais alunos a explorarem e descobrirem graduações de interesse.",
+        "Site desenvolvido para o Centro de Tecnologia da UFSM (Santa Maria - RS) para apresentar disciplinas e cursos de graduação, oferecendo uma plataforma intuitiva para auxiliar potenciais alunos a explorarem e descobrirem cursos de interesse.",
         "Com interface SPA moderna e um agente de IA integrado com conhecimento completo sobre a instituição, o site facilita a busca por informações, orienta decisões e melhora a experiência do usuário na escolha do curso ideal."
       ]
     },
     "save-tube": {
+      "imageAlt": "Interface web do projeto SaveTube desenvolvida com Next.js e TypeScript",
       "description": [
         "Site desenvolvido como projeto de estudo da ferramenta ytdl-core em conjunto com o framework Next.js, oferecendo uma interface moderna e intuitiva para download de vídeos e áudios do YouTube, com opções de personalização de qualidade e formato, proporcionando uma experiência prática e eficiente para o usuário."
       ]
     },
     "dev-pizza": {
+      "imageAlt": "Landing page e cardápio digital Dev Pizza com carrinho e envio de pedidos pelo WhatsApp",
       "description": [
         "Site desenvolvido para simular uma pizzaria fictícia, oferecendo uma interface moderna e intuitiva onde o usuário pode conhecer a pizzaria, visualizar o catálogo completo de produtos (pizzas e bebidas), adicionar itens ao carrinho e finalizar a compra de forma prática.",
         "O sistema conta com validações para garantir robustez durante o processo de pedido, permite o cadastro do endereço e envia automaticamente os dados do pedido diretamente para o WhatsApp."
       ]
     },
     "petshop-monito": {
+      "imageAlt": "Interface da loja virtual PetShop Monito com catálogo filtrável e carrinho desenvolvida em Next.js",
       "description": [
         "Site desenvolvido para simular um petshop fictício, oferecendo uma interface moderna e intuitiva que permite ao usuário explorar o petshop, visualizar o catálogo completo de produtos (animais e acessórios) com sistema avançado de busca e filtros, acompanhar campanhas de adoção, adicionar itens ao carrinho e finalizar a compra de forma prática e segura.",
         "O site inclui funcionalidades de navegação fluida, organização eficiente de produtos e atenção à experiência do usuário, tornando a interação mais agradável e informativa."
@@ -167,6 +172,8 @@
     "buttons": {
       "code": "Código-fonte",
       "demo": "Abrir demonstração",
+      "demoShort": "Demo",
+      "similarProject": "Quero um projeto parecido",
       "close": "Fechar projeto"
     }
   },
@@ -181,9 +188,15 @@
 
   "contact": {
     "header": {
-      "title": "Meus contatos",
-      "description": "Precisa de um site, sistema web ou aplicativo mobile? Atendo de forma remota para todo o Brasil e projetos internacionais — envie sua mensagem ou solicite um orçamento pelo formulário, e-mail ou WhatsApp."
+      "title": "Solicite um orçamento",
+      "description": "Precisa de um site institucional, landing page, modernização de site ou sistema web sob medida? Atendo em Santa Maria - RS e de forma remota para todo o Brasil e exterior — envie sua mensagem ou solicite um orçamento pelo WhatsApp, formulário ou e-mail."
     },
+    "whatsapp": {
+      "cta": "Chamar no WhatsApp",
+      "hint": "Canal mais rápido para orçamentos e dúvidas",
+      "prefill": "Olá! Vim pelo seu portfólio e gostaria de conversar sobre um projeto ou orçamento de desenvolvimento."
+    },
+    "formDivider": "Ou envie sua proposta pelo formulário",
     "form": {
       "title": "Título",
       "placeholderTitle": "Título da sua proposta ...",
@@ -192,7 +205,13 @@
       "message": "Mensagem",
       "placeholderMessage": "Explique sua proposta ...",
       "send": "Enviar",
-      "opening": "Abrindo seu aplicativo de e-mail..."
+      "sendWhatsApp": "Enviar pelo WhatsApp",
+      "sendEmail": "Enviar por e-mail",
+      "opening": "Abrindo seu aplicativo de e-mail...",
+      "openingWhatsApp": "Abrindo WhatsApp...",
+      "copyMessage": "Copiar mensagem",
+      "messageCopied": "Mensagem copiada",
+      "clear": "Limpar"
     },
     "email": {
       "copy": "Copiar e-mail",
@@ -208,7 +227,8 @@
       "messageMax": "A mensagem deve ter no máximo 1000 caracteres"
     },
     "alert": {
-      "success": "Abrindo seu aplicativo de e-mail..."
+      "success": "Abrindo seu aplicativo de e-mail... Se não abriu, copie sua mensagem abaixo.",
+      "whatsappSuccess": "WhatsApp aberto com sua mensagem. Se preferir, copie o texto abaixo."
     }
   },
 
@@ -219,8 +239,8 @@
   },
 
   "footer": {
-    "role": "Desenvolvedor Full Stack e Mobile",
-    "availability": "Atendimento remoto para todo o Brasil e projetos internacionais",
+    "role": "Desenvolvedor Web e Full Stack",
+    "availability": "Santa Maria - RS · Atendimento local e remoto para todo o Brasil e exterior",
     "navigation": "Navegação do rodapé"
   }
 }
