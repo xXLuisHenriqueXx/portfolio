@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Copy, Mail } from "lucide-react";
 import {
   Fastify,
   Nestjs,
@@ -11,25 +11,33 @@ import {
   React,
   TailwindCss,
   Typescript,
+  Whatsapp,
 } from "@thesvg/react";
 
 import Header from "@src/components/ui/Header";
-import { Button } from "@src/components/ui/Button";
+import { Button, buttonVariants } from "@src/components/ui/Button";
 import { Separator } from "@src/components/ui/Separator";
 import { OrbitingCircles } from "@src/components/ui/OrbitingCircles";
 import LottieCheck from "@src/components/ui/LottieCheck";
 import { gsap, useGSAP } from "@src/lib/gsap";
 import { useScrollReveal } from "@src/hooks/useScrollReveal";
 import { MEDIA_QUERIES, MOTION_STAGGER } from "@src/constants/motion";
+import { cn } from "@src/lib/utils";
 import FormEmail from "./FormEmail";
 import QuickAccessButtons from "./QuickAccessButtons";
 
-import { CONTACT_DATA } from "@src/static/data/Contact.data";
+import {
+  buildWhatsAppUrl,
+  CONTACT_DATA,
+} from "@src/static/data/Contact.data";
 import { trackEvent } from "@src/utils/analytics";
 
 const Contact = () => {
-  const { t } = useTranslation();
-  const { email, buttons } = CONTACT_DATA;
+  const { t, i18n } = useTranslation();
+  const { email, whatsapp, buttons } = CONTACT_DATA;
+  const whatsappHref = whatsapp
+    ? buildWhatsAppUrl(t("contact.whatsapp.prefill")) ?? whatsapp.href
+    : null;
   const [copied, setCopied] = useState(false);
   const contentRef = useRef<HTMLDivElement | null>(null);
 
@@ -119,6 +127,49 @@ const Contact = () => {
         className="relative flex flex-row items-center justify-center gap-x-8 w-full max-w-5xl"
       >
         <div className="relative flex flex-col items-center gap-y-5 w-full">
+          {whatsappHref && (
+            <>
+              <div
+                data-contact-reveal
+                className="flex flex-col gap-2 w-full"
+              >
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("whatsapp_click", {
+                      location: "contact_primary_cta",
+                      language: i18n.language,
+                    })
+                  }
+                  className={cn(
+                    buttonVariants({ variant: "default" }),
+                    "w-full h-13 text-base font-semibold shadow-sm",
+                  )}
+                >
+                  <Whatsapp variant="mono" aria-hidden className="size-5!" />
+                  <span>{t("contact.whatsapp.cta")}</span>
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+                <p className="text-center text-xs text-foreground/65">
+                  {t("contact.whatsapp.hint")}
+                </p>
+              </div>
+
+              <div
+                data-contact-reveal
+                className="flex flex-row items-center justify-center gap-x-3 w-full"
+              >
+                <Separator className="flex-1" />
+                <p className="shrink-0 text-xs text-foreground/60">
+                  {t("contact.formDivider")}
+                </p>
+                <Separator className="flex-1" />
+              </div>
+            </>
+          )}
+
           <div data-contact-reveal className="w-full">
             <FormEmail />
           </div>

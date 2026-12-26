@@ -12,6 +12,7 @@ export interface ContactButton {
 
 interface ContactData {
   email: string;
+  whatsapp: ContactButton | null;
   buttons: ContactButton[];
 }
 
@@ -29,8 +30,13 @@ function normalizeWhatsAppNumber(raw?: string): string | null {
 const normalizedPhone = normalizeWhatsAppNumber(
   import.meta.env.VITE_PHONE_NUMBER,
 );
-const message =
+const defaultMessage =
   "Olá! Vim pelo seu portfólio e gostaria de conversar sobre um projeto ou orçamento de desenvolvimento.";
+
+export function buildWhatsAppUrl(text: string): string | null {
+  if (!normalizedPhone) return null;
+  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(text)}`;
+}
 
 const socialButtons: ContactButton[] = [
   {
@@ -47,16 +53,17 @@ const socialButtons: ContactButton[] = [
   },
 ];
 
-if (normalizedPhone) {
-  socialButtons.push({
-    id: "whatsapp",
-    name: "WhatsApp",
-    icon: Whatsapp,
-    href: `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`,
-  });
-}
+const whatsappButton: ContactButton | null = normalizedPhone
+  ? {
+      id: "whatsapp",
+      name: "WhatsApp",
+      icon: Whatsapp,
+      href: `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(defaultMessage)}`,
+    }
+  : null;
 
 export const CONTACT_DATA: ContactData = {
   email: "luishenri567@gmail.com",
+  whatsapp: whatsappButton,
   buttons: socialButtons,
 };
