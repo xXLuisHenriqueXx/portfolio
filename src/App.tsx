@@ -13,7 +13,6 @@ const Skills = lazy(() => import("./components/Skills"));
 const Projects = lazy(() => import("./components/Projects"));
 const Contact = lazy(() => import("./components/Contact"));
 const Footer = lazy(() => import("./components/Footer"));
-const GradualBlur = lazy(() => import("./components/ui/GradualBlur"));
 const CustomCursor = lazy(() => import("./components/ui/CustomCursor"));
 
 function App() {
@@ -97,7 +96,10 @@ function App() {
         window.removeEventListener(evt, onInteract),
       );
       observer?.disconnect();
-      if (idleId !== null && typeof winWithIdle.cancelIdleCallback === "function") {
+      if (
+        idleId !== null &&
+        typeof winWithIdle.cancelIdleCallback === "function"
+      ) {
         winWithIdle.cancelIdleCallback(idleId);
         idleId = null;
       }
@@ -159,9 +161,6 @@ function App() {
             </Suspense>
             <Suspense fallback={<div id="contact" className="min-h-svh" />}>
               <Contact />
-            </Suspense>
-            <Suspense fallback={null}>
-              <GradualBlur target="page" position="bottom" height="4rem" />
             </Suspense>
             {enableCursor && (
               <Suspense fallback={null}>
