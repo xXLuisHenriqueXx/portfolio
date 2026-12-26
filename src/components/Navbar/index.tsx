@@ -1,17 +1,16 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import Logo from "./Logo";
 import DesktopLinks from "./DesktopLinks";
 import UserActions from "./UserActions";
+import MobileMenu from "./MobileMenu";
 
 import { NAVBAR_DATA } from "@src/static/data/Navbar.data";
 import { MEDIA_QUERIES } from "@src/constants/motion";
 import { useNavbarScroll } from "@src/hooks/useNavbarScroll";
 import { cn } from "@src/lib/utils";
 import type { TActiveScreen } from "../../hooks/useActiveSection";
-
-const MobileMenu = lazy(() => import("./MobileMenu"));
 
 interface Props {
   activeScreen: TActiveScreen;
@@ -28,7 +27,6 @@ const Navbar = ({ activeScreen }: Props) => {
   const { logo, links } = NAVBAR_DATA;
 
   const [showMenu, setShowMenu] = useState<boolean>(false);
-  const [hasOpenedMenu, setHasOpenedMenu] = useState<boolean>(false);
   const [hasFocusWithin, setHasFocusWithin] = useState<boolean>(false);
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof document === "undefined") return true;
@@ -120,10 +118,7 @@ const Navbar = ({ activeScreen }: Props) => {
         <DesktopLinks items={links} active={activeScreen} />
         <UserActions
           open={showMenu}
-          setOpen={(next) => {
-            if (next) setHasOpenedMenu(true);
-            setShowMenu(next);
-          }}
+          setOpen={setShowMenu}
           toggleLanguage={toggleLanguage}
           toggleTheme={toggleTheme}
           isDark={isDark}
@@ -131,16 +126,12 @@ const Navbar = ({ activeScreen }: Props) => {
         />
       </div>
 
-      {hasOpenedMenu && (
-        <Suspense fallback={null}>
-          <MobileMenu
-            open={showMenu}
-            onClose={() => setShowMenu(false)}
-            active={activeScreen}
-            items={links}
-          />
-        </Suspense>
-      )}
+      <MobileMenu
+        open={showMenu}
+        onClose={() => setShowMenu(false)}
+        active={activeScreen}
+        items={links}
+      />
     </header>
   );
 };
