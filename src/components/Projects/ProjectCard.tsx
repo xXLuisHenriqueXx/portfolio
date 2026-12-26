@@ -112,9 +112,10 @@ const ProjectCard = ({
               data-story-img
               className="w-full h-full object-cover"
               src={data.image}
-              alt={`${t("projects-a11y.imageAlt")} ${data.title}`}
+              alt={t(data.imageAlt)}
               loading="lazy"
               decoding="async"
+              fetchPriority="low"
               width={640}
               height={400}
             />
@@ -209,9 +210,10 @@ const ProjectCard = ({
                 })
               }
               aria-label={`${t("projects-a11y.goToDemo")} - ${data.title}`}
-              className={buttonVariants({ variant: "outline", size: "icon" })}
+              className={buttonVariants({ variant: "outline" })}
             >
               <Globe aria-hidden />
+              <span>{t("projects.buttons.demoShort")}</span>
             </a>
           )}
         </div>
