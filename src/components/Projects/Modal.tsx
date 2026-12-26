@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { Globe, ImageOff, X } from "lucide-react";
+import { ArrowUpRight, Globe, ImageOff, X } from "lucide-react";
 import { Github } from "@thesvg/react";
 
 import { Button, buttonVariants } from "@src/components/ui/Button";
@@ -10,6 +10,7 @@ import { Card } from "@src/components/ui/Card";
 import { MOTION_DURATION, MOTION_EASE } from "@src/constants/motion";
 import { cn } from "@src/lib/utils";
 import { trackEvent } from "@src/utils/analytics";
+import { scrollToSection } from "@src/utils/scrollToSection";
 
 import type { ProjectItem } from "@src/static/data/Projects.data";
 import useDismiss from "@src/hooks/useDismiss";
@@ -27,12 +28,14 @@ const Modal = ({ open, onClose, data }: Props) => {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const skipRestoreFocusRef = useRef(false);
 
   useDismiss({ ref: dialogRef, enabled: open, onDismiss: onClose });
 
   useEffect(() => {
     if (!open) return;
 
+    skipRestoreFocusRef.current = false;
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -44,9 +47,25 @@ const Modal = ({ open, onClose, data }: Props) => {
     return () => {
       cancelAnimationFrame(focusTimer);
       document.body.style.overflow = prevOverflow;
-      previousFocusRef.current?.focus();
+      if (!skipRestoreFocusRef.current) {
+        previousFocusRef.current?.focus();
+      }
     };
   }, [open]);
+
+  const handleRequestSimilarProject = () => {
+    if (data) {
+      trackEvent("project_quote_click", {
+        project: data.title,
+        location: "modal",
+      });
+    }
+    skipRestoreFocusRef.current = true;
+    onClose();
+    requestAnimationFrame(() => {
+      scrollToSection("contact");
+    });
+  };
 
   return (
     <AnimatePresence>
@@ -86,7 +105,7 @@ const Modal = ({ open, onClose, data }: Props) => {
                 <img
                   className="w-full h-full object-cover"
                   src={data.image}
-                  alt={`${t("projects-a11y.imageAlt")} ${data.title}`}
+                  alt={t(data.imageAlt)}
                   loading="lazy"
                   decoding="async"
                   width={640}
@@ -147,13 +166,16 @@ const Modal = ({ open, onClose, data }: Props) => {
                     })
                   }
                   aria-label={`${t("projects-a11y.goToSourceCode")} - ${data.title}`}
-                  className={cn(buttonVariants({ variant: "default" }), "w-full")}
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "w-full",
+                  )}
                 >
                   <Github variant="mono" aria-hidden />
                   {t("projects.buttons.code")}
                 </a>
               ) : (
-                <Button className="w-full" disabled>
+                <Button className="w-full" variant="outline" disabled>
                   <Github variant="mono" aria-hidden />
                   {t("projects.buttons.code")}
                 </Button>
@@ -177,9 +199,13 @@ const Modal = ({ open, onClose, data }: Props) => {
                   {t("projects.buttons.demo")}
                 </a>
               ) : (
-                <Button className="w-full" disabled>
-                  <Globe aria-hidden />
-                  {t("projects.buttons.demo")}
+                <Button
+                  type="button"
+                  className="w-full"
+                  onClick={handleRequestSimilarProject}
+                >
+                  {t("projects.buttons.similarProject")}
+                  <ArrowUpRight className="size-4" aria-hidden />
                 </Button>
               )}
 
