@@ -1,11 +1,13 @@
 export type AnalyticsEventName =
   | "contact_form_submit"
+  | "contact_message_copy"
   | "whatsapp_click"
   | "email_copy"
   | "email_click"
   | "social_click"
   | "project_code_click"
-  | "project_demo_click";
+  | "project_demo_click"
+  | "project_quote_click";
 
 export type AnalyticsEventParams = Record<
   string,
