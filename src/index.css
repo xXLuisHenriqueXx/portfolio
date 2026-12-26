@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@plugin "tailwindcss-animate";
 
 @font-face {
   font-family: "Inter Variable";
