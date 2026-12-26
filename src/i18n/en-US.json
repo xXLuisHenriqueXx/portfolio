@@ -28,7 +28,7 @@
   },
 
   "home": {
-    "seoTitle": "Luis Henrique Cardoso — Full Stack & Mobile Developer",
+    "seoTitle": "Luis Henrique Cardoso — Web & Full Stack Developer in Santa Maria, RS",
     "phrases": [
       {
         "pergunta": "Need a new website?",
@@ -65,7 +65,7 @@
     ],
     "buttons": {
       "projects": "My projects",
-      "contact": "Contact me"
+      "contact": "Request a quote"
     }
   },
 
@@ -74,13 +74,13 @@
   },
 
   "about": {
-    "heading": "About Luis Henrique Cardoso — Full Stack & Mobile Developer",
+    "heading": "About Luis Henrique Cardoso — Web & Full Stack Developer in Santa Maria, RS",
     "paragraphs": [
-      "Hello! I am Luis Henrique Cardoso, a Full Stack and Mobile Developer focused on building high-converting websites, custom web applications, and scalable mobile apps centered on user experience.",
+      "Hello! I am Luis Henrique Cardoso, a Web and Full Stack Developer based in Santa Maria, RS (Brazil), focused on building institutional websites, high-converting landing pages, website modernization, and custom web systems — as well as scalable mobile apps centered on user experience.",
       "On the frontend, I work with React, React Native, Next.js, and TypeScript, using TailwindCSS, Tailwind Variants, and Styled-Components to deliver modern, responsive interfaces optimized for performance and technical SEO. For state management, I use Zustand to build fast, interactive applications.",
       "On the backend, I develop APIs and services with Node.js, Express, Fastify, NestJS, and Ruby on Rails, applying Prisma ORM for safe and efficient database access. Projects are containerized with Docker for portability and tested with Jest for reliability.",
       "I work with PostgreSQL and MongoDB databases applying best practices for modeling and performance. Version control is handled with Git, interface design is planned in Figma, and cloud infrastructure is managed on AWS.",
-      "I work remotely with clients across Brazil and internationally, covering every stage from architecture to production launch. Reach out to discuss your project or request a quote."
+      "I work locally in Santa Maria, RS and remotely with clients across Brazil and worldwide, covering every stage from architecture to production launch. Reach out to discuss your project or request a quote."
     ],
     "ticket": {
       "experience": "years of experience",
@@ -90,7 +90,7 @@
     "certificates": {
       "title": "Certificates",
       "aws": {
-        "name": "AWS Certified Cloud Practitioner - CFL-02",
+        "name": "AWS Certified Cloud Practitioner - CLF-C02",
         "description": "Certification I obtained during my internship at Compass UOL."
       }
     }
@@ -103,7 +103,7 @@
   "skills": {
     "header": {
       "title": "My skills",
-      "description": "Below you can see with greater detail the technologies and tools that I have knowledge of."
+      "description": "Technologies and tools I use to build institutional websites, high-converting landing pages, website modernizations, and custom web systems."
     },
     "skillsTitles": ["Languages", "Frontend", "Backend", "Database", "Others"],
     "tags": ["Daily use", "Projects", "School", "Learning"]
@@ -116,7 +116,7 @@
   "projects": {
     "header": {
       "title": "My projects",
-      "description": "Below you can see proof of the skills described above, through projects I have worked on."
+      "description": "Real projects built with a focus on performance, usability, and results — including initiatives at UFSM in Santa Maria, RS and custom web applications."
     },
     "filter": {
       "all": "All",
@@ -130,29 +130,34 @@
       "goToProject": "Jump to project"
     },
     "expense-assistant": {
+      "imageAlt": "Preview of the Expense Assistant personal finance mobile app built with React Native",
       "description": [
         "Mobile application developed to assist with personal financial control, allowing users to register, edit, delete, and track monthly expenses, as well as manage bank accounts in a practical way.",
         "The tool provides an organized view of expenses, making daily financial planning and decision-making easier."
       ]
     },
     "descubra-ct": {
+      "imageAlt": "Interface of the Descubra o CT website built for the Technology Center at UFSM in Santa Maria, RS",
       "description": [
-        "Website developed to present courses and subjects from a higher education institution, offering an intuitive platform to help potential students explore and discover degrees of interest.",
+        "Website built for the Technology Center at UFSM (Santa Maria, RS, Brazil) to present undergraduate courses and subjects, offering an intuitive platform to help prospective students explore and discover degrees of interest.",
         "With a modern SPA interface and an integrated AI agent with full knowledge about the institution, the site simplifies the search for information, guides decision-making, and enhances the user experience in choosing the ideal course."
       ]
     },
     "save-tube": {
+      "imageAlt": "Web interface of SaveTube built with Next.js and TypeScript",
       "description": [
         "Website developed as a study project using the ytdl-core tool together with the Next.js framework, offering a modern and intuitive interface for downloading YouTube videos and audio, with options for customizing quality and format, providing a practical and efficient experience for the user."
       ]
     },
     "dev-pizza": {
+      "imageAlt": "Dev Pizza landing page and digital menu with shopping cart and WhatsApp order integration",
       "description": [
         "Website developed to simulate a fictional pizzeria, offering a modern and intuitive interface where users can learn about the pizzeria, view the full product catalog (pizzas and drinks), add items to the cart, and complete their purchase easily.",
         "The system includes validations to ensure robustness during the ordering process, allows address registration, and automatically sends the order details directly to WhatsApp."
       ]
     },
     "petshop-monito": {
+      "imageAlt": "PetShop Monito storefront interface with filterable catalog and cart built with Next.js",
       "description": [
         "Website developed to simulate a fictional pet shop, offering a modern and intuitive interface that allows users to explore the shop, view the complete product catalog (animals and accessories) with an advanced search and filtering system, follow adoption campaigns, add items to the cart, and complete purchases in a practical and secure way.",
         "The site includes features for smooth navigation, efficient product organization, and attention to user experience, making the interaction more pleasant and informative."
@@ -161,6 +166,8 @@
     "buttons": {
       "code": "Source code",
       "demo": "Open demo",
+      "demoShort": "Demo",
+      "similarProject": "Request similar project",
       "close": "Close project"
     }
   },
@@ -175,9 +182,15 @@
 
   "contact": {
     "header": {
-      "title": "My contacts",
-      "description": "Need a website, custom web system, or mobile app? Available remotely for Brazil and international projects — send a message or request a quote via the form, email, or WhatsApp."
+      "title": "Request a quote",
+      "description": "Need an institutional website, landing page, website modernization, or custom web system? Based in Santa Maria, RS with remote availability across Brazil and worldwide — send a message or request a quote via WhatsApp, the form, or email."
     },
+    "whatsapp": {
+      "cta": "Chat on WhatsApp",
+      "hint": "Fastest channel for quotes and questions",
+      "prefill": "Hi! I came from your portfolio and would like to discuss a web development project or request a quote."
+    },
+    "formDivider": "Or send your proposal via the form",
     "form": {
       "title": "Title",
       "placeholderTitle": "Title of your proposal ...",
@@ -186,7 +199,13 @@
       "message": "Message",
       "placeholderMessage": "Explain your proposal ...",
       "send": "Send",
-      "opening": "Opening your email app..."
+      "sendWhatsApp": "Send via WhatsApp",
+      "sendEmail": "Send via email",
+      "opening": "Opening your email app...",
+      "openingWhatsApp": "Opening WhatsApp...",
+      "copyMessage": "Copy message",
+      "messageCopied": "Message copied",
+      "clear": "Clear"
     },
     "email": {
       "copy": "Copy email",
@@ -202,7 +221,8 @@
       "messageMax": "Message must be at most 1000 characters"
     },
     "alert": {
-      "success": "Opening your email app..."
+      "success": "Opening your email app... If it didn't open, copy your message below.",
+      "whatsappSuccess": "WhatsApp opened with your message. You can also copy the text below."
     }
   },
 
@@ -213,8 +233,8 @@
   },
 
   "footer": {
-    "role": "Full Stack & Mobile Developer",
-    "availability": "Remote availability across Brazil and international projects",
+    "role": "Web & Full Stack Developer",
+    "availability": "Santa Maria, RS · Local and remote availability across Brazil and worldwide",
     "navigation": "Footer navigation"
   }
 }

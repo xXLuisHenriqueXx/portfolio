@@ -51,10 +51,17 @@ const QuickAccessLink = ({ item }: { item: ContactButton }) => {
 const QuickAccessButtons = ({ items }: Props) => {
   const { t } = useTranslation();
 
+  const gridColumnsClass =
+    items.length <= 1
+      ? "grid-cols-1"
+      : items.length === 2
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-1 sm:grid-cols-3";
+
   return (
     <nav
       aria-label={t("contact-a11y.socialLinks")}
-      className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full"
+      className={cn("grid gap-2 w-full", gridColumnsClass)}
     >
       {items.map((item) => (
         <QuickAccessLink key={item.id} item={item} />

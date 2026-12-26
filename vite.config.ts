@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
@@ -51,7 +52,34 @@ function escapeHtml(input: string): string {
     .replaceAll('"', "&quot;");
 }
 
-function buildPrerenderedRootHtml(): string {
+function normalizeWhatsAppNumber(raw?: string): string | null {
+  if (!raw) return null;
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  if (digits.length === 10 || digits.length === 11) {
+    return `55${digits}`;
+  }
+  return digits;
+}
+
+function resolveSitemapLastmod(): string {
+  try {
+    const commitDate = execSync("git log -1 --format=%cs", {
+      cwd: import.meta.dirname,
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString("utf-8")
+      .trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(commitDate)) {
+      return commitDate;
+    }
+  } catch {
+    // Fallback to build date when git history is unavailable
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
+function buildPrerenderedRootHtml(env: Record<string, string>): string {
   const ptBrPath = path.resolve(import.meta.dirname, "./src/i18n/pt-BR.json");
   const ptBr = JSON.parse(
     fs.readFileSync(ptBrPath, "utf-8"),
@@ -64,21 +92,9 @@ function buildPrerenderedRootHtml(): string {
 
   const projects = [
     {
-      title: "Expense Assistant",
-      description: ptBr.projects["expense-assistant"].description.join(" "),
-      code: "https://github.com/xXLuisHenriqueXx/expense_assistant",
-      demo: null as string | null,
-    },
-    {
       title: "Descubra o CT",
       description: ptBr.projects["descubra-ct"].description.join(" "),
       code: "https://github.com/xXLuisHenriqueXx/descubra/tree/feat/integration",
-      demo: null as string | null,
-    },
-    {
-      title: "SaveTube",
-      description: ptBr.projects["save-tube"].description.join(" "),
-      code: "https://github.com/xXLuisHenriqueXx/savetube",
       demo: null as string | null,
     },
     {
@@ -88,9 +104,21 @@ function buildPrerenderedRootHtml(): string {
       demo: "https://xxluishenriquexx.github.io/pizzaria_landing_page/",
     },
     {
-      title: "PetShop Monico Frontend",
+      title: "PetShop Monito",
       description: ptBr.projects["petshop-monito"].description.join(" "),
       code: "https://github.com/xXLuisHenriqueXx/petshop_frontend",
+      demo: null as string | null,
+    },
+    {
+      title: "SaveTube",
+      description: ptBr.projects["save-tube"].description.join(" "),
+      code: "https://github.com/xXLuisHenriqueXx/savetube",
+      demo: null as string | null,
+    },
+    {
+      title: "Expense Assistant",
+      description: ptBr.projects["expense-assistant"].description.join(" "),
+      code: "https://github.com/xXLuisHenriqueXx/expense_assistant",
       demo: null as string | null,
     },
   ];
@@ -116,6 +144,11 @@ function buildPrerenderedRootHtml(): string {
       return `<article><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><p>${links}</p></article>`;
     })
     .join("");
+
+  const normalizedPhone = normalizeWhatsAppNumber(env.VITE_PHONE_NUMBER);
+  const whatsappLinkHtml = normalizedPhone
+    ? `<a href="https://wa.me/${escapeHtml(normalizedPhone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a> · `
+    : "";
 
   return `
     <div class="relative flex flex-col min-w-full min-h-screen overflow-x-clip">
@@ -176,7 +209,7 @@ function buildPrerenderedRootHtml(): string {
           <h2>${escapeHtml(ptBr.contact.header.title)}</h2>
           <p>${escapeHtml(ptBr.contact.header.description)}</p>
           <p>
-            <a href="mailto:luishenri567@gmail.com">luishenri567@gmail.com</a> ·
+            ${whatsappLinkHtml}<a href="mailto:luishenri567@gmail.com">luishenri567@gmail.com</a> ·
             <a href="https://github.com/xXLuisHenriqueXx" target="_blank" rel="noopener noreferrer">GitHub</a> ·
             <a href="https://www.linkedin.com/in/luis-henrique-cardoso-a2b833269/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </p>
@@ -230,14 +263,12 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
     name: "seo-build-plugin",
     enforce: "post",
     generateBundle() {
-      const lastmod = new Date().toISOString().slice(0, 10);
+      const lastmod = resolveSitemapLastmod();
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${SITE_URL}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
 </urlset>
 `;
@@ -250,8 +281,10 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
     transformIndexHtml(html, ctx) {
       const tags: HtmlTagDescriptor[] = [];
 
+      const hasGoogleVerification =
+        /<meta\b[^>]*name=["']google-site-verification["']/i.test(html);
       const googleVerification = env.VITE_GOOGLE_SITE_VERIFICATION?.trim();
-      if (googleVerification) {
+      if (googleVerification && !hasGoogleVerification) {
         tags.push({
           tag: "meta",
           attrs: {
@@ -262,8 +295,10 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
         });
       }
 
+      const hasBingVerification =
+        /<meta\b[^>]*name=["']msvalidate\.01["']/i.test(html);
       const bingVerification = env.VITE_BING_SITE_VERIFICATION?.trim();
-      if (bingVerification) {
+      if (bingVerification && !hasBingVerification) {
         tags.push({
           tag: "meta",
           attrs: {
@@ -276,7 +311,7 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
 
       let nextHtml = html;
       if (ctx.bundle) {
-        const prerendered = buildPrerenderedRootHtml();
+        const prerendered = buildPrerenderedRootHtml(env);
         nextHtml = nextHtml.replace(
           '<div id="root"></div>',
           `<div id="root">${prerendered}</div>`,
@@ -301,7 +336,7 @@ export default defineConfig(({ mode }) => {
       seoBuildPlugin(env),
     ],
     build: {
-      sourcemap: true,
+      sourcemap: false,
     },
     resolve: {
       alias: {

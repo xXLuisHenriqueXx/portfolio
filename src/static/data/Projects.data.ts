@@ -37,6 +37,7 @@ export interface ProjectItem {
   title: string;
   type: string;
   image: string | null;
+  imageAlt: string;
   tag: FC;
   description: string[];
   technologies: ProjectTechnology[];
@@ -58,50 +59,11 @@ export const PROJECTS_DATA: ProjectsData = {
   ],
   projects: [
     {
-      id: 1,
-      title: "Expense Assistant",
-      type: "mobile",
-      image: null,
-      tag: InProgressTag,
-      description: [
-        "projects.expense-assistant.description.0",
-        "projects.expense-assistant.description.1",
-      ],
-      technologies: [
-        {
-          name: "React Native",
-          icon: React,
-        },
-        {
-          name: "Expo",
-          icon: Expo,
-        },
-        {
-          name: "Typescript",
-          icon: Typescript,
-        },
-        {
-          name: "TailwindCSS",
-          icon: TailwindCss,
-        },
-        {
-          name: "SQLite",
-          icon: Sqlite,
-        },
-        {
-          name: "Figma",
-          icon: Figma,
-        },
-      ],
-      code: "https://github.com/xXLuisHenriqueXx/expense_assistant",
-      demo: null,
-      createDate: "31/01/2025",
-    },
-    {
       id: 2,
       title: "Descubra o CT",
       type: "web",
       image: DescubraOCT,
+      imageAlt: "projects.descubra-ct.imageAlt",
       tag: CompletedTag,
       description: [
         "projects.descubra-ct.description.0",
@@ -138,39 +100,11 @@ export const PROJECTS_DATA: ProjectsData = {
       createDate: "02/09/2025",
     },
     {
-      id: 3,
-      title: "SaveTube",
-      type: "web",
-      image: SaveTube,
-      tag: NewTag,
-      description: ["projects.save-tube.description.0"],
-      technologies: [
-        {
-          name: "Next.js",
-          icon: Nextdotjs,
-        },
-        {
-          name: "TailwindCSS",
-          icon: TailwindCss,
-        },
-        {
-          name: "Typescript",
-          icon: Typescript,
-        },
-        {
-          name: "Node.js",
-          icon: Nodedotjs,
-        },
-      ],
-      code: "https://github.com/xXLuisHenriqueXx/savetube",
-      demo: null,
-      createDate: "17/05/2024",
-    },
-    {
       id: 4,
       title: "Dev Pizza",
       type: "web",
       image: null,
+      imageAlt: "projects.dev-pizza.imageAlt",
       tag: CompletedTag,
       description: [
         "projects.dev-pizza.description.0",
@@ -204,9 +138,10 @@ export const PROJECTS_DATA: ProjectsData = {
     },
     {
       id: 5,
-      title: "PetShop Monico Frontend",
+      title: "PetShop Monito",
       type: "web",
       image: PetShopMonito,
+      imageAlt: "projects.petshop-monito.imageAlt",
       tag: InProgressTag,
       description: [
         "projects.petshop-monito.description.0",
@@ -229,6 +164,77 @@ export const PROJECTS_DATA: ProjectsData = {
       code: "https://github.com/xXLuisHenriqueXx/petshop_frontend",
       demo: null,
       createDate: "18/07/2025",
+    },
+    {
+      id: 3,
+      title: "SaveTube",
+      type: "web",
+      image: SaveTube,
+      imageAlt: "projects.save-tube.imageAlt",
+      tag: NewTag,
+      description: ["projects.save-tube.description.0"],
+      technologies: [
+        {
+          name: "Next.js",
+          icon: Nextdotjs,
+        },
+        {
+          name: "TailwindCSS",
+          icon: TailwindCss,
+        },
+        {
+          name: "Typescript",
+          icon: Typescript,
+        },
+        {
+          name: "Node.js",
+          icon: Nodedotjs,
+        },
+      ],
+      code: "https://github.com/xXLuisHenriqueXx/savetube",
+      demo: null,
+      createDate: "17/05/2024",
+    },
+    {
+      id: 1,
+      title: "Expense Assistant",
+      type: "mobile",
+      image: null,
+      imageAlt: "projects.expense-assistant.imageAlt",
+      tag: InProgressTag,
+      description: [
+        "projects.expense-assistant.description.0",
+        "projects.expense-assistant.description.1",
+      ],
+      technologies: [
+        {
+          name: "React Native",
+          icon: React,
+        },
+        {
+          name: "Expo",
+          icon: Expo,
+        },
+        {
+          name: "Typescript",
+          icon: Typescript,
+        },
+        {
+          name: "TailwindCSS",
+          icon: TailwindCss,
+        },
+        {
+          name: "SQLite",
+          icon: Sqlite,
+        },
+        {
+          name: "Figma",
+          icon: Figma,
+        },
+      ],
+      code: "https://github.com/xXLuisHenriqueXx/expense_assistant",
+      demo: null,
+      createDate: "31/01/2025",
     },
   ],
 };
