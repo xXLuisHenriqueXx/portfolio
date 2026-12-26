@@ -7,13 +7,29 @@ import { SECTION_IDS, useActiveSection } from "./hooks/useActiveSection";
 import { useLenisScroll } from "./hooks/useLenisScroll";
 import { registerBelowFoldMount } from "./utils/scrollToSection";
 
-const TechMarquee = lazy(() => import("./components/TechMarquee"));
-const About = lazy(() => import("./components/About"));
-const Skills = lazy(() => import("./components/Skills"));
-const Projects = lazy(() => import("./components/Projects"));
-const Contact = lazy(() => import("./components/Contact"));
-const Footer = lazy(() => import("./components/Footer"));
+const loadTechMarquee = () => import("./components/TechMarquee");
+const loadAbout = () => import("./components/About");
+const loadSkills = () => import("./components/Skills");
+const loadProjects = () => import("./components/Projects");
+const loadContact = () => import("./components/Contact");
+const loadFooter = () => import("./components/Footer");
+
+const TechMarquee = lazy(loadTechMarquee);
+const About = lazy(loadAbout);
+const Skills = lazy(loadSkills);
+const Projects = lazy(loadProjects);
+const Contact = lazy(loadContact);
+const Footer = lazy(loadFooter);
 const CustomCursor = lazy(() => import("./components/ui/CustomCursor"));
+
+function prefetchBelowFoldChunks() {
+  void loadTechMarquee();
+  void loadAbout();
+  void loadSkills();
+  void loadProjects();
+  void loadContact();
+  void loadFooter();
+}
 
 function App() {
   const activeScreen = useActiveSection(SECTION_IDS);
@@ -32,9 +48,16 @@ function App() {
       window.scrollY > 0 ||
       window.location.hash
     ) {
+      prefetchBelowFoldChunks();
       activate();
       return () => registerBelowFoldMount(null);
     }
+
+    // Start downloading below-fold chunks right after the first Hero paint
+    // so mobile scrolling and navbar jumps never stall on a cold network fetch.
+    const prefetchRafId = requestAnimationFrame(() => {
+      prefetchBelowFoldChunks();
+    });
 
     const interactionEvents: Array<keyof WindowEventMap> = [
       "pointermove",
@@ -59,13 +82,13 @@ function App() {
             cleanup();
           }
         },
-        { threshold: 0.15 },
+        { threshold: 0.01 },
       );
       observer.observe(sentinelRef.current);
     }
 
-    // Idle fallback guarantees headless crawlers mount below-fold sections
-    // without blocking initial paint or TBT.
+    // Short idle fallback mounts below-fold sections quickly on mobile
+    // without blocking the initial Hero paint.
     let idleId: number | null = null;
     let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
     const winWithIdle = window as Window & {
@@ -82,16 +105,17 @@ function App() {
           activate();
           cleanup();
         },
-        { timeout: 2200 },
+        { timeout: 450 },
       );
     } else {
       fallbackTimer = setTimeout(() => {
         activate();
         cleanup();
-      }, 1800);
+      }, 300);
     }
 
     const cleanup = () => {
+      cancelAnimationFrame(prefetchRafId);
       interactionEvents.forEach((evt) =>
         window.removeEventListener(evt, onInteract),
       );
