@@ -15,24 +15,47 @@ const Footer = () => {
           <p className="text-xs text-foreground/65">{t("footer.availability")}</p>
         </div>
 
-        <nav
-          aria-label={t("footer.navigation")}
-          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/75"
-        >
-          {NAVBAR_DATA.links.map(({ id, text, action }) => (
+        <div className="flex flex-col items-center gap-3 sm:items-end">
+          <nav
+            aria-label={t("footer.navigation")}
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/75"
+          >
+            {NAVBAR_DATA.links.map(({ id, text, action }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  action();
+                }}
+                className="transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
+              >
+                {t(text)}
+              </a>
+            ))}
+          </nav>
+
+          <nav
+            aria-label={t("footer.servicesLabel")}
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-foreground/65"
+          >
             <a
-              key={id}
-              href={`#${id}`}
-              onClick={(event) => {
-                event.preventDefault();
-                action();
-              }}
+              href="/criacao-de-sites-santa-maria/"
               className="transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
             >
-              {t(text)}
+              {t("footer.services.websites")}
             </a>
-          ))}
-        </nav>
+            <span aria-hidden="true" className="text-foreground/30">
+              ·
+            </span>
+            <a
+              href="/desenvolvimento-sistemas-web/"
+              className="transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
+            >
+              {t("footer.services.systems")}
+            </a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

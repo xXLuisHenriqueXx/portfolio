@@ -1,0 +1,244 @@
+{
+  "criacao-de-sites-santa-maria": {
+    "slug": "criacao-de-sites-santa-maria",
+    "path": "/criacao-de-sites-santa-maria/",
+    "canonical": "https://luishenriquecardoso.com.br/criacao-de-sites-santa-maria/",
+    "title": "Criação de Sites em Santa Maria — Luis Henrique Cardoso",
+    "description": "Criação de sites institucionais, landing pages de alta conversão e modernização de sites em Santa Maria - RS com React, SEO técnico e WhatsApp. Orçamento.",
+    "breadcrumbName": "Criação de Sites em Santa Maria",
+    "kicker": "Santa Maria - RS · Atendimento local e remoto",
+    "h1": "Criação de Sites e Landing Pages em Santa Maria - RS",
+    "lead": "Sites institucionais, landing pages de alta conversão e modernização de sites lentos com foco em velocidade no celular, SEO técnico e contatos diretos pelo WhatsApp.",
+    "whatsappPrefill": "Olá! Vim pela página de Criação de Sites em Santa Maria e gostaria de solicitar um orçamento.",
+    "primaryCta": "Solicitar orçamento no WhatsApp",
+    "secondaryCta": "Enviar proposta pelo formulário",
+    "siblingLabel": "Desenvolvimento de Sistemas Web",
+    "siblingHref": "/desenvolvimento-sistemas-web/",
+    "deliverablesTitle": "O que desenvolvo para sua presença digital",
+    "deliverablesDescription": "Cada projeto é planejado para carregar rápido no 4G, transmitir credibilidade e facilitar o contato do cliente.",
+    "deliverables": [
+      {
+        "icon": "globe",
+        "title": "Sites institucionais sob medida",
+        "description": "Estrutura clara para apresentar serviços, diferenciais, localização e canais de contato da sua empresa em Santa Maria - RS ou em todo o Brasil."
+      },
+      {
+        "icon": "zap",
+        "title": "Landing pages de alta conversão",
+        "description": "Páginas enxutas com foco em campanhas do Google Ads, Meta Ads e buscas orgânicas, pensadas para transformar visitas em mensagens no WhatsApp."
+      },
+      {
+        "icon": "search",
+        "title": "SEO técnico e estrutura para o Google",
+        "description": "HTML semântico, pré-renderização, metadados completos, sitemap XML, Schema.org e base pronta para integração com o Google Perfil da Empresa."
+      },
+      {
+        "icon": "smartphone",
+        "title": "Modernização de sites antigos ou lentos",
+        "description": "Redesign responsivo mobile-first e otimização de Core Web Vitals para substituir páginas desatualizadas ou pesadas."
+      }
+    ],
+    "processTitle": "Como funciona do orçamento à publicação",
+    "processDescription": "Processo transparente em etapas definidas antes do início do desenvolvimento.",
+    "processSteps": [
+      {
+        "step": "01",
+        "title": "Alinhamento de objetivo e escopo",
+        "description": "Conversamos pelo WhatsApp ou formulário para entender seu público, oferta e referências."
+      },
+      {
+        "step": "02",
+        "title": "Proposta clara e cronograma",
+        "description": "Você recebe escopo fechado, investimento e prazos acordados antes de iniciar."
+      },
+      {
+        "step": "03",
+        "title": "Design, código e testes mobile",
+        "description": "Desenvolvimento com React, TypeScript e TailwindCSS, validado em celular e desktop."
+      },
+      {
+        "step": "04",
+        "title": "Publicação no seu domínio",
+        "description": "Deploy em infraestrutura rápida como Cloudflare Pages com domínio .com.br no seu nome."
+      }
+    ],
+    "stackTitle": "Tecnologias e projetos reais",
+    "stackDescription": "Ferramentas modernas que garantem carregamento rápido, manutenção simples e autonomia total sobre o código.",
+    "stack": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "TailwindCSS",
+      "Vite",
+      "SEO Técnico",
+      "Cloudflare Pages",
+      "Figma"
+    ],
+    "featuredProjects": [
+      {
+        "title": "Descubra o CT (UFSM — Santa Maria - RS)",
+        "description": "Plataforma web moderna desenvolvida para o Centro de Tecnologia da UFSM para apresentar cursos e disciplinas de graduação.",
+        "code": "https://github.com/xXLuisHenriqueXx/descubra/tree/feat/integration",
+        "demo": null
+      },
+      {
+        "title": "Dev Pizza",
+        "description": "Landing page e cardápio digital responsivo com carrinho e envio automático do pedido formatado diretamente para o WhatsApp.",
+        "code": "https://github.com/xXLuisHenriqueXx/pizzaria_landing_page",
+        "demo": "https://xxluishenriquexx.github.io/pizzaria_landing_page/"
+      }
+    ],
+    "faqTitle": "Dúvidas sobre criação de sites em Santa Maria",
+    "faqDescription": "Respostas diretas sobre escopo, hospedagem, SEO local e propriedade do domínio.",
+    "faq": [
+      {
+        "question": "Quanto custa criar um site institucional ou landing page em Santa Maria?",
+        "answer": "O valor depende do escopo do projeto — número de seções ou páginas, integrações necessárias e nível de personalização. Envie um resumo pelo WhatsApp ou formulário para receber uma proposta gratuita sob medida."
+      },
+      {
+        "question": "O site funciona bem no celular e ajuda nas buscas locais do Google?",
+        "answer": "Sim. O layout é desenvolvido com foco mobile-first, carregamento rápido e SEO técnico completo (metatags, dados estruturados Schema.org e sitemap), preparando a base técnica ideal para buscas locais em Santa Maria - RS e integração com o Google Perfil da Empresa."
+      },
+      {
+        "question": "Vou precisar pagar mensalidade de hospedagem para manter o site no ar?",
+        "answer": "Para sites institucionais e landing pages estáticas, é possível hospedar em infraestrutura moderna gratuita ou de baixo custo como o Cloudflare Pages, mantendo apenas a renovação anual do domínio (.com.br). Suporte recorrente é opcional."
+      },
+      {
+        "question": "Posso atualizar ou modernizar um site que minha empresa já tem?",
+        "answer": "Sim. É possível manter o seu domínio atual, redesenhar a interface com foco em conversão e reconstruir a base técnica para melhorar velocidade no celular, SEO e contato via WhatsApp."
+      },
+      {
+        "question": "O domínio e os arquivos do site ficam registrados no meu nome?",
+        "answer": "Sim. O domínio é registrado diretamente no seu CPF ou CNPJ e todo o projeto é entregue com transparência, sem bloqueios em plataformas fechadas."
+      }
+    ],
+    "contactTitle": "Solicite um orçamento para seu site",
+    "contactDescription": "Conte brevemente o que sua empresa precisa em Santa Maria - RS ou de forma remota. Retorno diretamente pelo WhatsApp ou e-mail."
+  },
+  "desenvolvimento-sistemas-web": {
+    "slug": "desenvolvimento-sistemas-web",
+    "path": "/desenvolvimento-sistemas-web/",
+    "canonical": "https://luishenriquecardoso.com.br/desenvolvimento-sistemas-web/",
+    "title": "Desenvolvimento de Sistemas Web — Luis Henrique Cardoso",
+    "description": "Desenvolvimento de sistemas web sob medida, APIs e painéis com React, Next.js, TypeScript, Node.js, Fastify e PostgreSQL. Atendimento local e remoto.",
+    "breadcrumbName": "Desenvolvimento de Sistemas Web",
+    "kicker": "Full Stack · React, Node.js, Fastify e PostgreSQL",
+    "h1": "Desenvolvimento de Sistemas Web Sob Medida",
+    "lead": "Aplicações web completas, painéis administrativos, APIs REST e integrações desenvolvidas com arquitetura limpa em TypeScript, React, Next.js, Node.js e PostgreSQL.",
+    "whatsappPrefill": "Olá! Vim pela página de Desenvolvimento de Sistemas Web e gostaria de conversar sobre um projeto sob medida.",
+    "primaryCta": "Conversar sobre o sistema no WhatsApp",
+    "secondaryCta": "Enviar briefing pelo formulário",
+    "siblingLabel": "Criação de Sites em Santa Maria",
+    "siblingHref": "/criacao-de-sites-santa-maria/",
+    "deliverablesTitle": "Soluções sob medida para operação e produto",
+    "deliverablesDescription": "Sistemas pensados para substituir planilhas frágeis, integrar processos e escalar com segurança.",
+    "deliverables": [
+      {
+        "icon": "layers",
+        "title": "Aplicações web e painéis administrativos",
+        "description": "Interfaces rápidas em React, Next.js e TypeScript para cadastros, fluxos operacionais, relatórios e dashboards com foco em usabilidade."
+      },
+      {
+        "icon": "server",
+        "title": "APIs e back-end escalável em Node.js",
+        "description": "Serviços estruturados com Fastify, NestJS ou Express, validação de dados, autenticação e testes automatizados em Jest."
+      },
+      {
+        "icon": "database",
+        "title": "Modelagem de banco de dados e integrações",
+        "description": "Banco de dados relacional em PostgreSQL com Prisma ORM ou NoSQL em MongoDB, além de integrações com APIs externas e WhatsApp."
+      },
+      {
+        "icon": "shield",
+        "title": "Infraestrutura moderna e portabilidade",
+        "description": "Projetos containerizados com Docker, versionamento em Git e publicação em nuvem (AWS e Cloudflare) preparados para evoluir com o seu negócio."
+      }
+    ],
+    "processTitle": "Etapas de engenharia e entrega",
+    "processDescription": "Alinhamento técnico claro desde a definição de requisitos até a entrada em produção.",
+    "processSteps": [
+      {
+        "step": "01",
+        "title": "Levantamento de requisitos e fluxos",
+        "description": "Mapeamos regras de negócio, perfis de usuário, integrações e prioridades da primeira versão."
+      },
+      {
+        "step": "02",
+        "title": "Arquitetura e proposta por fases",
+        "description": "Definição de stack, modelagem de dados e entregas incrementais com escopo acordado antes de codar."
+      },
+      {
+        "step": "03",
+        "title": "Desenvolvimento iterativo e testes",
+        "description": "Implementação front-end e back-end com TypeScript, revisões periódicas e ambiente de validação."
+      },
+      {
+        "step": "04",
+        "title": "Deploy, documentação e repasse",
+        "description": "Publicação em produção, documentação essencial e transparência total do repositório ao cliente."
+      }
+    ],
+    "stackTitle": "Stack Full Stack e projetos de referência",
+    "stackDescription": "Tecnologias consolidadas no mercado, fáceis de manter e prontas para crescimento contínuo.",
+    "stack": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Fastify",
+      "NestJS",
+      "Prisma ORM",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "Jest",
+      "AWS"
+    ],
+    "featuredProjects": [
+      {
+        "title": "Descubra o CT (UFSM)",
+        "description": "Aplicação SPA em React e TypeScript integrada a um agente de IA para orientar estudantes sobre cursos e disciplinas da UFSM.",
+        "code": "https://github.com/xXLuisHenriqueXx/descubra/tree/feat/integration",
+        "demo": null
+      },
+      {
+        "title": "PetShop Monito",
+        "description": "Aplicação web em Next.js e TypeScript com catálogo filtrável, busca avançada e fluxo completo de carrinho.",
+        "code": "https://github.com/xXLuisHenriqueXx/petshop_frontend",
+        "demo": null
+      },
+      {
+        "title": "Expense Assistant",
+        "description": "Aplicativo mobile em React Native, Expo, TypeScript e SQLite para controle financeiro pessoal e gestão de contas.",
+        "code": "https://github.com/xXLuisHenriqueXx/expense_assistant",
+        "demo": null
+      }
+    ],
+    "faqTitle": "Dúvidas sobre sistemas web sob medida",
+    "faqDescription": "Perguntas frequentes sobre arquitetura, integrações, propriedade do código e formato de trabalho.",
+    "faq": [
+      {
+        "question": "Qual a diferença entre um site institucional e um sistema web sob medida?",
+        "answer": "O site institucional apresenta sua empresa e gera contatos; já o sistema web sob medida executa regras de negócio, autenticação de usuários, banco de dados, painéis operacionais e integrações específicas da sua rotina."
+      },
+      {
+        "question": "Quais tecnologias são utilizadas nos sistemas desenvolvidos?",
+        "answer": "Trabalho principalmente com React, Next.js e TypeScript no front-end, Node.js com Fastify ou NestJS no back-end, Prisma ORM com PostgreSQL ou MongoDB no banco de dados, Docker para ambientes e Jest para testes."
+      },
+      {
+        "question": "Você atende empresas de fora de Santa Maria - RS?",
+        "answer": "Sim. Atendo presencialmente em Santa Maria - RS e região e de forma 100% remota para empresas e times em todo o Brasil e no exterior."
+      },
+      {
+        "question": "Como funciona o orçamento e o prazo de um sistema sob medida?",
+        "answer": "Como cada sistema tem regras e integrações próprias, fazemos um alinhamento inicial para dividir o projeto em etapas objetivas e apresentar uma proposta fechada com escopo e cronograma antes de iniciar."
+      },
+      {
+        "question": "O código-fonte e a infraestrutura ficam sob controle da minha empresa?",
+        "answer": "Sim. Todo o código-fonte é versionado em Git com transparência e a infraestrutura (domínio, banco de dados e nuvem) pode ficar diretamente nas contas da sua empresa."
+      }
+    ],
+    "contactTitle": "Vamos tirar seu sistema do papel?",
+    "contactDescription": "Envie os detalhes do problema que deseja resolver pelo WhatsApp, formulário ou e-mail para alinharmos escopo e arquitetura."
+  }
+}
