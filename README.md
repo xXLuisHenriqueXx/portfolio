@@ -26,7 +26,8 @@ This project was built to present my work, development experience, and technical
 - **About** — Background, professional experience, tools, and certifications.
 - **Skills** — Overview of technical skills and technologies.
 - **Projects** — Project showcase with category filtering and detailed project modals.
-- **Contact** — Contact form and quick access to professional social networks.
+- **FAQ** — Accessible accordion answering common commercial and technical questions.
+- **Contact** — WhatsApp CTA, quote form with WhatsApp/email flows, copy-email action, and social links.
 
 ### Interactive Experience
 - Active section detection for navigation synchronization.
@@ -43,10 +44,14 @@ This project was built to present my work, development experience, and technical
 - Localized interface content and accessibility labels.
 
 ### Contact Form
-- Email integration through EmailJS.
+- Primary submission via WhatsApp (`wa.me`) when `VITE_PHONE_NUMBER` is configured, with automatic `mailto:` fallback and one-click message/email copy.
 - Form state management with React Hook Form.
 - Schema validation using Zod.
-- Loading states and submission feedback.
+- Accessible feedback alerts and neutral analytics event dispatching.
+
+### Deployment & SEO
+- Deployed on **Cloudflare Pages** at [https://luishenriquecardoso.com.br/](https://luishenriquecardoso.com.br/) via GitHub Actions (`cloudflare/wrangler-action@v3`) on `main`.
+- Built with `yarn build`, generating pre-rendered SEO HTML, `sitemap.xml`, font preload tags, security/cache `_headers`, and optional IndexNow notification.
 
 ## License
 This project is a personal portfolio developed by Luis Henrique. All rights to personal content, images, and branding are reserved by their respective owners.

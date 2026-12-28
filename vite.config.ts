@@ -5,8 +5,50 @@ import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
-const SITE_URL = "https://xxluishenriquexx.github.io/portfolio/";
-const BASE_PATH = "/portfolio/";
+const SITE_URL = "https://luishenriquecardoso.com.br/";
+const BASE_PATH = "/";
+const SERVICE_PAGE_SLUGS = [
+  "criacao-de-sites-santa-maria",
+  "desenvolvimento-sistemas-web",
+] as const;
+type ServicePageSlug = (typeof SERVICE_PAGE_SLUGS)[number];
+
+interface ServicePageContent {
+  slug: ServicePageSlug;
+  path: string;
+  canonical: string;
+  title: string;
+  description: string;
+  breadcrumbName: string;
+  kicker: string;
+  h1: string;
+  lead: string;
+  whatsappPrefill: string;
+  primaryCta: string;
+  secondaryCta: string;
+  siblingLabel: string;
+  siblingHref: string;
+  deliverablesTitle: string;
+  deliverablesDescription: string;
+  deliverables: Array<{ icon: string; title: string; description: string }>;
+  processTitle: string;
+  processDescription: string;
+  processSteps: Array<{ step: string; title: string; description: string }>;
+  stackTitle: string;
+  stackDescription: string;
+  stack: string[];
+  featuredProjects: Array<{
+    title: string;
+    description: string;
+    code: string;
+    demo: string | null;
+  }>;
+  faqTitle: string;
+  faqDescription: string;
+  faq: Array<{ question: string; answer: string }>;
+  contactTitle: string;
+  contactDescription: string;
+}
 
 interface PtBrTranslations {
   home: {
@@ -34,6 +76,10 @@ interface PtBrTranslations {
     "save-tube": { description: string[] };
     "dev-pizza": { description: string[] };
     "petshop-monito": { description: string[] };
+  };
+  faq: {
+    header: { title: string; description: string };
+    items: Array<{ question: string; answer: string }>;
   };
   contact: {
     header: { title: string; description: string };
@@ -145,6 +191,13 @@ function buildPrerenderedRootHtml(env: Record<string, string>): string {
     })
     .join("");
 
+  const faqHtml = ptBr.faq.items
+    .map(
+      (item) =>
+        `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`,
+    )
+    .join("");
+
   const normalizedPhone = normalizeWhatsAppNumber(env.VITE_PHONE_NUMBER);
   const whatsappLinkHtml = normalizedPhone
     ? `<a href="https://wa.me/${escapeHtml(normalizedPhone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a> · `
@@ -205,6 +258,13 @@ function buildPrerenderedRootHtml(env: Record<string, string>): string {
           <p>${escapeHtml(ptBr.projects.header.description)}</p>
           ${projectsHtml}
         </section>
+        <section id="faq" class="flex flex-col gap-y-12 items-center w-full py-24 px-6">
+          <div class="flex flex-col items-center gap-y-3 text-center max-w-xl">
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight">${escapeHtml(ptBr.faq.header.title)}</h2>
+            <p class="text-sm md:text-base text-foreground/75">${escapeHtml(ptBr.faq.header.description)}</p>
+          </div>
+          <div class="w-full max-w-4xl border-y border-border divide-y divide-border">${faqHtml}</div>
+        </section>
         <section id="contact" class="flex flex-col gap-y-4 items-center w-full max-w-5xl mx-auto py-24 px-6">
           <h2>${escapeHtml(ptBr.contact.header.title)}</h2>
           <p>${escapeHtml(ptBr.contact.header.description)}</p>
@@ -217,6 +277,133 @@ function buildPrerenderedRootHtml(env: Record<string, string>): string {
       </main>
       <footer class="w-full border-t border-border/60 py-8 px-6 text-center text-xs text-foreground/65">
         <p>Luis Henrique Cardoso — ${escapeHtml(ptBr.footer.role)} · ${escapeHtml(ptBr.footer.availability)}</p>
+        <nav aria-label="Serviços">
+          <a href="/criacao-de-sites-santa-maria/">Criação de Sites em Santa Maria</a> ·
+          <a href="/desenvolvimento-sistemas-web/">Desenvolvimento de Sistemas Web</a>
+        </nav>
+      </footer>
+    </div>
+  `.trim();
+}
+
+function buildPrerenderedServiceHtml(
+  slug: ServicePageSlug,
+  env: Record<string, string>,
+): string {
+  const servicePagesPath = path.resolve(
+    import.meta.dirname,
+    "./src/content/servicePages.json",
+  );
+  const servicePages = JSON.parse(
+    fs.readFileSync(servicePagesPath, "utf-8"),
+  ) as Record<ServicePageSlug, ServicePageContent>;
+  const page = servicePages[slug];
+
+  const normalizedPhone = normalizeWhatsAppNumber(env.VITE_PHONE_NUMBER);
+  const whatsappLinkHtml = normalizedPhone
+    ? `<a href="https://wa.me/${escapeHtml(normalizedPhone)}?text=${encodeURIComponent(page.whatsappPrefill)}" target="_blank" rel="noopener noreferrer">${escapeHtml(page.primaryCta)}</a> · `
+    : "";
+
+  const deliverablesHtml = page.deliverables
+    .map(
+      (item) =>
+        `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></article>`,
+    )
+    .join("");
+
+  const processHtml = page.processSteps
+    .map(
+      (step) =>
+        `<li><span>${escapeHtml(step.step)}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></li>`,
+    )
+    .join("");
+
+  const projectsHtml = page.featuredProjects
+    .map((project) => {
+      const links = [
+        `<a href="${escapeHtml(project.code)}" target="_blank" rel="noopener noreferrer">Código-fonte — ${escapeHtml(project.title)}</a>`,
+        project.demo
+          ? `<a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer">Demonstração — ${escapeHtml(project.title)}</a>`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return `<article><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><p>${links}</p></article>`;
+    })
+    .join("");
+
+  const faqHtml = page.faq
+    .map(
+      (item) =>
+        `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`,
+    )
+    .join("");
+
+  return `
+    <div class="relative flex flex-col min-w-full min-h-screen overflow-x-clip bg-background text-foreground">
+      <header class="sticky top-0 z-50 border-b border-border bg-background/90">
+        <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 min-h-16 py-2.5">
+          <a href="/" class="text-sm font-semibold tracking-tight text-foreground">Luis Henrique Cardoso</a>
+          <nav aria-label="Navegação de serviços" class="flex items-center gap-3 text-xs sm:text-sm text-foreground/75">
+            <a href="/">Portfólio</a>
+            <a href="${escapeHtml(page.siblingHref)}">${escapeHtml(page.siblingLabel)}</a>
+            <a href="#orcamento" class="inline-flex h-11 items-center rounded-full bg-primary px-4 font-medium text-primary-foreground">Orçamento</a>
+          </nav>
+        </div>
+      </header>
+      <main class="flex-1 w-full">
+        <section class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 sm:px-6 pt-10 pb-16 sm:pt-16 sm:pb-20">
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-foreground/65">
+            <a href="/">Início</a> / <span class="text-foreground/90 font-medium">${escapeHtml(page.breadcrumbName)}</span>
+          </nav>
+          <div class="flex flex-col gap-5 sm:gap-6 max-w-3xl">
+            <p class="border-l-2 border-primary pl-3 text-xs sm:text-sm font-medium text-foreground/75">${escapeHtml(page.kicker)}</p>
+            <h1 class="text-[clamp(2rem,4.5vw,3.375rem)] font-semibold tracking-[-0.025em] leading-[1.08] text-balance text-foreground">${escapeHtml(page.h1)}</h1>
+            <p class="max-w-2xl text-base sm:text-lg leading-relaxed text-foreground/80">${escapeHtml(page.lead)}</p>
+            <p class="text-sm text-foreground/80">${whatsappLinkHtml}<a href="#orcamento">${escapeHtml(page.secondaryCta)}</a></p>
+          </div>
+        </section>
+        <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 sm:px-6 py-16 sm:py-20 border-t border-border/70">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">${escapeHtml(page.deliverablesTitle)}</h2>
+          <p class="max-w-2xl text-sm sm:text-base text-foreground/75">${escapeHtml(page.deliverablesDescription)}</p>
+          ${deliverablesHtml}
+        </section>
+        <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 sm:px-6 py-16 sm:py-20 border-t border-border/70">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">${escapeHtml(page.processTitle)}</h2>
+          <p class="max-w-2xl text-sm sm:text-base text-foreground/75">${escapeHtml(page.processDescription)}</p>
+          <ol>${processHtml}</ol>
+        </section>
+        <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 sm:px-6 py-16 sm:py-20 border-t border-border/70">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">${escapeHtml(page.stackTitle)}</h2>
+          <p class="max-w-2xl text-sm sm:text-base text-foreground/75">${escapeHtml(page.stackDescription)}</p>
+          <p class="text-sm text-foreground/80">${escapeHtml(page.stack.join(" · "))}</p>
+          ${projectsHtml}
+          <p><a href="/#projects">Ver todos os projetos no portfólio completo</a></p>
+        </section>
+        <section id="faq" class="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 sm:px-6 py-16 sm:py-20 border-t border-border/70">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">${escapeHtml(page.faqTitle)}</h2>
+          <p class="max-w-2xl text-sm sm:text-base text-foreground/75">${escapeHtml(page.faqDescription)}</p>
+          <div class="w-full border-y border-border divide-y divide-border">${faqHtml}</div>
+        </section>
+        <section id="orcamento" class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 sm:px-6 py-16 sm:py-24 border-t border-border/70">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">${escapeHtml(page.contactTitle)}</h2>
+          <p class="max-w-2xl text-sm sm:text-base text-foreground/75">${escapeHtml(page.contactDescription)}</p>
+          <p class="text-sm text-foreground/80">
+            ${whatsappLinkHtml}<a href="mailto:luishenri567@gmail.com">luishenri567@gmail.com</a> ·
+            <a href="https://github.com/xXLuisHenriqueXx" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/luis-henrique-cardoso-a2b833269/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </section>
+      </main>
+      <footer class="w-full border-t border-border/70 py-10 px-4 sm:px-6 text-xs text-foreground/65">
+        <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <p>Luis Henrique Cardoso — Desenvolvedor Web e Full Stack · Santa Maria - RS</p>
+          <nav aria-label="Navegação do rodapé">
+            <a href="/">Portfólio</a> ·
+            <a href="/criacao-de-sites-santa-maria/">Criação de Sites em Santa Maria</a> ·
+            <a href="/desenvolvimento-sistemas-web/">Desenvolvimento de Sistemas Web</a>
+          </nav>
+        </div>
       </footer>
     </div>
   `.trim();
@@ -264,12 +451,21 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
     enforce: "post",
     generateBundle() {
       const lastmod = resolveSitemapLastmod();
+      const urls = [
+        SITE_URL,
+        ...SERVICE_PAGE_SLUGS.map((slug) => `${SITE_URL}${slug}/`),
+      ];
+      const urlEntries = urls
+        .map(
+          (loc) => `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`,
+        )
+        .join("\n");
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}</loc>
-    <lastmod>${lastmod}</lastmod>
-  </url>
+${urlEntries}
 </urlset>
 `;
       this.emitFile({
@@ -311,7 +507,13 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
 
       let nextHtml = html;
       if (ctx.bundle) {
-        const prerendered = buildPrerenderedRootHtml(env);
+        const normalizedPath = (ctx.path || "").replaceAll("\\", "/");
+        const matchedSlug = SERVICE_PAGE_SLUGS.find((slug) =>
+          normalizedPath.includes(`/${slug}/`),
+        );
+        const prerendered = matchedSlug
+          ? buildPrerenderedServiceHtml(matchedSlug, env)
+          : buildPrerenderedRootHtml(env);
         nextHtml = nextHtml.replace(
           '<div id="root"></div>',
           `<div id="root">${prerendered}</div>`,
@@ -337,6 +539,19 @@ export default defineConfig(({ mode }) => {
     ],
     build: {
       sourcemap: false,
+      rollupOptions: {
+        input: {
+          main: path.resolve(import.meta.dirname, "index.html"),
+          criacaoDeSitesSantaMaria: path.resolve(
+            import.meta.dirname,
+            "criacao-de-sites-santa-maria/index.html",
+          ),
+          desenvolvimentoSistemasWeb: path.resolve(
+            import.meta.dirname,
+            "desenvolvimento-sistemas-web/index.html",
+          ),
+        },
+      },
     },
     resolve: {
       alias: {
