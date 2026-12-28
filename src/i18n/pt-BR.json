@@ -186,6 +186,51 @@
     "goToDemo": "Ir para demonstração"
   },
 
+  "faq": {
+    "header": {
+      "title": "Perguntas frequentes",
+      "description": "Dúvidas comuns sobre criação de sites, landing pages, prazos, hospedagem e como iniciar seu projeto em Santa Maria - RS ou de forma remota."
+    },
+    "items": [
+      {
+        "question": "Quanto custa criar um site ou landing page em Santa Maria?",
+        "answer": "O investimento varia conforme o escopo do projeto — uma landing page focada em conversão, um site institucional completo ou um sistema web sob medida exigem etapas e integrações diferentes. Envie os detalhes da sua ideia pelo WhatsApp ou formulário para receber um orçamento gratuito e personalizado."
+      },
+      {
+        "question": "Em quanto tempo o site fica pronto?",
+        "answer": "O prazo depende da complexidade do projeto, das integrações necessárias e do envio dos materiais e textos. Antes de começar o desenvolvimento, alinhamos o escopo e definimos o cronograma completo em proposta para você acompanhar cada etapa com previsibilidade."
+      },
+      {
+        "question": "Você atende apenas em Santa Maria - RS ou também remotamente?",
+        "answer": "Atendo presencialmente e de forma local em Santa Maria - RS e região, além de trabalhar remotamente para clientes de todo o Brasil e projetos internacionais, mantendo comunicação direta do planejamento à publicação."
+      },
+      {
+        "question": "O site já vem otimizado para o Google e para celular?",
+        "answer": "Sim. Todo projeto é desenvolvido com foco mobile-first, carregamento rápido voltado a boas métricas de Core Web Vitals, SEO técnico, metadados completos, dados estruturados (Schema.org) e base pronta para integração com o Google Perfil da Empresa, construindo a estrutura ideal para ganhar visibilidade orgânica."
+      },
+      {
+        "question": "Preciso pagar hospedagem cara ou mensalidade fixa?",
+        "answer": "Não necessariamente. Sites institucionais e landing pages modernos podem ser hospedados em infraestruturas de alta performance gratuitas ou de baixo custo, como o Cloudflare Pages, restando apenas o registro anual do seu domínio (como .com.br). Planos de manutenção contínua são totalmente opcionais."
+      },
+      {
+        "question": "Você faz modernização de sites antigos ou lentos?",
+        "answer": "Sim. Realizo redesign visual, reconstrução técnica para melhorar o desempenho no celular, revisão de SEO técnico e integração direta com WhatsApp e canais de contato para transformar sites desatualizados em páginas rápidas e focadas em conversão."
+      },
+      {
+        "question": "O domínio e o código do projeto ficam no meu nome?",
+        "answer": "Sim. O domínio é registrado diretamente no seu CPF ou CNPJ e você tem transparência total sobre a entrega do projeto, sem ficar preso a plataformas proprietárias ou contratos de fidelidade."
+      },
+      {
+        "question": "Como faço para pedir orçamento e iniciar o projeto?",
+        "answer": "Basta entrar em contato pelo WhatsApp, formulário ou e-mail contando brevemente o que você precisa. Fazemos um alinhamento rápido de objetivos e escopo e envio uma proposta clara com etapas e entregas definidas antes de iniciar."
+      }
+    ]
+  },
+
+  "faq-a11y": {
+    "section": "Seção de perguntas frequentes"
+  },
+
   "contact": {
     "header": {
       "title": "Solicite um orçamento",
@@ -241,6 +286,11 @@
   "footer": {
     "role": "Desenvolvedor Web e Full Stack",
     "availability": "Santa Maria - RS · Atendimento local e remoto para todo o Brasil e exterior",
-    "navigation": "Navegação do rodapé"
+    "navigation": "Navegação do rodapé",
+    "servicesLabel": "Páginas de serviços",
+    "services": {
+      "websites": "Criação de Sites em Santa Maria",
+      "systems": "Desenvolvimento de Sistemas Web"
+    }
   }
 }

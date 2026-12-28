@@ -11,6 +11,7 @@ const loadTechMarquee = () => import("./components/TechMarquee");
 const loadAbout = () => import("./components/About");
 const loadSkills = () => import("./components/Skills");
 const loadProjects = () => import("./components/Projects");
+const loadFAQ = () => import("./components/FAQ");
 const loadContact = () => import("./components/Contact");
 const loadFooter = () => import("./components/Footer");
 
@@ -18,6 +19,7 @@ const TechMarquee = lazy(loadTechMarquee);
 const About = lazy(loadAbout);
 const Skills = lazy(loadSkills);
 const Projects = lazy(loadProjects);
+const FAQ = lazy(loadFAQ);
 const Contact = lazy(loadContact);
 const Footer = lazy(loadFooter);
 const CustomCursor = lazy(() => import("./components/ui/CustomCursor"));
@@ -27,6 +29,7 @@ function prefetchBelowFoldChunks() {
   void loadAbout();
   void loadSkills();
   void loadProjects();
+  void loadFAQ();
   void loadContact();
   void loadFooter();
 }
@@ -183,6 +186,9 @@ function App() {
             <Suspense fallback={<div id="projects" className="min-h-svh" />}>
               <Projects />
             </Suspense>
+            <Suspense fallback={<div id="faq" className="min-h-96" />}>
+              <FAQ />
+            </Suspense>
             <Suspense fallback={<div id="contact" className="min-h-svh" />}>
               <Contact />
             </Suspense>
@@ -197,6 +203,7 @@ function App() {
             <div id="about" className="min-h-svh" />
             <div id="skills" className="min-h-svh" />
             <div id="projects" className="min-h-svh" />
+            <div id="faq" className="min-h-96" />
             <div id="contact" className="min-h-svh" />
           </>
         )}

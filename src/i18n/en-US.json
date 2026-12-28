@@ -180,6 +180,51 @@
     "goToDemo": "Go to demo"
   },
 
+  "faq": {
+    "header": {
+      "title": "Frequently asked questions",
+      "description": "Common questions about websites, landing pages, timelines, hosting, and how to start your project in Santa Maria, RS or remotely."
+    },
+    "items": [
+      {
+        "question": "How much does it cost to build a website or landing page in Santa Maria?",
+        "answer": "Pricing depends on the project scope — a conversion-focused landing page, a full institutional website, or a custom web system each require different stages and integrations. Share your idea via WhatsApp or the contact form to receive a free, tailored quote."
+      },
+      {
+        "question": "How long does it take to launch a website?",
+        "answer": "The timeline depends on project complexity, required integrations, and when content and brand assets are ready. Before development begins, we align on scope and agree on a clear schedule in a written proposal so you can follow every stage with predictability."
+      },
+      {
+        "question": "Do you only work in Santa Maria, RS or also remotely?",
+        "answer": "I work locally in Santa Maria, RS and the surrounding region, as well as remotely with clients across Brazil and international projects, keeping direct communication from planning through launch."
+      },
+      {
+        "question": "Is the website optimized for Google and mobile devices?",
+        "answer": "Yes. Every project is built mobile-first with fast loading aimed at strong Core Web Vitals, technical SEO, complete metadata, structured data (Schema.org), and a clean foundation ready to connect with Google Business Profile to support organic visibility."
+      },
+      {
+        "question": "Do I need to pay for expensive hosting or a fixed monthly fee?",
+        "answer": "Not necessarily. Modern institutional websites and landing pages can run on free or low-cost high-performance infrastructure such as Cloudflare Pages, leaving only the annual domain registration (such as .com.br). Ongoing maintenance plans are completely optional."
+      },
+      {
+        "question": "Do you modernize old or slow websites?",
+        "answer": "Yes. I handle visual redesigns, technical rebuilds to improve mobile speed, technical SEO audits, and direct WhatsApp and contact integrations to turn outdated sites into fast, conversion-focused pages."
+      },
+      {
+        "question": "Will the domain and project code be in my name?",
+        "answer": "Yes. The domain is registered directly under your personal or company registration, and you get full transparency on delivery with no proprietary platform lock-in or mandatory retainers."
+      },
+      {
+        "question": "How do I request a quote and start my project?",
+        "answer": "Simply reach out via WhatsApp, the contact form, or email with a short summary of what you need. We do a quick alignment on goals and scope, and I send a clear proposal with defined milestones and deliverables before we begin."
+      }
+    ]
+  },
+
+  "faq-a11y": {
+    "section": "Frequently asked questions section"
+  },
+
   "contact": {
     "header": {
       "title": "Request a quote",
@@ -235,6 +280,11 @@
   "footer": {
     "role": "Web & Full Stack Developer",
     "availability": "Santa Maria, RS · Local and remote availability across Brazil and worldwide",
-    "navigation": "Footer navigation"
+    "navigation": "Footer navigation",
+    "servicesLabel": "Service pages",
+    "services": {
+      "websites": "Website Creation in Santa Maria",
+      "systems": "Custom Web Systems Development"
+    }
   }
 }
