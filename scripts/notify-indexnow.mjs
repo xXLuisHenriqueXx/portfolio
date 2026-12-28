@@ -1,5 +1,5 @@
-const SITE_HOST = "xxluishenriquexx.github.io";
-const SITE_URL = "https://xxluishenriquexx.github.io/portfolio/";
+const SITE_HOST = "luishenriquecardoso.com.br";
+const SITE_URL = "https://luishenriquecardoso.com.br/";
 const DEFAULT_KEY = "7f3c9a4e1b8d42c6a5e09f2b6d8c3a1e";
 
 const key = (process.env.INDEXNOW_KEY || DEFAULT_KEY).trim();
