@@ -4,16 +4,23 @@ const DEFAULT_KEY = "7f3c9a4e1b8d42c6a5e09f2b6d8c3a1e";
 
 const key = (process.env.INDEXNOW_KEY || DEFAULT_KEY).trim();
 const keyLocation = `${SITE_URL}${key}.txt`;
+const urlList = [
+  SITE_URL,
+  `${SITE_URL}criacao-de-sites-santa-maria/`,
+  `${SITE_URL}desenvolvimento-sistemas-web/`,
+];
 
 async function notifyIndexNow() {
   const payload = {
     host: SITE_HOST,
     key,
     keyLocation,
-    urlList: [SITE_URL],
+    urlList,
   };
 
-  console.log(`[IndexNow] Submitting ${SITE_URL} using keyLocation ${keyLocation}`);
+  console.log(
+    `[IndexNow] Submitting ${urlList.length} URL(s) using keyLocation ${keyLocation}`,
+  );
 
   const response = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
