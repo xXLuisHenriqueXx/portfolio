@@ -7,6 +7,48 @@ import path from "path";
 
 const SITE_URL = "https://luishenriquecardoso.com.br/";
 const BASE_PATH = "/";
+const SERVICE_PAGE_SLUGS = [
+  "criacao-de-sites-santa-maria",
+  "desenvolvimento-sistemas-web",
+] as const;
+type ServicePageSlug = (typeof SERVICE_PAGE_SLUGS)[number];
+
+interface ServicePageContent {
+  slug: ServicePageSlug;
+  path: string;
+  canonical: string;
+  title: string;
+  description: string;
+  breadcrumbName: string;
+  kicker: string;
+  h1: string;
+  lead: string;
+  whatsappPrefill: string;
+  primaryCta: string;
+  secondaryCta: string;
+  siblingLabel: string;
+  siblingHref: string;
+  deliverablesTitle: string;
+  deliverablesDescription: string;
+  deliverables: Array<{ icon: string; title: string; description: string }>;
+  processTitle: string;
+  processDescription: string;
+  processSteps: Array<{ step: string; title: string; description: string }>;
+  stackTitle: string;
+  stackDescription: string;
+  stack: string[];
+  featuredProjects: Array<{
+    title: string;
+    description: string;
+    code: string;
+    demo: string | null;
+  }>;
+  faqTitle: string;
+  faqDescription: string;
+  faq: Array<{ question: string; answer: string }>;
+  contactTitle: string;
+  contactDescription: string;
+}
 
 interface PtBrTranslations {
   home: {
@@ -34,6 +76,10 @@ interface PtBrTranslations {
     "save-tube": { description: string[] };
     "dev-pizza": { description: string[] };
     "petshop-monito": { description: string[] };
+  };
+  faq: {
+    header: { title: string; description: string };
+    items: Array<{ question: string; answer: string }>;
   };
   contact: {
     header: { title: string; description: string };
@@ -145,6 +191,13 @@ function buildPrerenderedRootHtml(env: Record<string, string>): string {
     })
     .join("");
 
+  const faqHtml = ptBr.faq.items
+    .map(
+      (item) =>
+        `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`,
+    )
+    .join("");
+
   const normalizedPhone = normalizeWhatsAppNumber(env.VITE_PHONE_NUMBER);
   const whatsappLinkHtml = normalizedPhone
     ? `<a href="https://wa.me/${escapeHtml(normalizedPhone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a> · `
@@ -205,6 +258,11 @@ function buildPrerenderedRootHtml(env: Record<string, string>): string {
           <p>${escapeHtml(ptBr.projects.header.description)}</p>
           ${projectsHtml}
         </section>
+        <section id="faq" class="flex flex-col gap-y-6 w-full max-w-4xl mx-auto py-24 px-6">
+          <h2>${escapeHtml(ptBr.faq.header.title)}</h2>
+          <p>${escapeHtml(ptBr.faq.header.description)}</p>
+          ${faqHtml}
+        </section>
         <section id="contact" class="flex flex-col gap-y-4 items-center w-full max-w-5xl mx-auto py-24 px-6">
           <h2>${escapeHtml(ptBr.contact.header.title)}</h2>
           <p>${escapeHtml(ptBr.contact.header.description)}</p>
@@ -217,6 +275,129 @@ function buildPrerenderedRootHtml(env: Record<string, string>): string {
       </main>
       <footer class="w-full border-t border-border/60 py-8 px-6 text-center text-xs text-foreground/65">
         <p>Luis Henrique Cardoso — ${escapeHtml(ptBr.footer.role)} · ${escapeHtml(ptBr.footer.availability)}</p>
+        <nav aria-label="Serviços">
+          <a href="/criacao-de-sites-santa-maria/">Criação de Sites em Santa Maria</a> ·
+          <a href="/desenvolvimento-sistemas-web/">Desenvolvimento de Sistemas Web</a>
+        </nav>
+      </footer>
+    </div>
+  `.trim();
+}
+
+function buildPrerenderedServiceHtml(
+  slug: ServicePageSlug,
+  env: Record<string, string>,
+): string {
+  const servicePagesPath = path.resolve(
+    import.meta.dirname,
+    "./src/content/servicePages.json",
+  );
+  const servicePages = JSON.parse(
+    fs.readFileSync(servicePagesPath, "utf-8"),
+  ) as Record<ServicePageSlug, ServicePageContent>;
+  const page = servicePages[slug];
+
+  const normalizedPhone = normalizeWhatsAppNumber(env.VITE_PHONE_NUMBER);
+  const whatsappLinkHtml = normalizedPhone
+    ? `<a href="https://wa.me/${escapeHtml(normalizedPhone)}?text=${encodeURIComponent(page.whatsappPrefill)}" target="_blank" rel="noopener noreferrer">${escapeHtml(page.primaryCta)}</a> · `
+    : "";
+
+  const deliverablesHtml = page.deliverables
+    .map(
+      (item) =>
+        `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></article>`,
+    )
+    .join("");
+
+  const processHtml = page.processSteps
+    .map(
+      (step) =>
+        `<li><span>${escapeHtml(step.step)}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></li>`,
+    )
+    .join("");
+
+  const projectsHtml = page.featuredProjects
+    .map((project) => {
+      const links = [
+        `<a href="${escapeHtml(project.code)}" target="_blank" rel="noopener noreferrer">Código-fonte — ${escapeHtml(project.title)}</a>`,
+        project.demo
+          ? `<a href="${escapeHtml(project.demo)}" target="_blank" rel="noopener noreferrer">Demonstração — ${escapeHtml(project.title)}</a>`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return `<article><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><p>${links}</p></article>`;
+    })
+    .join("");
+
+  const faqHtml = page.faq
+    .map(
+      (item) =>
+        `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`,
+    )
+    .join("");
+
+  return `
+    <div class="relative flex flex-col min-w-full min-h-screen overflow-x-clip bg-background text-foreground">
+      <header class="sticky top-0 z-50 border-b border-border bg-background/85">
+        <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
+          <a href="/">Luis Henrique Cardoso</a>
+          <nav aria-label="Navegação de serviços">
+            <a href="/">Portfólio</a> ·
+            <a href="${escapeHtml(page.siblingHref)}">${escapeHtml(page.siblingLabel)}</a> ·
+            <a href="#orcamento">Orçamento</a>
+          </nav>
+        </div>
+      </header>
+      <main class="flex-1 w-full">
+        <section class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 pt-12 pb-16">
+          <nav aria-label="Breadcrumb">
+            <a href="/">Início</a> / <span>${escapeHtml(page.breadcrumbName)}</span>
+          </nav>
+          <p>${escapeHtml(page.kicker)}</p>
+          <h1>${escapeHtml(page.h1)}</h1>
+          <p>${escapeHtml(page.lead)}</p>
+          <p>${whatsappLinkHtml}<a href="#orcamento">${escapeHtml(page.secondaryCta)}</a></p>
+        </section>
+        <section class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-14">
+          <h2>${escapeHtml(page.deliverablesTitle)}</h2>
+          <p>${escapeHtml(page.deliverablesDescription)}</p>
+          ${deliverablesHtml}
+        </section>
+        <section class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-14">
+          <h2>${escapeHtml(page.processTitle)}</h2>
+          <p>${escapeHtml(page.processDescription)}</p>
+          <ol>${processHtml}</ol>
+        </section>
+        <section class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-14">
+          <h2>${escapeHtml(page.stackTitle)}</h2>
+          <p>${escapeHtml(page.stackDescription)}</p>
+          <p>${escapeHtml(page.stack.join(" · "))}</p>
+          ${projectsHtml}
+          <p><a href="/#projects">Ver todos os projetos no portfólio completo</a></p>
+        </section>
+        <section id="faq" class="mx-auto flex w-full max-w-4xl flex-col gap-6 px-6 py-14">
+          <h2>${escapeHtml(page.faqTitle)}</h2>
+          <p>${escapeHtml(page.faqDescription)}</p>
+          ${faqHtml}
+        </section>
+        <section id="orcamento" class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-16">
+          <h2>${escapeHtml(page.contactTitle)}</h2>
+          <p>${escapeHtml(page.contactDescription)}</p>
+          <p>
+            ${whatsappLinkHtml}<a href="mailto:luishenri567@gmail.com">luishenri567@gmail.com</a> ·
+            <a href="https://github.com/xXLuisHenriqueXx" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/luis-henrique-cardoso-a2b833269/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </section>
+      </main>
+      <footer class="w-full border-t border-border/60 py-8 px-6 text-xs text-foreground/65">
+        <p>Luis Henrique Cardoso — Desenvolvedor Web e Full Stack · Santa Maria - RS</p>
+        <nav aria-label="Navegação do rodapé">
+          <a href="/">Portfólio</a> ·
+          <a href="/criacao-de-sites-santa-maria/">Criação de Sites em Santa Maria</a> ·
+          <a href="/desenvolvimento-sistemas-web/">Desenvolvimento de Sistemas Web</a>
+        </nav>
       </footer>
     </div>
   `.trim();
@@ -264,12 +445,21 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
     enforce: "post",
     generateBundle() {
       const lastmod = resolveSitemapLastmod();
+      const urls = [
+        SITE_URL,
+        ...SERVICE_PAGE_SLUGS.map((slug) => `${SITE_URL}${slug}/`),
+      ];
+      const urlEntries = urls
+        .map(
+          (loc) => `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`,
+        )
+        .join("\n");
       const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}</loc>
-    <lastmod>${lastmod}</lastmod>
-  </url>
+${urlEntries}
 </urlset>
 `;
       this.emitFile({
@@ -311,7 +501,13 @@ function seoBuildPlugin(env: Record<string, string>): Plugin {
 
       let nextHtml = html;
       if (ctx.bundle) {
-        const prerendered = buildPrerenderedRootHtml(env);
+        const normalizedPath = (ctx.path || "").replaceAll("\\", "/");
+        const matchedSlug = SERVICE_PAGE_SLUGS.find((slug) =>
+          normalizedPath.includes(`/${slug}/`),
+        );
+        const prerendered = matchedSlug
+          ? buildPrerenderedServiceHtml(matchedSlug, env)
+          : buildPrerenderedRootHtml(env);
         nextHtml = nextHtml.replace(
           '<div id="root"></div>',
           `<div id="root">${prerendered}</div>`,
@@ -337,6 +533,19 @@ export default defineConfig(({ mode }) => {
     ],
     build: {
       sourcemap: false,
+      rollupOptions: {
+        input: {
+          main: path.resolve(import.meta.dirname, "index.html"),
+          criacaoDeSitesSantaMaria: path.resolve(
+            import.meta.dirname,
+            "criacao-de-sites-santa-maria/index.html",
+          ),
+          desenvolvimentoSistemasWeb: path.resolve(
+            import.meta.dirname,
+            "desenvolvimento-sistemas-web/index.html",
+          ),
+        },
+      },
     },
     resolve: {
       alias: {
