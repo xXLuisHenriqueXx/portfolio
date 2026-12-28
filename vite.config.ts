@@ -5,8 +5,8 @@ import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
-const SITE_URL = "https://xxluishenriquexx.github.io/portfolio/";
-const BASE_PATH = "/portfolio/";
+const SITE_URL = "https://luishenriquecardoso.com.br/";
+const BASE_PATH = "/";
 
 interface PtBrTranslations {
   home: {
